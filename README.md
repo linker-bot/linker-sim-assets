@@ -2,11 +2,17 @@
 
 Robot files from Linkerbot for your own simulator: URDF and MJCF with their meshes.
 
-(中文: [README.zh-CN.md](README.zh-CN.md))
+[Linker Sim project hub](https://github.com/linker-bot/linker-sim) · [简体中文](README.zh-CN.md)
+
+| Project | Use | Asset dependency |
+| --- | --- | --- |
+| [linker-sim-mujoco](https://github.com/linker-bot/linker-sim-mujoco) | Simulate LW-v0 on a CPU | Loads MJCF from the `linker-lw-v0` package at [v1.0.0](https://github.com/linker-bot/linker-sim-assets/tree/v1.0.0). |
+| [linker-sim-isaac](https://github.com/linker-bot/linker-sim-isaac) | Run LW-v0 environments on a GPU | Uses the same version of `linker-lw-v0` and converts its component MJCF to cached USD on first use. |
+| [linker-sim-viser](https://github.com/linker-bot/linker-sim-viser) | Replay A7 Lite recordings | Viser v0.1.0 pins its submodule to [321a1af](https://github.com/linker-bot/linker-sim-assets/tree/321a1afc4db70ec5366eafc556f03626e6e848ba) for the `linker-robot-assets` models and hand decoders. Follow the [Viser installation guide](https://github.com/linker-bot/linker-sim-viser/blob/v0.1.0/README.md) to fetch the Git LFS meshes. |
 
 | Folder | Robot | Simulated by us |
 | --- | --- | --- |
-| [`assemblies/lw_v0/`](assemblies/lw_v0) | **LW-v0**: two AR5_08 arms with LinkerHand O6 hands, wrist cameras (Orbbec Gemini 335L), a top camera (Stereolabs ZED 2i) and the table | Yes: [linker-sim](https://github.com/linker-bot/linker-sim) (MuJoCo 4.0.1) and linker-lab (Isaac Lab, MuJoCo 3.17) |
+| [`assemblies/lw_v0/`](assemblies/lw_v0) | **LW-v0**: two AR5_08 arms with LinkerHand O6 hands, wrist cameras (Orbbec Gemini 335L), a top camera (Stereolabs ZED 2i) and the table | Yes, in `linker-sim-mujoco` and `linker-sim-isaac` |
 | [`hands/o6/`](hands/o6) | LinkerHand O6, left and right | Yes, as part of LW-v0 (the same hand) |
 | [`arms/ar5_08/`](arms/ar5_08), [`flanges/`](flanges), [`brackets/`](brackets), [`cameras/`](cameras), [`supports/lw_v0/`](supports/lw_v0) | The other parts of LW-v0, each a robot of its own: the AR5_08 arm (left, right), the arm-to-O6 flange, the camera brackets, the Gemini 335L and ZED 2i cameras, the table with the arm column | Yes, as parts of LW-v0 |
 | [`hands/l6/`](hands/l6), [`l20lite/`](hands/l20lite), [`l25/`](hands/l25), [`l30/`](hands/l30) | LinkerHand L6, L20 Lite, L25, L30 | No (see [Not yet verified](#not-yet-verified)) |
@@ -21,7 +27,7 @@ at a time, after each has been verified in our simulators.
 | --- | --- |
 | MuJoCo | `assemblies/lw_v0/lw_v0.xml` (the whole station), or one unit: `left.xml`, `right.xml`, `top_camera.xml`. One part alone: its folder's `.xml`, e.g. `arms/ar5_08/ar5_08_left.xml`, `hands/<hand>/<hand>_<side>.xml` |
 | ROS, Isaac Sim, PyBullet, Drake, viser and other URDF tools | `assemblies/lw_v0/lw_v0.urdf`, or a part's `.urdf`, e.g. `hands/<hand>/<hand>_<side>.urdf` |
-| Python (linker-sim, linker-lab) | The package `linker-lw-v0` from this repository at a tag, e.g. in `pyproject.toml`: `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v1.0.0"`; then `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
+| Python (`linker-sim-mujoco`, `linker-sim-isaac`) | The package `linker-lw-v0` from this repository at a tag, e.g. in `pyproject.toml`: `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v1.0.0"`; then `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
 
 The package `linker-lw-v0` holds LW-v0's files at the same paths as this repository, the O6's
 meshes it uses, `hands/o6/sdk_channels.yaml` and `motor.yaml`, and `arms/ar5_08/controller.yaml`. It contains no code. Everything else: clone the
@@ -102,8 +108,7 @@ joints with limits, couplings as `mimic`, damping and friction. In it:
 ### Measured and modelled
 
 - Masses, inertias and kinematics: from the manufacturers' URDF and CAD.
-- Drives, torque limits and contact settings: modelled. They are the values LW-v0's grasping
-  policies were trained with in linker-lab and run with in linker-sim.
+- Drives, torque limits and contact settings: modelled. LW-v0’s grasp policies use these values during training and inference.
 - Collision shapes: convex hulls, the shapes the grasping policies were trained with; not the
   visual meshes.
 - Colours: matched to product photos by the hardware team, not to manufacturers' colour codes.
@@ -114,7 +119,7 @@ joints with limits, couplings as `mimic`, damping and friction. In it:
 
 The real arm and hand have controllers between a command and the joints. Their behaviour is
 not in the URDF or MJCF, which only describe the mechanism and its position drives. The
-constants are data files; linker-sim and linker-lab implement both models. **A simulator that
+constants are data files; `linker-sim-mujoco` and `linker-sim-isaac` implement both models. **A simulator that
 loads only the MJCF has the drives without these controllers:** the fingers reach their
 targets as fast as their 60 N·m drives allow, much faster and harder than the real hand.
 
@@ -216,8 +221,8 @@ version. Pin a tag (or its commit) and you get exactly those files.
 **What 1.x keeps** (from 1.0.0 on, until 2.0.0), for LW-v0 and the parts it is built from:
 
 - **Paths:** `assemblies/lw_v0/lw_v0.xml`, `left.xml`, `right.xml`, `top_camera.xml`,
-  `lw_v0.urdf`, and each part's MJCF and URDF where they are today. The package holds them at the
-  same paths under `linker_lw_v0/`, with `hands/o6/sdk_channels.yaml`, `hands/o6/motor.yaml` and
+  `lw_v0.urdf`, and each part's MJCF and URDF where they are today. The wheel preserves the repository paths of the assembled station files, meshes and support MJCF
+  under `linker_lw_v0/`, alongside `hands/o6/sdk_channels.yaml`, `hands/o6/motor.yaml` and
   `arms/ar5_08/controller.yaml`.
 - **Names:** every body, joint, site, camera, drive (`<actuator>`) and coupling (`<equality>`)
   name, in LW-v0 (`left/hand_lh_index_mcp_pitch`) and in each part's own files

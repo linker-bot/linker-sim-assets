@@ -2,11 +2,17 @@
 
 灵心巧手（Linkerbot）的机器人模型文件，供你在自己的仿真器中使用：URDF 和 MJCF 及其网格。
 
-(English: [README.md](README.md))
+[Linker Sim 项目总览](https://github.com/linker-bot/linker-sim/blob/main/README_zh.md) · [English](README.md)
+
+| 项目 | 用途 | 使用的资产 |
+| --- | --- | --- |
+| [linker-sim-mujoco](https://github.com/linker-bot/linker-sim-mujoco) | 在 CPU 上仿真 LW-v0 | 安装 [v1.0.0](https://github.com/linker-bot/linker-sim-assets/tree/v1.0.0) 的 `linker-lw-v0`，直接加载 MJCF。 |
+| [linker-sim-isaac](https://github.com/linker-bot/linker-sim-isaac) | 在 GPU 上运行 LW-v0 | 安装相同版本的 `linker-lw-v0`，首次使用时将部件 MJCF 转换为 USD 并缓存。 |
+| [linker-sim-viser](https://github.com/linker-bot/linker-sim-viser) | 回放 A7 Lite 数据 | Viser v0.1.0 的子模块锁定在 [321a1af](https://github.com/linker-bot/linker-sim-assets/tree/321a1afc4db70ec5366eafc556f03626e6e848ba)，从该提交加载 `linker-robot-assets` 模型与手部解码器。按 [Viser 安装说明](https://github.com/linker-bot/linker-sim-viser/blob/v0.1.0/README_zh.md) 拉取 Git LFS 网格。 |
 
 | 目录 | 机器人 | 我们是否已仿真验证 |
 | --- | --- | --- |
-| [`assemblies/lw_v0/`](assemblies/lw_v0) | **LW-v0**：两台 AR5_08 机械臂配 LinkerHand O6 灵巧手、腕部相机（奥比中光 Gemini 335L）、顶部相机（Stereolabs ZED 2i）和工作台 | 是：[linker-sim](https://github.com/linker-bot/linker-sim)（MuJoCo 4.0.1）和 linker-lab（Isaac Lab，MuJoCo 3.17） |
+| [`assemblies/lw_v0/`](assemblies/lw_v0) | **LW-v0**：两台 AR5_08 机械臂配 LinkerHand O6 灵巧手、腕部相机（奥比中光 Gemini 335L）、顶部相机（Stereolabs ZED 2i）和工作台 | 是，已在 `linker-sim-mujoco` 和 `linker-sim-isaac` 中验证 |
 | [`hands/o6/`](hands/o6) | LinkerHand O6，左手和右手 | 是，作为 LW-v0 的一部分（同一只手） |
 | [`arms/ar5_08/`](arms/ar5_08)、[`flanges/`](flanges)、[`brackets/`](brackets)、[`cameras/`](cameras)、[`supports/lw_v0/`](supports/lw_v0) | LW-v0 的其他部件，每个都是一个独立的机器人：AR5_08 机械臂（左、右）、机械臂到 O6 的法兰、相机支架、Gemini 335L 和 ZED 2i 相机、带机械臂立柱的工作台 | 是，作为 LW-v0 的部件 |
 | [`hands/l6/`](hands/l6)、[`l20lite/`](hands/l20lite)、[`l25/`](hands/l25)、[`l30/`](hands/l30) | LinkerHand L6、L20 Lite、L25、L30 | 否（见[尚未验证](#尚未验证)） |
@@ -21,7 +27,7 @@
 | --- | --- |
 | MuJoCo | `assemblies/lw_v0/lw_v0.xml`（整个工作站），或单个单元：`left.xml`、`right.xml`、`top_camera.xml`。单独加载一个部件：该部件目录中的 `.xml`，例如 `arms/ar5_08/ar5_08_left.xml`、`hands/<hand>/<hand>_<side>.xml` |
 | ROS、Isaac Sim、PyBullet、Drake、viser 等 URDF 工具 | `assemblies/lw_v0/lw_v0.urdf`，或某个部件的 `.urdf`，例如 `hands/<hand>/<hand>_<side>.urdf` |
-| Python（linker-sim、linker-lab） | 从本仓库的某个标签安装 `linker-lw-v0`，例如在 `pyproject.toml` 中写 `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v1.0.0"`；然后 `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
+| Python（`linker-sim-mujoco`、`linker-sim-isaac`） | 从本仓库的某个标签安装 `linker-lw-v0`，例如在 `pyproject.toml` 中写 `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v1.0.0"`；然后 `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
 
 `linker-lw-v0` 包含 LW-v0 的文件（路径与本仓库相同）、它用到的 O6 网格，以及
 `hands/o6/sdk_channels.yaml`、`motor.yaml` 以及 `arms/ar5_08/controller.yaml`。包中没有代码。其他文件请克隆本仓库或下载 ZIP。
@@ -94,8 +100,7 @@ URDF 无法表达以下内容，因此它们只在 MJCF 中：
 ### 实测与建模
 
 - 质量、惯量和运动学：来自制造商的 URDF 和 CAD。
-- 驱动、力矩限制和接触参数：建模得到。它们是 LW-v0 的抓取策略在 linker-lab 中训练、在 linker-sim 中运行时
-  所用的数值。
+- 驱动、力矩限制和接触参数：建模得到。这些数值用于 LW-v0 抓取策略的训练和回放。
 - 碰撞形状：凸包，即抓取策略训练时使用的形状；不是视觉网格。
 - 颜色：由硬件团队对照产品照片匹配，不是制造商的色号。工作台台面为防静电垫的绿色（`#2E7D5B`），由我们选定，
   并非实测。
@@ -104,7 +109,7 @@ URDF 无法表达以下内容，因此它们只在 MJCF 中：
 ## 机器人控制器
 
 真实的机械臂和灵巧手在指令与关节之间都有控制器。它们的行为不在 URDF 或 MJCF 中，这两种文件只描述机构和
-位置驱动。常数在数据文件中；linker-sim 和 linker-lab 实现了这两个模型。**只加载 MJCF 的仿真器只有驱动、
+位置驱动。常数在数据文件中；`linker-sim-mujoco` 和 `linker-sim-isaac` 实现了这两个模型。**只加载 MJCF 的仿真器只有驱动、
 没有这些控制器：** 手指会以 60 N·m 驱动所允许的速度到达目标，比真实的手快得多、力量也大得多。
 
 ### O6 灵巧手电机（`hands/o6/motor.yaml`，模型 `geared-shaft-v1`）
@@ -188,7 +193,7 @@ LW-v0 保留了两个产品验证时的几何。以下问题推迟到后续工�
 **1.x 保持不变的内容**（从 1.0.0 起，直到 2.0.0），针对 LW-v0 及组成它的部件：
 
 - **路径：** `assemblies/lw_v0/lw_v0.xml`、`left.xml`、`right.xml`、`top_camera.xml`、`lw_v0.urdf`，以及每个
-  部件的 MJCF 和 URDF 的当前位置。包内这些文件位于 `linker_lw_v0/` 下的相同路径，另有
+  部件的 MJCF 和 URDF 的当前位置。wheel 中的整站文件、网格与支撑件 MJCF 保留源码相对路径，位于 `linker_lw_v0/` 下，另有
   `hands/o6/sdk_channels.yaml`、`hands/o6/motor.yaml` 和 `arms/ar5_08/controller.yaml`。
 - **名称：** 每个刚体、关节、站点（site）、相机、驱动（`<actuator>`）和耦合（`<equality>`）的名称，包括
   LW-v0 中的名称（`left/hand_lh_index_mcp_pitch`）和各部件自身文件中的名称（`lh_index_mcp_pitch`）；关键帧
