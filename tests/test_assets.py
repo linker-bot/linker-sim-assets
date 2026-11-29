@@ -495,3 +495,14 @@ def test_mounts_md_lists_every_mount():
     assert mounts
     missing = sorted(f"{folder}: {name}" for folder, name in mounts if f"`{name}`" not in text or f"`{folder}" not in text)
     assert not missing, missing
+
+
+@pytest.mark.parametrize("side", ["left", "right"])
+def test_documented_arm_flange_rotation(side):
+    arm = ROOT / "arms/ar5_08" / f"ar5_08_{side}.xml"
+    flange = ET.parse(arm).find(".//frame[@name='mount_flange']")
+    assert flange is not None
+    prefix = f"| `arms/ar5_08` ({side}) | `mount_flange` |"
+    rows = [line for line in (ROOT / "MOUNTS.md").read_text().splitlines() if line.startswith(prefix)]
+    assert len(rows) == 1
+    assert f"`{flange.attrib['euler']}`" in rows[0]

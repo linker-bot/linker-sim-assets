@@ -12,8 +12,8 @@ body that holds the frame.
 
 | Component | Mount | In body | Pose | Fits |
 | --- | --- | --- | --- | --- |
-| `arms/ar5_08` (left) | `mount_flange` | `AR5_5_08L_W4C4A6_tcp` | at the tool point; rotated −π/2 about z (written 1.57079633) | `flanges/ar5_08_o6` |
-| `arms/ar5_08` (right) | `mount_flange` | `AR5_5_08R_W4C4A6_tcp` | at the tool point; rotated +π/2 about z | `flanges/ar5_08_o6` |
+| `arms/ar5_08` (left) | `mount_flange` | `AR5_5_08L_W4C4A6_tcp` | at the tool point; Euler angles `0 0 -1.57079633` (radians) | `flanges/ar5_08_o6` |
+| `arms/ar5_08` (right) | `mount_flange` | `AR5_5_08R_W4C4A6_tcp` | at the tool point; Euler angles `0 0 1.57079633` (radians) | `flanges/ar5_08_o6` |
 | `flanges/ar5_08_o6` | `mount_hand` | `hand_mount` (0.0225 along z from the flange origin) | 0.002 back along z; rotated π about z (exact) | `hands/o6` left or right |
 | `flanges/ar5_08_o6` | `mount_bracket` | `flange_link` | at the flange origin | `brackets/gemini335l_wrist` left or right |
 | `brackets/gemini335l_wrist` (left) | `mount_camera` | `camera_mount` | at the camera's seat | `cameras/gemini335l` |

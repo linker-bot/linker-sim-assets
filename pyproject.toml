@@ -53,6 +53,6 @@ include = ["assemblies/lw_v0/lw_v0.xml", "assemblies/lw_v0/left.xml", "assemblie
            "LICENSE", "NOTICE", "README.md"]
 
 # The test environment: `uv run --group test pytest`. CI runs it on both MuJoCo versions the
-# products use (linker-lab 3.17.0, linker-sim 4.0.1).
+# products use (linker-sim-isaac 3.17.0, linker-sim-mujoco 4.0.1).
 [dependency-groups]
 test = ["pytest>=8", "numpy>=1.24", "pyyaml>=6", "mujoco>=3.17"]
