@@ -4,7 +4,7 @@
   <asset>
     <mesh name="workstation_table_vis" file="meshes/visual/workstation_table_vis.obj" />
     <texture name="lw_v0_palette" type="2d" file="meshes/visual/lw_v0_palette.png" />
-    <material name="workstation_table" texture="lw_v0_palette" metallic="0" roughness="0.6" />
+    <material name="workstation_table" texture="lw_v0_palette" metallic="0" roughness="0.9" />
   </asset>
   <worldbody>
     <body name="support">

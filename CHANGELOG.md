@@ -2,10 +2,15 @@
 
 The version is the git tag; the `linker-lw-v0` package carries the same version.
 
-## Unreleased
+## 1.0.1
 
-Documentation, tests and CI only; LW-v0's files, names and physics are those of 1.0.0.
+A matte table, and documentation, tests and CI; LW-v0's paths, names, physics and geometry are
+those of 1.0.0.
 
+- **The table is matte** (material `workstation_table`: `roughness` 0.6 → 0.9). LW-v0 defines no
+  lights, so MuJoCo's Filament renderer (the one MuJoCo Studio uses) adds a default environment
+  light, and at 0.6 the work surface reflected it as a bright square. An anti-static mat is
+  matte. MuJoCo's classic renderer does not use `roughness` and draws the table as before.
 - **Documentation:** the README is a short overview with a quick start; the reference
   (which file to load, frames, controllers, hands, the 1.x promise, contributing) moved
   unchanged to `docs/asset-reference.md` and `docs/asset-reference.zh-CN.md`. The products are
