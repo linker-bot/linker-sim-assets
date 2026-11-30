@@ -6,28 +6,21 @@
 
 URDF, MJCF, meshes and controller parameters for robot simulation and visualization. The Python data package `linker-lw-v0` contains the files needed to load the LW-v0 workstation. The full checkout also includes standalone components, other hand models and assembly tools.
 
-<a name="which-file-to-load"></a>
-
 ## Quick start
 
-With Git and uv installed, run the following commands to load the packaged LW-v0 in MuJoCo and reset it to the `home` pose. The example runs headless on a CPU.
+With Git and uv installed, run the following commands to install the `linker-lw-v0` package from the checkout, load LW-v0 in MuJoCo and reset it to the `home` pose. The example runs headless on a CPU.
 
 ```bash
 git clone https://github.com/linker-bot/linker-sim-assets.git
 cd linker-sim-assets
-uv run --no-project --python 3.12 \
-  --with "linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v1.0.0" \
-  --with "mujoco==4.0.1" python examples/load_lw_v0.py
+uv run --no-project --python 3.12 --with . --with "mujoco==4.0.1" python examples/load_lw_v0.py
 ```
 
 Expected output — `LW-v0: 36 joints; keyframe: home`. [Read the Python example](examples/load_lw_v0.py)
 
-Load the station directly from a checkout · [MJCF](assemblies/lw_v0/lw_v0.xml) · [URDF](assemblies/lw_v0/lw_v0.urdf)
+To depend on the package in your own project, pin a release tag: see [Which file to load](docs/asset-reference.md#which-file-to-load).
 
-<a name="lw-v0"></a>
-<a name="hands"></a>
-<a name="not-yet-verified"></a>
-<a name="known-issues-of-lw-v0"></a>
+Load the station directly from a checkout · [MJCF](assemblies/lw_v0/lw_v0.xml) · [URDF](assemblies/lw_v0/lw_v0.urdf)
 
 ## Workstations and components
 
@@ -45,8 +38,6 @@ Load the station directly from a checkout · [MJCF](assemblies/lw_v0/lw_v0.xml) 
 | [linker-sim-mujoco](https://github.com/linker-bot/linker-sim-mujoco) | Simulate LW-v0 on a CPU | Loads MJCF from the `linker-lw-v0` package at [v1.0.0](https://github.com/linker-bot/linker-sim-assets/tree/v1.0.0). |
 | [linker-sim-isaac](https://github.com/linker-bot/linker-sim-isaac) | Run LW-v0 environments on a GPU | Uses the same version of `linker-lw-v0` and converts its component MJCF to cached USD on first use. |
 | [linker-sim-viser](https://github.com/linker-bot/linker-sim-viser) | Replay A7 Lite recordings | Viser v0.1.0 pins its submodule to [321a1af](https://github.com/linker-bot/linker-sim-assets/tree/321a1afc4db70ec5366eafc556f03626e6e848ba) for the `linker-robot-assets` models and hand decoders. Follow the [Viser installation guide](https://github.com/linker-bot/linker-sim-viser/blob/v0.1.0/README.md) to fetch the Git LFS meshes. |
-
-<a name="parts-and-assemblies"></a>
 
 ## Workstation architecture
 
@@ -66,20 +57,9 @@ Edit the component MJCF, [assembly manifest](assemblies/lw_v0/assembly.yaml) or 
 
 ## Documentation
 
-<a name="frames-and-units"></a>
-<a name="what-the-mjcf-carries-that-urdf-cant"></a>
-<a name="measured-and-modelled"></a>
-
 - [Frames and units](docs/asset-reference.md#frames-and-units) · [What the MJCF carries that URDF can't](docs/asset-reference.md#what-the-mjcf-carries-that-urdf-cant) · [Measured and modelled](docs/asset-reference.md#measured-and-modelled)
 
-<a name="robot-controllers"></a>
-<a name="o6-hand-motor-handso6motoryaml-model-geared-shaft-v1"></a>
-<a name="ar5_08-arm-controller-armsar5_08controlleryaml"></a>
-
 - [Robot controllers](docs/asset-reference.md#robot-controllers) · [O6 motor](docs/asset-reference.md#o6-hand-motor-handso6motoryaml-model-geared-shaft-v1) · [AR5_08 controller](docs/asset-reference.md#ar5_08-arm-controller-armsar5_08controlleryaml)
-
-<a name="sdk-channels"></a>
-<a name="for-contributors"></a>
 
 - [SDK channels](docs/asset-reference.md#sdk-channels) · [Mount frames](MOUNTS.md) · [For contributors](docs/asset-reference.md#for-contributors)
 

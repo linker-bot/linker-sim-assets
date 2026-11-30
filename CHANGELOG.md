@@ -2,6 +2,22 @@
 
 The version is the git tag; the `linker-lw-v0` package carries the same version.
 
+## Unreleased
+
+Documentation, tests and CI only; LW-v0's files, names and physics are those of 1.0.0.
+
+- **Documentation:** the README is a short overview with a quick start; the reference
+  (which file to load, frames, controllers, hands, the 1.x promise, contributing) moved
+  unchanged to `docs/asset-reference.md` and `docs/asset-reference.zh-CN.md`. The products are
+  named `linker-sim-mujoco` and `linker-sim-isaac`. NOTICE gives the camera meshes' current
+  paths (`cameras/…`); MOUNTS.md writes the arm flange's rotation as its Euler angles, and a
+  test checks them against the arm's MJCF.
+- **Example:** `examples/load_lw_v0.py` loads the installed package's `lw_v0.xml` and resets it
+  to `home`, without a viewer.
+- **CI:** checks the documentation's links; records SHA-256 of the wheel and sdist, and both
+  MuJoCo jobs verify them and run the example. A tag `v*` publishes the tested wheel, sdist and
+  `SHA256SUMS` on GitHub Releases once both MuJoCo jobs pass (`docs/releasing.md`).
+
 ## 1.0.0
 
 The files of 0.7.0 with a promise: within 1.x, LW-v0's paths, names, physics and geometry stay
