@@ -35,7 +35,7 @@ Load the station directly from a checkout · [MJCF](assemblies/lw_v0/lw_v0.xml) 
 
 | Project | Use | Asset dependency |
 | --- | --- | --- |
-| [linker-sim-mujoco](https://github.com/linker-bot/linker-sim-mujoco) | Simulate LW-v0 on a CPU | Loads MJCF from the `linker-lw-v0` package at [v1.0.1](https://github.com/linker-bot/linker-sim-assets/tree/v1.0.1). |
+| [linker-sim-mujoco](https://github.com/linker-bot/linker-sim-mujoco) | Simulate LW-v0 on a CPU | Loads MJCF from the `linker-lw-v0` package at [v1.0.1](CHANGELOG.md#101). |
 | [linker-sim-isaac](https://github.com/linker-bot/linker-sim-isaac) | Run LW-v0 environments on a GPU | Loads the `linker-lw-v0` package at [v1.0.0](https://github.com/linker-bot/linker-sim-assets/tree/v1.0.0) and converts its component MJCF to cached USD on first use. 1.0.1 changes only how the table looks in MuJoCo's Filament renderer, which Isaac does not use. |
 | [linker-sim-viser](https://github.com/linker-bot/linker-sim-viser) | Replay A7 Lite recordings | Viser v0.1.0 pins its submodule to [321a1af](https://github.com/linker-bot/linker-sim-assets/tree/321a1afc4db70ec5366eafc556f03626e6e848ba) for the `linker-robot-assets` models and hand decoders. Follow the [Viser installation guide](https://github.com/linker-bot/linker-sim-viser/blob/v0.1.0/README.md) to fetch the Git LFS meshes. |
 
