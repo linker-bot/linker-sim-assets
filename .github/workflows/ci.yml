@@ -70,7 +70,9 @@ jobs:
 
   release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.repository == 'linker-bot/linker-sim-assets'
-    needs: [docs, test]
+    # Gated on what validates the files it publishes. The link check also fetches external
+    # sites, which can be down, so it reports on the tag's run but does not hold the release.
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: write

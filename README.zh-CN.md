@@ -6,28 +6,21 @@
 
 用于仿真与机器人可视化的 URDF、MJCF、网格和控制器参数。Python 数据包 `linker-lw-v0` 提供加载 LW-v0 整站所需的文件。源码仓库还包含独立部件、其他手型和装配工具。
 
-<a name="加载哪个文件"></a>
-
 ## 快速开始
 
-安装 Git 和 uv 后运行以下命令。示例使用固定版本的数据包在 MuJoCo 中加载 LW-v0，并将模型置于 `home` 初始姿态。运行时无需 GPU 或显示器。
+安装 Git 和 uv 后运行以下命令。示例从源码安装 `linker-lw-v0` 数据包，在 MuJoCo 中加载 LW-v0，并将模型置于 `home` 初始姿态。运行时无需 GPU 或显示器。
 
 ```bash
 git clone https://github.com/linker-bot/linker-sim-assets.git
 cd linker-sim-assets
-uv run --no-project --python 3.12 \
-  --with "linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v1.0.0" \
-  --with "mujoco==4.0.1" python examples/load_lw_v0.py
+uv run --no-project --python 3.12 --with . --with "mujoco==4.0.1" python examples/load_lw_v0.py
 ```
 
 预期输出为 `LW-v0: 36 joints; keyframe: home`。 [查看 Python 示例](examples/load_lw_v0.py)
 
-直接加载源码中的整站模型 · [MJCF](assemblies/lw_v0/lw_v0.xml) · [URDF](assemblies/lw_v0/lw_v0.urdf)
+在你自己的项目中依赖该数据包时，请固定到某个发布标签：见[加载哪个文件](docs/asset-reference.zh-CN.md#加载哪个文件)。
 
-<a name="lw-v0"></a>
-<a name="灵巧手"></a>
-<a name="尚未验证"></a>
-<a name="lw-v0-的已知问题"></a>
+直接加载源码中的整站模型 · [MJCF](assemblies/lw_v0/lw_v0.xml) · [URDF](assemblies/lw_v0/lw_v0.urdf)
 
 ## 工作站与部件
 
@@ -45,8 +38,6 @@ uv run --no-project --python 3.12 \
 | [linker-sim-mujoco](https://github.com/linker-bot/linker-sim-mujoco) | 在 CPU 上仿真 LW-v0 | 安装 [v1.0.0](https://github.com/linker-bot/linker-sim-assets/tree/v1.0.0) 的 `linker-lw-v0`，直接加载 MJCF。 |
 | [linker-sim-isaac](https://github.com/linker-bot/linker-sim-isaac) | 在 GPU 上运行 LW-v0 | 安装相同版本的 `linker-lw-v0`，首次使用时将部件 MJCF 转换为 USD 并缓存。 |
 | [linker-sim-viser](https://github.com/linker-bot/linker-sim-viser) | 回放 A7 Lite 数据 | Viser v0.1.0 的子模块锁定在 [321a1af](https://github.com/linker-bot/linker-sim-assets/tree/321a1afc4db70ec5366eafc556f03626e6e848ba)，从该提交加载 `linker-robot-assets` 模型与手部解码器。按 [Viser 安装说明](https://github.com/linker-bot/linker-sim-viser/blob/v0.1.0/README_zh.md) 拉取 Git LFS 网格。 |
-
-<a name="部件和装配体"></a>
 
 ## 装配流程
 
@@ -66,20 +57,9 @@ flowchart TD
 
 ## 文档
 
-<a name="坐标系和单位"></a>
-<a name="mjcf-有而-urdf-无法表达的内容"></a>
-<a name="实测与建模"></a>
-
 - [坐标系和单位](docs/asset-reference.zh-CN.md#坐标系和单位) · [MJCF 有而 URDF 无法表达的内容](docs/asset-reference.zh-CN.md#mjcf-有而-urdf-无法表达的内容) · [实测与建模](docs/asset-reference.zh-CN.md#实测与建模)
 
-<a name="机器人控制器"></a>
-<a name="o6-灵巧手电机handso6motoryaml模型-geared-shaft-v1"></a>
-<a name="ar5_08-机械臂控制器armsar5_08controlleryaml"></a>
-
 - [机器人控制器](docs/asset-reference.zh-CN.md#机器人控制器) · [O6 电机](docs/asset-reference.zh-CN.md#o6-灵巧手电机handso6motoryaml模型-geared-shaft-v1) · [AR5_08 控制器](docs/asset-reference.zh-CN.md#ar5_08-机械臂控制器armsar5_08controlleryaml)
-
-<a name="sdk-通道"></a>
-<a name="贡献者须知"></a>
 
 - [SDK 通道](docs/asset-reference.zh-CN.md#sdk-通道) · [机械安装坐标系](MOUNTS.md) · [贡献者须知](docs/asset-reference.zh-CN.md#贡献者须知)
 
