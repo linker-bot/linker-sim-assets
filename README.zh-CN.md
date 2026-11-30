@@ -35,8 +35,8 @@ uv run --no-project --python 3.12 --with . --with "mujoco==4.0.1" python example
 
 | 项目 | 用途 | 使用的资产 |
 | --- | --- | --- |
-| [linker-sim-mujoco](https://github.com/linker-bot/linker-sim-mujoco) | 在 CPU 上仿真 LW-v0 | 安装 [v1.0.0](https://github.com/linker-bot/linker-sim-assets/tree/v1.0.0) 的 `linker-lw-v0`，直接加载 MJCF。 |
-| [linker-sim-isaac](https://github.com/linker-bot/linker-sim-isaac) | 在 GPU 上运行 LW-v0 | 安装相同版本的 `linker-lw-v0`，首次使用时将部件 MJCF 转换为 USD 并缓存。 |
+| [linker-sim-mujoco](https://github.com/linker-bot/linker-sim-mujoco) | 在 CPU 上仿真 LW-v0 | 安装 [v1.0.1](CHANGELOG.md#101) 的 `linker-lw-v0`，直接加载 MJCF。 |
+| [linker-sim-isaac](https://github.com/linker-bot/linker-sim-isaac) | 在 GPU 上运行 LW-v0 | 安装 [v1.0.0](https://github.com/linker-bot/linker-sim-assets/tree/v1.0.0) 的 `linker-lw-v0`，首次使用时将部件 MJCF 转换为 USD 并缓存。1.0.1 只改变桌面在 MuJoCo Filament 渲染器中的外观，Isaac 不使用该渲染器。 |
 | [linker-sim-viser](https://github.com/linker-bot/linker-sim-viser) | 回放 A7 Lite 数据 | Viser v0.1.0 的子模块锁定在 [321a1af](https://github.com/linker-bot/linker-sim-assets/tree/321a1afc4db70ec5366eafc556f03626e6e848ba)，从该提交加载 `linker-robot-assets` 模型与手部解码器。按 [Viser 安装说明](https://github.com/linker-bot/linker-sim-viser/blob/v0.1.0/README_zh.md) 拉取 Git LFS 网格。 |
 
 ## 装配流程
