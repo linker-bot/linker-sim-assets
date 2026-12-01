@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- L30 left bench, edited by hand: places its units (written by tools/assemble.py from assembly.yaml)
+     and LW-v0's support, and holds the solver options and the home keyframe.
+
+     The solver options are those the hand's policy was trained with: 240 Hz, Euler, Newton,
+     100 iterations, 50 line-search iterations, pyramidal cone, impratio 1, multi-CCD off.
+
+     The hand base (wrist_mount, all of the base link on its +z side) sits flush against the front
+     face of the arm-base column (x = 0.0297) with 0.3 mm to spare, 0.15 m above the table top
+     (z = -0.4998), palm up (base +x up), fingers along +x over the table. -->
+<mujoco model="l30_left_bench">
+  <compiler angle="radian" />
+  <option timestep="0.004166666666666667" integrator="Euler" solver="Newton" iterations="100" ls_iterations="50" cone="pyramidal" impratio="1">
+    <flag multiccd="disable" />
+  </option>
+  <size nconmax="256" njmax="2048" />
+  <asset>
+    <model name="left" file="left.xml" />
+    <model name="top_camera" file="top_camera.xml" />
+    <model name="support" file="../../supports/lw_v0/support.xml" />
+  </asset>
+  <worldbody>
+    <frame pos="0.03 0 -0.3498" quat="0 0.7071067811865476 0 0.7071067811865476">
+      <attach model="left" body="hand_lh_hand_base_link" prefix="left/" />
+    </frame>
+    <frame pos="-0.0302850177 0.0447000213 0.0301550226" quat="0.5000000000000001 -0.5 0.4999999999999999 -0.5">
+      <attach model="top_camera" body="sensor_camera_base_link" prefix="top_camera/" />
+    </frame>
+    <frame pos="0 0 0" quat="1 0 0 0">
+      <attach model="support" body="support" prefix="support/" />
+    </frame>
+  </worldbody>
+  <keyframe>
+    <key name="home" qpos="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" />
+  </keyframe>
+</mujoco>

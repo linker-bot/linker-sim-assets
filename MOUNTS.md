@@ -30,10 +30,15 @@ The component frames these mounts join:
   z pointing away from the arm.
 - **O6 hand** (`hands/o6`): the root `{l,r}h_hand_base_link` is the wrist's mounting face, z
   pointing towards the fingertips. On LW-v0 it sits 0.0205 beyond the flange origin.
+- **L30 hand** (`hands/l30`): the root `{l,r}h_hand_base_link` (site `wrist_mount`) is the
+  wrist's mounting face, z pointing towards the fingertips, x out of the palm; the whole base link
+  lies on its +z side.
 - **Gemini 335L wrist bracket** (`brackets/gemini335l_wrist`): its origin is the flange origin; its
   camera seat looks along the hand, 20° off its axis. Left and right are mirror images.
 - **Cameras** (`cameras/gemini335l`, `cameras/zed2i`): the maker's camera frame, x forward along the
   optical axis, y to the left, z up. The optical frames (`*_optical`, z forward, x right, y down)
   carry the MJCF `<camera>`s with their intrinsics.
 - **Support** (`supports/lw_v0`): table and arm column, origin at the column top between the two
-  arm bases; it has no mounts. `assemblies/lw_v0/lw_v0.xml` places the units on it.
+  arm bases; it has no mounts. `assemblies/lw_v0/lw_v0.xml` places the units on it, and
+  `assemblies/l30_left_bench/l30_left_bench.xml` the L30 left against the column's front face
+  (x = 0.0297).

@@ -2,6 +2,44 @@
 
 The version is the git tag; the `linker-lw-v0` package carries the same version.
 
+## 1.1.0 (unreleased)
+
+**The L30 left is verified, in a new assembly; LW-v0 is unchanged** (its files, its frozen
+physics and the `linker-lw-v0` package are those of 1.0.1).
+
+- **New assembly `assemblies/l30_left_bench/`:** the L30 left hand bolted palm up to the front of
+  LW-v0's arm-base column, 0.15 m above the table, fingers over the table, with LW-v0's top
+  camera and no arms. Its scene holds the solver options the hand was trained with (240 Hz,
+  Euler, Newton, pyramidal cone, impratio 1, multi-CCD off). Frozen in
+  `tests/verified/l30_left_bench.json`; from 1.1.0 on it is covered by the 1.x promise like
+  LW-v0.
+- **L30 left: the corrected geometry, confirmed by the hardware team.** At the zero pose, in the
+  hand base's frame:
+  - the four `mcp_roll` joints turn the other way (their axes are reversed);
+  - the thumb: `cmc_yaw` is unchanged, `cmc_roll`'s axis turns by 7°, the `mcp` and `dip`
+    axes by 40°;
+  - the wrist joint is 1 mm farther from the base (229.5 → 230.5 mm), and so is everything beyond it;
+  - `lh_index_mcp_pitch` upper limit 1.57 → 1.518 rad, as on the right hand;
+  - masses: wrist carpal link 0.707 → 0.076 kg (as on the right hand), index, middle and ring
+    proximal links 5.07 → 4.79 g; the hand 1.90 → 1.27 kg;
+  - the visual meshes are those of the corrected model (grey until the hardware team's colours).
+- **L30 left: the physics a deployed in-hand rotation policy was trained with:**
+  - position drives kp 1, kv 0.1 on the 16 finger joints, with joint armature 5e-4, damping 0.01
+    and friction loss 0.01; before, kp 200, kv 0, damping 4, friction loss 0.5;
+  - the wrist pitch drive kp 1000, kv 20 (armature 0.1), which holds the wrist;
+  - contact: collision shapes are convex hulls in `meshes/collision/` (before: hulls MuJoCo built
+    from the visual meshes), friction 0.5; the fingertips (`lh_<finger>_elastomer`) 2.0 / 0.1 /
+    0.02 with solref 0.02 1 and solimp 0.95 0.99 0.001;
+  - the drives are ordered as the policy's actions: the 16 finger drives, then the wrist.
+    The names are unchanged.
+  - `l30_left.xml` carries the training solver options, so it loads alone with them.
+- **L30 left URDF** is now written by `tools/assemble.py`. Effort and velocity are 0: the MJCF
+  states no force limit, and the L30 has no controller data (`tools/urdf.py` now writes velocity
+  0 for a robot without any, as it writes effort 0 without a force limit).
+- **L30 right is unchanged** and not yet verified. It now differs from the left in drives,
+  contact settings and collision shapes.
+- Package `linker-lw-v0` 1.1.0, with the same files as 1.0.1.
+
 ## 1.0.1
 
 A matte table, and documentation, tests and CI; LW-v0's paths, names, physics and geometry are
