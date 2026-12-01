@@ -8,7 +8,7 @@
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/l30/meshes/visual/lh_hand_base_link_vis.obj"/></geometry></visual>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/l30/meshes/collision/lh_hand_base_link_col.obj"/></geometry></collision>
   </link>
-  <joint name="left/hand_lh_hand_base_link_fixed" type="fixed"><parent link="world"/><child link="left/hand_lh_hand_base_link"/><origin xyz="0.03 0 -0.3498" rpy="0 -1.570796327 -3.141592654"/></joint>
+  <joint name="left/hand_lh_hand_base_link_fixed" type="fixed"><parent link="world"/><child link="left/hand_lh_hand_base_link"/><origin xyz="0.5395 0.0047 -0.4648" rpy="0 -1.570796327 0"/></joint>
   <link name="left/hand_lh_wrist_carpal_link0">
     <inertial><origin xyz="-0.005478622719 -0.000831657004 0.03454738029" rpy="1.474690519 0.0136483027 -0.02034120435"/><mass value="0.07581399979"/><inertia ixx="5.228716816e-05" ixy="0" ixz="0" iyy="3.41944513e-05" iyz="0" izz="2.11241335e-05"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/l30/meshes/visual/lh_wrist_carpal_link0_vis.obj"/></geometry></visual>

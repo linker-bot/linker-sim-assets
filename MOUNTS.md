@@ -40,5 +40,5 @@ The component frames these mounts join:
   carry the MJCF `<camera>`s with their intrinsics.
 - **Support** (`supports/lw_v0`): table and arm column, origin at the column top between the two
   arm bases; it has no mounts. `assemblies/lw_v0/lw_v0.xml` places the units on it, and
-  `assemblies/l30_left_bench/l30_left_bench.xml` the L30 left against the column's front face
-  (x = 0.0297).
+  `assemblies/l30_left_bench/l30_left_bench.xml` the L30 left lying on the table top
+  (z = -0.4998).

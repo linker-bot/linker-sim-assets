@@ -1,5 +1,5 @@
-# L30 left bench: the LinkerHand L30 (left) bolted palm up to the front of LW-v0's arm-base
-# column, its fingers over the table, with LW-v0's top camera and no arms. The hand is the model
+# L30 left bench: the LinkerHand L30 (left) lying palm up on the centre of LW-v0's table, its
+# fingers towards the arm-base column, with LW-v0's top camera and no arms. The hand is the model
 # a policy was trained and deployed on (in-hand rotation of a cylinder about the vertical).
 #
 # The format is assemblies/lw_v0/assembly.yaml's: tools/assemble.py writes the units (left.xml,

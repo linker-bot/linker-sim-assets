@@ -7,9 +7,8 @@ The version is the git tag; the `linker-lw-v0` package carries the same version.
 **The L30 left is verified, in a new assembly; LW-v0 is unchanged** (its files, its frozen
 physics and the `linker-lw-v0` package are those of 1.0.1).
 
-- **New assembly `assemblies/l30_left_bench/`:** the L30 left hand bolted palm up to the front of
-  LW-v0's arm-base column, 0.15 m above the table, fingers over the table, with LW-v0's top
-  camera and no arms. Its scene holds the solver options the hand was trained with (240 Hz,
+- **New assembly `assemblies/l30_left_bench/`:** the L30 left hand lying palm up on the centre
+  of LW-v0's table, fingers towards the arm-base column, with LW-v0's top camera and no arms. Its scene holds the solver options the hand was trained with (240 Hz,
   Euler, Newton, pyramidal cone, impratio 1, multi-CCD off). Frozen in
   `tests/verified/l30_left_bench.json`; from 1.1.0 on it is covered by the 1.x promise like
   LW-v0.

@@ -100,8 +100,8 @@ joints with limits, couplings as `mimic`, damping and friction. In it:
 
 ## L30 left bench
 
-The L30 left hand on LW-v0's support, without the arms: its base is bolted palm up to the front
-face of the arm-base column, and the fingers reach over the table. The hand is the model an
+The L30 left hand on LW-v0's support, without the arms: it lies palm up on the centre of the
+table, its fingers towards the arm-base column and the top camera. The hand is the model an
 in-hand rotation policy (a 4 cm cylinder turned about the vertical) was trained with, in Isaac
 Lab on MuJoCo-Warp and in MuJoCo; the same physics were deployed on the real hand. The geometry
 is the corrected L30 left, confirmed by the hardware team.
@@ -110,7 +110,7 @@ is the corrected L30 left, confirmed by the hardware team.
 | --- | --- |
 | Joints | 21: the wrist pitch, 16 driven finger joints (thumb 4, each other finger 3), and each finger's DIP joint coupled 1:1 to its PIP |
 | Drives | Position drives (`<actuator>`) on the 16 finger joints, kp 1 N·m/rad, kv 0.1 N·m·s/rad, no force limit; and on the wrist pitch, kp 1000, kv 20, which holds the wrist at its target. The finger drives come first, in the policy's action order |
-| Placement | The hand base (`left/hand_lh_hand_base_link`, site `wrist_mount`) at (0.030, 0, -0.3498) against the column's front face (x = 0.0297), 0.15 m above the table top; palm up (the base's +x along the world's +z), fingers along +x |
+| Placement | The hand base (`left/hand_lh_hand_base_link`, site `wrist_mount`) at (0.5395, 0.0047, -0.4648); palm up (the base's +x along the world's +z), fingers along -x, the orientation it was trained in. The back of the base link lies on the table top (z = -0.4998) and the hand's footprint (x 0.146 to 0.539) is centred on the table. Base link and table are both fixed and never collide; the moving links stay at least 12 mm above the table |
 | Home pose | Keyframe `home` in `l30_left_bench.xml`: every joint at 0, the hand open |
 | Physics | 240 Hz (`timestep` 1/240 s), Euler, Newton solver (100 iterations, 50 line-search iterations), pyramidal friction cone, impratio 1, multi-CCD off; in `<option>` of `l30_left_bench.xml` and of `hands/l30/l30_left.xml` |
 | Camera | `top_camera/sensor_left_optical`, as in LW-v0 |
