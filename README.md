@@ -66,7 +66,7 @@ Edit the component MJCF, [assembly manifest](assemblies/lw_v0/assembly.yaml) or 
 
 ## Versions
 
-The 1.x series preserves the verified LW-v0 paths, names, physics and geometry, and from 1.1.0 on those of the L30 left bench. See the [version contract](docs/asset-reference.md#versions) and [changelog](CHANGELOG.md).
+The 1.x series preserves the verified LW-v0 paths, names, physics and geometry, and from 1.1.0 on those of the L30 left bench and the L30 right (the left mirrored). See the [version contract](docs/asset-reference.md#versions) and [changelog](CHANGELOG.md).
 
 ## Licence
 

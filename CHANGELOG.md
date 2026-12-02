@@ -2,7 +2,7 @@
 
 The version is the git tag; the `linker-lw-v0` package carries the same version.
 
-## 1.1.0 (unreleased)
+## 1.1.0
 
 **The L30 left is verified, in a new assembly, and the L30 right is its mirror; LW-v0 is
 unchanged** (its files, its frozen physics and the `linker-lw-v0` package are those of 1.0.1).
