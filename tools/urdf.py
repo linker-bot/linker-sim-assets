@@ -9,7 +9,8 @@ root link (a component, which must sit at its own origin).
 
 URDF wants a velocity limit, which MJCF doesn't carry. It comes from the controller data next to
 the component (`controller.yaml` `max_velocity`, `motor.yaml` `speed_limit`); a coupled joint
-gets |multiplier| x its driver's.
+gets |multiplier| x its driver's. A robot without controller data (the L30) gets velocity 0, as
+it gets effort 0 without a force limit: no limit is stated.
 """
 
 import os
@@ -63,7 +64,10 @@ def velocity_limits(folder):
 
 
 def velocity_of(joint, limits):
-    """The limit whose pattern names this joint (the name ends with it, after any prefix)."""
+    """The limit whose pattern names this joint (the name ends with it, after any prefix); 0 when
+    there is no controller data at all. With controller data, each joint needs exactly one."""
+    if not limits:
+        return 0.0
     found = [v for pattern, v in limits.items()
              if re.search(r"(^|[/_])" + re.escape(pattern).replace(r"\{S\}", "[LRlr]") + "$", joint)]
     assert len(found) == 1, f"joint {joint}: {len(found)} velocity limits in the controller data"

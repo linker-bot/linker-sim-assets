@@ -2,6 +2,55 @@
 
 The version is the git tag; the `linker-lw-v0` package carries the same version.
 
+## 1.1.0 (unreleased)
+
+**The L30 left is verified, in a new assembly, and the L30 right is its mirror; LW-v0 is
+unchanged** (its files, its frozen physics and the `linker-lw-v0` package are those of 1.0.1).
+
+- **New assembly `assemblies/l30_left_bench/`:** the L30 left hand lying palm up on the centre
+  of LW-v0's table, fingers towards the arm-base column, with LW-v0's top camera and no arms. Its scene holds the solver options the hand was trained with (240 Hz,
+  Euler, Newton, pyramidal cone, impratio 1, multi-CCD off). Frozen in
+  `tests/verified/l30_left_bench.json`; from 1.1.0 on it is covered by the 1.x promise like
+  LW-v0.
+- **L30 left: the corrected geometry, confirmed by the hardware team.** At the zero pose, in the
+  hand base's frame:
+  - the four `mcp_roll` joints turn the other way (their axes are reversed);
+  - the thumb: `cmc_yaw` is unchanged, `cmc_roll`'s axis turns by 7°, the `mcp` and `dip`
+    axes by 40°;
+  - the wrist joint is 1 mm farther from the base (229.5 → 230.5 mm), and so is everything beyond it;
+  - `lh_index_mcp_pitch` upper limit 1.57 → 1.518 rad, as on the right hand;
+  - masses: wrist carpal link 0.707 → 0.076 kg (as on the right hand), index, middle and ring
+    proximal links 5.07 → 4.79 g; the hand 1.90 → 1.27 kg;
+  - the visual meshes are those of the corrected model, coloured after the hardware team's
+    materials and lightened for the viewers: the hand a matte dark grey (`l30_dark`), the forearm
+    panel, the palm's rim and the back of the hand a glossy metallic grey (`l30_grey`). The base
+    and the palm have a second visual mesh for the grey (`lh_<link>_grey_vis.obj`).
+    `l30_palette.png` is now a 3072 × 2048 atlas, shared by both hands.
+- **L30 left: the physics a deployed in-hand rotation policy was trained with:**
+  - position drives kp 1, kv 0.1 on the 16 finger joints, with joint armature 5e-4, damping 0.01
+    and friction loss 0.01; before, kp 200, kv 0, damping 4, friction loss 0.5;
+  - the wrist pitch drive kp 1000, kv 20 (armature 0.1), which holds the wrist;
+  - contact: collision shapes are convex hulls in `meshes/collision/` (before: hulls MuJoCo built
+    from the visual meshes), friction 0.5; the fingertips (`lh_<finger>_elastomer`) 2.0 / 0.1 /
+    0.02 with solref 0.02 1 and solimp 0.95 0.99 0.001;
+  - the drives are ordered as the policy's actions: the 16 finger drives, then the wrist.
+    The names are unchanged.
+  - `l30_left.xml` carries the training solver options, so it loads alone with them.
+- **L30 left URDF** is now written by `tools/assemble.py`. Effort and velocity are 0: the MJCF
+  states no force limit, and the L30 has no controller data (`tools/urdf.py` now writes velocity
+  0 for a robot without any, as it writes effort 0 without a force limit).
+- **L30 right: the verified left, mirrored.** Its geometry is unchanged: it was already the
+  model the hardware team mirrored, (x, y, z) → (x, −y, z), to make the corrected left. It now
+  takes everything else from the left, mirrored by the same build (`--side right`): the drives,
+  joint and contact physics, the convex-hull collision shapes, the colours (`rh_<link>_vis.obj`,
+  `rh_<link>_grey_vis.obj`, texture coordinates into the shared palette) and the solver options;
+  its drives are ordered as the left's. Its URDF is now written by `tools/assemble.py` (its
+  `STANDALONE` list). `tests/test_assets.py` checks that it is the left mirrored (frames,
+  inertias, joint axes, every mesh, every physics parameter) and that, driven by the same
+  commands, both hands take the same joint angles. It has no assembly; from 1.1.0 on it is
+  covered by the 1.x promise with the left.
+- Package `linker-lw-v0` 1.1.0, with the same files as 1.0.1.
+
 ## 1.0.1
 
 A matte table, and documentation, tests and CI; LW-v0's paths, names, physics and geometry are

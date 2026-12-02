@@ -27,8 +27,9 @@ Load the station directly from a checkout · [MJCF](assemblies/lw_v0/lw_v0.xml) 
 | Asset | Contents | Validation |
 | --- | --- | --- |
 | [LW-v0 workstation](assemblies/lw_v0) | Two AR5_08 arms with O6 hands, Gemini 335L wrist cameras, a ZED 2i overhead camera and the table | Simulated in MuJoCo and Isaac. The wrist cameras sit 16.4 mm above their bracket CAD positions. The top optical frames are 22.7 mm ahead of the manufacturer's positions. [Camera offsets](docs/asset-reference.md#known-issues-of-lw-v0) |
-| [AR5_08](arms/ar5_08), [O6](hands/o6), [flanges](flanges), [brackets](brackets), [cameras](cameras), [support](supports/lw_v0) | Standalone component models in the checkout | Verified as parts of LW-v0. The downstream simulators implement the arm and hand controllers. [Controller models](docs/asset-reference.md#robot-controllers) |
-| [L6](hands/l6), [L20 Lite](hands/l20lite), [L25](hands/l25), [L30](hands/l30) | Left and right URDF, MJCF, meshes and SDK channel maps | Models compile and pass structural checks. Dynamics still need validation. The L30 wrist masses are recorded as 0.707 kg on the left and 0.076 kg on the right. [Known differences](docs/asset-reference.md#not-yet-verified) |
+| [L30 left bench](assemblies/l30_left_bench) | The L30 left hand lying palm up on LW-v0's table, with the ZED 2i overhead camera | Verified: the hand's geometry is confirmed by the hardware team, and its physics are those an in-hand rotation policy was trained with. Coloured after the hardware team's materials: a matte dark grey hand, metallic grey trim. [L30 left bench](docs/asset-reference.md#l30-left-bench) |
+| [AR5_08](arms/ar5_08), [O6](hands/o6), [L30 left and right](hands/l30), [flanges](flanges), [brackets](brackets), [cameras](cameras), [support](supports/lw_v0) | Standalone component models in the checkout | Verified as parts of LW-v0 or the L30 left bench; the L30 right is the verified left mirrored, with its physics (checked by the tests). The downstream simulators implement the arm and hand controllers. [Controller models](docs/asset-reference.md#robot-controllers) |
+| [L6](hands/l6), [L20 Lite](hands/l20lite), [L25](hands/l25) | Left and right URDF, MJCF, meshes and SDK channel maps | Models compile and pass structural checks. Dynamics still need validation. [Known differences](docs/asset-reference.md#not-yet-verified) |
 | [Earlier workstations and components](https://github.com/linker-bot/linker-sim-assets/tree/v0.4.0) | A7, A7 Lite, P7 and other workstation models | Use the historical revision for these assets. A7 Lite replay uses the specific Viser pin in the table below. |
 
 ### Downstream projects
@@ -65,7 +66,7 @@ Edit the component MJCF, [assembly manifest](assemblies/lw_v0/assembly.yaml) or 
 
 ## Versions
 
-The 1.x series preserves the verified LW-v0 paths, names, physics and geometry. See the [version contract](docs/asset-reference.md#versions) and [changelog](CHANGELOG.md).
+The 1.x series preserves the verified LW-v0 paths, names, physics and geometry, and from 1.1.0 on those of the L30 left bench. See the [version contract](docs/asset-reference.md#versions) and [changelog](CHANGELOG.md).
 
 ## Licence
 

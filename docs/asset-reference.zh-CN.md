@@ -6,12 +6,12 @@
 
 | 你使用 | 加载 |
 | --- | --- |
-| MuJoCo | `assemblies/lw_v0/lw_v0.xml`（整个工作站），或单个单元：`left.xml`、`right.xml`、`top_camera.xml`。单独加载一个部件：该部件目录中的 `.xml`，例如 `arms/ar5_08/ar5_08_left.xml`、`hands/<hand>/<hand>_<side>.xml` |
-| ROS、Isaac Sim、PyBullet、Drake、viser 等 URDF 工具 | `assemblies/lw_v0/lw_v0.urdf`，或某个部件的 `.urdf`，例如 `hands/<hand>/<hand>_<side>.urdf` |
+| MuJoCo | `assemblies/lw_v0/lw_v0.xml`（整个工作站）或 `assemblies/l30_left_bench/l30_left_bench.xml`，或单个单元：`left.xml`、`right.xml`、`top_camera.xml`。单独加载一个部件：该部件目录中的 `.xml`，例如 `arms/ar5_08/ar5_08_left.xml`、`hands/<hand>/<hand>_<side>.xml` |
+| ROS、Isaac Sim、PyBullet、Drake、viser 等 URDF 工具 | `assemblies/lw_v0/lw_v0.urdf` 或 `assemblies/l30_left_bench/l30_left_bench.urdf`，或某个部件的 `.urdf`，例如 `hands/<hand>/<hand>_<side>.urdf` |
 | Python（`linker-sim-mujoco`、`linker-sim-isaac`） | 从本仓库的某个标签安装 `linker-lw-v0`，例如在 `pyproject.toml` 中写 `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v1.0.1"`；然后 `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
 
 `linker-lw-v0` 包含 LW-v0 的文件（路径与本仓库相同）、它用到的 O6 网格，以及
-`hands/o6/sdk_channels.yaml`、`motor.yaml` 以及 `arms/ar5_08/controller.yaml`。包中没有代码。其他文件请克隆本仓库或下载 ZIP。
+`hands/o6/sdk_channels.yaml`、`motor.yaml` 以及 `arms/ar5_08/controller.yaml`。包中没有代码。其他文件（包括 L30 左手台架）请克隆本仓库或下载 ZIP。
 
 `lw_v0.xml` 用 MuJoCo 的 `<attach>` 放置四个单元：`left.xml`、`right.xml`（各为一个关节链：机械臂、
 法兰、灵巧手、相机支架和腕部相机）、`top_camera.xml`（装在立柱支架上的 ZED 2i）以及工作台。不支持
@@ -24,7 +24,7 @@
 （安装坐标系），由父部件决定子部件的位置。[MOUNTS.md](../MOUNTS.md) 列出每个安装坐标系、它的坐标轴以及能装在
 上面的部件。每项信息只存在于一个文件中：LW-v0 中的 O6 就是 `hands/o6/o6_<side>.xml`，而不是它的副本。
 
-装配体（`assemblies/lw_v0/`）由部件组成，通过两个手工编辑的文件描述：`assembly.yaml` 列出每个单元的部件、
+装配体（`assemblies/lw_v0/`、`assemblies/l30_left_bench/`）由部件组成，通过两个手工编辑的文件描述：`assembly.yaml` 列出每个单元的部件、
 它们的名称前缀以及各自装在哪个安装坐标系上；`lw_v0.xml` 放置各单元，并包含求解器选项和初始姿态关键帧。
 MJCF 无法把一个部件放进另一个已连接的部件内部，因此由 `tools/assemble.py` 生成各单元（`left.xml`、
 `right.xml`、`top_camera.xml`）和 `lw_v0.urdf`：它把每个部件的 XML 复制到其安装坐标系中，给名称加上前缀，
@@ -40,6 +40,8 @@ MJCF 无法把一个部件放进另一个已连接的部件内部，因此由 `t
   `bracket_`、`camera_`；`top_camera/` + `sensor_`；`support/`），例如
   `left/arm_AR5_5_08L_W4C4A6_joint_1`、`left/hand_lh_index_mcp_pitch`。`lw_v0.urdf` 使用相同的名称。
   部件自己的文件使用部件自身的名称（`lh_index_mcp_pitch`）。
+- L30 左手台架使用 LW-v0 的世界坐标系（同一个支撑件、同一位置）和相同的前缀：`left/hand_`（灵巧手）、
+  `top_camera/sensor_`、`support/`。
 
 ## LW-v0
 
@@ -87,6 +89,26 @@ URDF 无法表达以下内容，因此它们只在 MJCF 中：
   并非实测。
 - 相机外壳：制造商自己的网格（见 NOTICE）。
 
+## L30 左手台架
+
+L30 左手放在 LW-v0 的支撑件上，没有机械臂：手掌心朝上平放在工作台中央，手指朝向机械臂底座立柱和顶部
+相机。这只手就是手内旋转策略（让一个 4 cm 圆柱绕竖直轴转动）训练所用的模型，训练在 Isaac Lab（MuJoCo-Warp）
+和 MuJoCo 中完成；同样的物理参数曾部署到真实的手上。几何是修正后的 L30 左手，已由硬件团队确认。
+
+| | |
+| --- | --- |
+| 关节 | 21 个：腕部俯仰、16 个驱动的手指关节（拇指 4 个，其他每指 3 个），以及每根手指 1:1 耦合到 PIP 的 DIP 关节 |
+| 驱动 | 16 个手指关节上的位置驱动（`<actuator>`），kp 1 N·m/rad，kv 0.1 N·m·s/rad，无力矩限制；腕部俯仰上 kp 1000、kv 20，把腕部保持在目标位置。手指驱动在前，顺序与策略的动作相同 |
+| 位置 | 手的底座（`left/hand_lh_hand_base_link`，站点 `wrist_mount`）在 (0.5395, 0.0047, -0.4648)；掌心朝上（底座 +x 沿世界 +z），手指沿 -x，即训练时的朝向。底座连杆的背面贴在台面上（z = -0.4998），整只手的投影（x 0.146 到 0.539）在工作台中央。底座连杆和工作台都是固定的，不会发生碰撞；活动连杆始终高出台面至少 12 mm |
+| 初始姿态 | `l30_left_bench.xml` 中的关键帧 `home`：所有关节为 0，手张开 |
+| 物理 | 240 Hz（`timestep` 1/240 s）、Euler、Newton 求解器（100 次迭代、50 次线搜索迭代）、棱锥摩擦锥、impratio 1、关闭 multi-CCD；在 `l30_left_bench.xml` 和 `hands/l30/l30_left.xml` 的 `<option>` 中 |
+| 相机 | `top_camera/sensor_left_optical`，与 LW-v0 相同 |
+
+与 LW-v0 的手不同，L30 的刚体没有重力补偿。它的关节 armature 5e-4、阻尼 0.01、摩擦损耗 0.01（腕部：
+armature 0.1）。碰撞形状是各连杆网格的凸包（`meshes/collision/`），摩擦 0.5。指尖（`lh_<finger>_elastomer`）
+有自己的接触参数：摩擦 2.0 / 0.1 / 0.02，solref 0.02 1，solimp 0.95 0.99 0.001。L30 的控制器没有建模：驱动就是
+策略训练时的驱动。`l30_left.urdf` 的 effort 和 velocity 为 0，因为没有给出限值。
+
 ## 机器人控制器
 
 真实的机械臂和灵巧手在指令与关节之间都有控制器。它们的行为不在 URDF 或 MJCF 中，这两种文件只描述机构和
@@ -129,7 +151,13 @@ xCore 控制器让关节沿时间最优、限制加加速度的轨迹运动，�
 每个灵巧手目录包含 `<hand>_left.urdf`、`<hand>_left.xml`，右手同理，以及 `sdk_channels.yaml` 和 `meshes/`。
 
 - **O6**：LW-v0 中的灵巧手，单独使用：驱动、接触参数、碰撞凸包、耦合和求解器选项都与 LW-v0 中相同。
-- **L6、L20 Lite、L25、L30**：内容与 v0.4.0 相同。它们以视觉网格的凸包进行碰撞。在获得它们的真实颜色之前（O6 已有），它们显示为统一的中性灰色。
+- **L30 左手**：[L30 左手台架](#l30-左手台架)中的灵巧手，单独使用：物理参数和求解器选项与台架中相同。颜色依据硬件
+  团队的材质，并调亮以便在查看器中看清手的形状：手上黑色的部分为哑光深灰（`l30_dark`），银色的部分（前臂面板、
+  掌缘、手背）为有光泽的金属灰（`l30_grey`）。
+- **L30 右手**：L30 左手的镜像，(x, y, z) → (x, −y, z)，即硬件团队由右手生成修正版左手的方式。它的几何就是
+  v0.4.0 的右手，没有改变（左手是它的镜像）；驱动、关节和接触物理参数、碰撞凸包、颜色和求解器选项都取自左手并镜像。
+  `tests/test_assets.py` 检查它是左手的镜像，并检查在相同指令下两只手的关节角相同。它没有单独的装配体。
+- **L6、L20 Lite、L25**：内容与 v0.4.0 相同。它们以视觉网格的凸包进行碰撞。在获得它们的真实颜色之前（O6 已有），它们显示为统一的中性灰色。
 
 ### SDK 通道
 
@@ -150,12 +178,11 @@ xCore 控制器让关节沿时间最优、限制加加速度的轨迹运动，�
 
 ### 尚未验证
 
-L6、L20 Lite、L25 和 L30 能在 MuJoCo 中编译，其 URDF 与 MJCF 一致（见下面的测试），但我们尚未仿真
+L6、L20 Lite 和 L25 能在 MuJoCo 中编译，其 URDF 与 MJCF 一致（见下面的测试），但我们尚未仿真
 验证。它们的数据中已知的差异（待与硬件团队一起修正）：
 
 - 左右手不一致：L25 的 URDF effort/velocity（左手 100/1，右手 1/100）；L20 Lite 的连杆质量（最多相差
-  2.3 倍）、两个 effort 限制以及无名指/小指耦合（左 1.30，右 1.34）；L30 的腕部连杆质量（左 0.707 kg，
-  右 0.076 kg）、食指 MCP 限位（1.57 / 1.518 rad）以及拇指的 effort/velocity。
+  2.3 倍）、两个 effort 限制以及无名指/小指耦合（左 1.30，右 1.34）。
 - URDF 中的关节阻尼和摩擦与 MJCF 不同（MJCF：阻尼 4–5，摩擦损耗 0.5）。
 - 它们的 MJCF 驱动没有力矩限制。
 
@@ -171,44 +198,48 @@ LW-v0 保留了两个产品验证时的几何。以下问题推迟到后续工�
 每个版本是一个 git 标签 `v<主版本>.<次版本>.<修订号>`；`linker-lw-v0` 包的版本号与之相同。固定（pin）一个
 标签（或它的提交），得到的就是那一版的文件。
 
-**1.x 保持不变的内容**（从 1.0.0 起，直到 2.0.0），针对 LW-v0 及组成它的部件：
+**1.x 保持不变的内容**（从 1.0.0 起，直到 2.0.0），针对 LW-v0 及组成它的部件；从 1.1.0 起，同样适用于
+L30 左手台架（`assemblies/l30_left_bench/`，冻结在 `tests/verified/l30_left_bench.json`）及其部件（L30 左手、
+支撑件、ZED 2i 及其支架），以及由测试保证为左手镜像的 L30 右手：
 
-- **路径：** `assemblies/lw_v0/lw_v0.xml`、`left.xml`、`right.xml`、`top_camera.xml`、`lw_v0.urdf`，以及每个
+- **路径：** `assemblies/lw_v0/lw_v0.xml`、`left.xml`、`right.xml`、`top_camera.xml`、`lw_v0.urdf`；
+  `assemblies/l30_left_bench/l30_left_bench.xml`、`left.xml`、`top_camera.xml`、`l30_left_bench.urdf`；以及每个
   部件的 MJCF 和 URDF 的当前位置。wheel 中的整站文件、网格与支撑件 MJCF 保留源码相对路径，位于 `linker_lw_v0/` 下，另有
   `hands/o6/sdk_channels.yaml`、`hands/o6/motor.yaml` 和 `arms/ar5_08/controller.yaml`。
 - **名称：** 每个刚体、关节、站点（site）、相机、驱动（`<actuator>`）和耦合（`<equality>`）的名称，包括
-  LW-v0 中的名称（`left/hand_lh_index_mcp_pitch`）和各部件自身文件中的名称（`lh_index_mcp_pitch`）；关键帧
+  装配体中的名称（`left/hand_lh_index_mcp_pitch`）和各部件自身文件中的名称（`lh_index_mcp_pitch`）；关键帧
   `home` 及其姿态。
-- **物理：** LW-v0 编译后的模型，即 CI 在每次修改时检查的 `tests/verified/lw_v0.json`：刚体、质量和惯量、
+- **物理：** 装配体编译后的模型，即 CI 在每次修改时检查的 `tests/verified/<装配体>.json`：刚体、质量和惯量、
   关节及其限位、驱动及其增益、耦合、接触设置和排除、碰撞形状、求解器选项。O6 的 SDK 通道映射、其电机模型
-  （`geared-shaft-v1`）和常数，以及机械臂控制器的限值都保持不变（同样记录在该文件中）。
-- **几何：** LW-v0 的可视网格保持其形状和位置（同样记录在该文件中）。
+  （`geared-shaft-v1`）和常数，以及机械臂控制器的限值都保持不变（同样记录在该文件中），L30 的 SDK 通道映射也一样。
+- **几何：** 装配体的可视网格保持其形状和位置（同样记录在该文件中）。
 
 **1.x 中可能变化的内容：**
 
 - **次版本**（1.1.0）新增：新的机器人、部件和装配体，新文件，新名称。也可以修正颜色（可视网格的材质）。
 - **修订版本**（1.0.1）修复上述承诺不涵盖的内容：文档、测试、工具、文件格式和注释，以及文件内部网格、材质、
   纹理和默认类（default class）的名称。
-- **不在承诺范围内：** L6、L20 Lite、L25 和 L30 灵巧手，我们尚未在仿真中验证它们（见[尚未验证](#尚未验证)）。
+- **不在承诺范围内：** L6、L20 Lite、L25 灵巧手，我们尚未在仿真中验证它们（见[尚未验证](#尚未验证)）。
   任何 1.x 版本都可能修改它们；验证之后，它们各自加入承诺。另外，`tools/` 和 `tests/` 面向贡献者，也不在
   承诺范围内。
 
-其他任何改变，例如修改 LW-v0 的物理或几何、重命名关节，要么作为与 LW-v0 并列的新装配体（LW-v1，例如修复
+其他任何改变，例如修改已验证装配体的物理或几何、重命名关节，要么作为与它并列的新装配体（LW-v1，例如修复
 上面的已知问题），要么作为 2.0.0。每项改变都会列在更新日志（CHANGELOG）中。
 
 ## 贡献者须知
 
-编辑部件的 MJCF、`assembly.yaml` 和装配体的场景文件（`lw_v0.xml`）；然后生成其余文件：
+编辑部件的 MJCF、`assembly.yaml` 和装配体的场景文件（`lw_v0.xml`、`l30_left_bench.xml`）；然后生成其余文件：
 
 ```
 uv run --group test python tools/assemble.py
 ```
 
-它会重写每个装配体的单元和 URDF，以及装配体用到的每个部件的 URDF（四种尚未验证的灵巧手保留各自的 URDF）。
+它会重写每个装配体的单元和 URDF，装配体用到的每个部件的 URDF，以及 L30 右手的 URDF（尚未验证的灵巧手保留各自的 URDF）。L30 左右手的
+MJCF 和网格本身由生成左手训练模型的脚本生成（右手用 `--side right`），因此只整体替换，不在这里编辑。
 不要编辑生成的文件：每个生成的文件开头都有一条注释说明这一点；如果它们与工具生成的结果不同，CI 会失败。
 `tests/test_assets.py` 检查：每个 MJCF 都能编译；每个 URDF 与其 MJCF 一致（关节、耦合、质量、惯量、初始
 姿态下的连杆位姿、网格文件）；每个被引用的文件都存在，且每个网格都被使用；网格格式；SDK 通道和控制器文件；
-生成的文件是最新的，且与 MuJoCo 自身的组合结果相同；以及 LW-v0 的物理仍与验证时一致：
+生成的文件是最新的，且与 MuJoCo 自身的组合结果相同；以及每个已验证装配体的物理仍与验证时一致：
 
 ```
 uv run --group test pytest
@@ -216,13 +247,14 @@ uv run --group test pytest
 
 CI 在 MuJoCo 3.17.0 和 4.0.1 上运行测试，并构建、安装 `linker-lw-v0` 包。
 
-**已验证的装配体是冻结的。** `tests/verified/lw_v0.json` 是 LW-v0 在初始姿态下、世界坐标系中编译后的物理
+**已验证的装配体是冻结的。** `tests/verified/<装配体>.json`（`lw_v0.json`、`l30_left_bench.json`）是装配体在初始姿态下、世界坐标系中编译后的物理
 （刚体、关节、驱动、耦合、接触、碰撞形状、选项、可视几何）及其部件的控制器数据。改变它的部件修改会使测试失败。如果这一改变是有意的，
-请重新生成该文件（`python tools/verified.py lw_v0`），并让这次修改成为一个新的主版本；或者新建一个装配体
+请重新生成该文件（`python tools/verified.py <装配体>`），并让这次修改成为一个新的主版本；或者新建一个装配体
 （见[版本](#版本)）。
 
 网格：每个连杆一个 `.obj`，即 `meshes/visual/<link>_vis.obj`，配一个 `.mtl`；每个部件或机器人一张
-`<folder>_palette.png`。颜色是指向调色板的纹理坐标，因此 URDF 工具和 MuJoCo 显示相同的颜色。调色板以其所在
+`<folder>_palette.png`。使用两种材质的连杆另有一个 `meshes/visual/<link>_<material>_vis.obj`（L30 左右手的底座和
+手掌：`_grey`）。颜色是指向调色板的纹理坐标，因此 URDF 工具和 MuJoCo 显示相同的颜色。调色板以其所在
 目录命名，这样把纹理收集到同一目录的工具（如 USD 转换器）不会让不同的调色板互相覆盖。碰撞网格为
 `meshes/collision/<link>_col.obj`。不使用 STL、glTF 或其他格式。
 

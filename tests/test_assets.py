@@ -318,6 +318,105 @@ def test_sdk_channels_name_each_actuated_joint_once(hand, side):
         assert sorted(names) == driven, f"{key}: {sorted(set(names) ^ set(driven))}"
 
 
+# ---------------------------------------------------------------- L30 right = verified left, mirrored
+
+MIRROR = np.diag([1.0, -1.0, 1.0])  # (x, y, z) -> (x, -y, z), how the left was made from the right
+
+
+def _l30_pair():
+    """The verified L30 left and the L30 right, and index maps left -> right by name."""
+    left = mujoco.MjModel.from_xml_path(str(ROOT / "hands/l30/l30_left.xml"))
+    right = mujoco.MjModel.from_xml_path(str(ROOT / "hands/l30/l30_right.xml"))
+
+    def index(kind, n):
+        names = [mujoco.mj_id2name(right, kind, i) for i in range(getattr(right, n))]
+        lefts = [mujoco.mj_id2name(left, kind, i) for i in range(getattr(left, n))]
+        assert len(names) == len(lefts)
+        return [names.index(None if x is None else "rh_" + x[3:] if x.startswith("lh_") else x) for x in lefts]
+
+    maps = {k: index(kind, n) for k, kind, n in (
+        ("body", mujoco.mjtObj.mjOBJ_BODY, "nbody"), ("joint", mujoco.mjtObj.mjOBJ_JOINT, "njnt"),
+        ("actuator", mujoco.mjtObj.mjOBJ_ACTUATOR, "nu"))}
+    return left, right, maps
+
+
+def test_l30_right_is_the_verified_left_mirrored():
+    """The L30 right has no assembly of its own: it is the verified left mirrored, with the
+    left's physics. Geometry: frames, inertias, joint axes (equal angles give mirror poses) and
+    every mesh mirrored; physics: every drive, joint and contact parameter equal."""
+    left, right, m = _l30_pair()
+    np.testing.assert_array_equal(right.body_mass[m["body"]], left.body_mass)
+    for b in range(left.nbody):
+        r = m["body"][b]
+        np.testing.assert_allclose(right.body_ipos[r], MIRROR @ left.body_ipos[b], atol=1e-12)
+        full = lambda model, i: (lambda q: q @ np.diag(model.body_inertia[i]) @ q.T)(
+            _quat_matrix(model.body_iquat[i]))
+        np.testing.assert_allclose(full(right, r), MIRROR @ full(left, b) @ MIRROR, atol=1e-15)
+    for j in range(left.njnt):
+        r = m["joint"][j]
+        np.testing.assert_allclose(right.jnt_axis[r], -MIRROR @ left.jnt_axis[j], atol=1e-12)
+        np.testing.assert_array_equal(right.jnt_range[r], left.jnt_range[j])
+    dofs = [right.jnt_dofadr[m["joint"][j]] for j in range(left.njnt)]
+    for key in ("dof_armature", "dof_damping", "dof_frictionloss"):
+        np.testing.assert_array_equal(getattr(right, key)[dofs], getattr(left, key)[[left.jnt_dofadr[j] for j in range(left.njnt)]], err_msg=key)
+    for key in ("actuator_gainprm", "actuator_biasprm", "actuator_ctrlrange"):
+        np.testing.assert_array_equal(getattr(right, key)[m["actuator"]], getattr(left, key), err_msg=key)
+    for key in ("geom_friction", "geom_solimp", "geom_solref", "geom_contype", "geom_conaffinity", "geom_group"):
+        np.testing.assert_array_equal(np.sort(getattr(right, key), 0), np.sort(getattr(left, key), 0), err_msg=key)
+    for field in ("timestep", "integrator", "solver", "iterations", "ls_iterations", "cone", "impratio",
+                  "disableflags", "enableflags"):
+        assert getattr(right.opt, field) == getattr(left.opt, field), field
+    # Every mesh geom's vertices in its body's frame (MuJoCo centres each mesh on its own
+    # inertial frame and moves the geom to match), float32 as MuJoCo stores them.
+    def in_body(model, g):
+        k = model.geom_dataid[g]
+        v = model.mesh_vert[model.mesh_vertadr[k]: model.mesh_vertadr[k] + model.mesh_vertnum[k]]
+        return v @ _quat_matrix(model.geom_quat[g]).T + model.geom_pos[g]
+
+    mesh_geoms = lambda model: {model.mesh(model.geom_dataid[g]).name: g for g in range(model.ngeom)
+                                if model.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH}
+    lg, rg = mesh_geoms(left), mesh_geoms(right)
+    assert len(lg) == len(rg) == left.nmesh
+    for name, g in lg.items():
+        a, b = in_body(left, g) @ MIRROR, in_body(right, rg["rh_" + name[3:]])
+        key = lambda v: np.lexsort(np.round(v, 6).T[::-1])
+        np.testing.assert_allclose(b[key(b)], a[key(a)], atol=2e-6, err_msg=name)
+
+    # Equal joint angles give mirror poses.
+    rng = np.random.default_rng(0)
+    dl, dr = mujoco.MjData(left), mujoco.MjData(right)
+    for _ in range(50):
+        for j in range(left.njnt):
+            dl.qpos[left.jnt_qposadr[j]] = dr.qpos[right.jnt_qposadr[m["joint"][j]]] = rng.uniform(*left.jnt_range[j])
+        mujoco.mj_kinematics(left, dl), mujoco.mj_kinematics(right, dr)
+        np.testing.assert_allclose(dr.xpos[m["body"]], dl.xpos @ MIRROR, atol=1e-12)
+
+
+def test_l30_right_moves_as_the_left_mirrored():
+    """Driven by the same commands for 1 s (self-contacts included), both hands take the same
+    joint angles, to rounding."""
+    left, right, m = _l30_pair()
+    dl, dr = mujoco.MjData(left), mujoco.MjData(right)
+    keys = np.random.default_rng(1).uniform(*left.actuator_ctrlrange.T, size=(3, left.nu))
+    steps = round(1 / left.opt.timestep)
+    for k in range(steps):
+        s = 2 * k / steps
+        u = keys[int(s)] + (s - int(s)) * (keys[int(s) + 1] - keys[int(s)])
+        dl.ctrl[:] = u
+        dr.ctrl[m["actuator"]] = u
+        mujoco.mj_step(left, dl), mujoco.mj_step(right, dr)
+    ql = dl.qpos[left.jnt_qposadr]
+    qr = dr.qpos[right.jnt_qposadr[m["joint"]]]
+    assert np.abs(ql).max() > 0.5  # the fingers did move
+    np.testing.assert_allclose(qr, ql, atol=1e-4)
+
+
+def _quat_matrix(quat):
+    out = np.zeros(9)
+    mujoco.mju_quat2Mat(out, quat)
+    return out.reshape(3, 3)
+
+
 # ---------------------------------------------------------------- controller data
 
 

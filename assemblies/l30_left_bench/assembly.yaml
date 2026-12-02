@@ -1,0 +1,18 @@
+# L30 left bench: the LinkerHand L30 (left) lying palm up on the centre of LW-v0's table, its
+# fingers towards the arm-base column, with LW-v0's top camera and no arms. The hand is the model
+# a policy was trained and deployed on (in-hand rotation of a cylinder about the vertical).
+#
+# The format is assemblies/lw_v0/assembly.yaml's: tools/assemble.py writes the units (left.xml,
+# top_camera.xml) and l30_left_bench.urdf from this file and the component files it names.
+# l30_left_bench.xml (edited by hand) places the units and the support, and holds the solver
+# options and the home keyframe.
+units:
+  left:
+    parts_collide: true    # one part
+    parts:
+      hand: {file: ../../hands/l30/l30_left.xml, prefix: hand_}
+  top_camera:
+    parts_collide: true    # both parts are fixed to the column; MuJoCo never collides two fixed bodies
+    parts:
+      bracket: {file: ../../brackets/zed2i_column/zed2i_column.xml, prefix: sensor_}
+      camera:  {file: ../../cameras/zed2i/zed2i.xml,                prefix: sensor_, mount: sensor_mount_camera}
