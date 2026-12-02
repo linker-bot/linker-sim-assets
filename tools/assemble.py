@@ -7,7 +7,8 @@ For every `assemblies/<name>/assembly.yaml` this writes, next to it:
 - one MJCF per unit (`left.xml`, ...): the unit's parts copied into one file, each part's root
   body inside the mount frame it names (`mount`), every name with the part's prefix
 - `<name>.urdf` from `<name>.xml` (the hand-edited scene that places the units)
-and a URDF next to every component an assembly uses (`arms/ar5_08/ar5_08_left.urdf`, ...).
+and a URDF next to every component an assembly uses (`arms/ar5_08/ar5_08_left.urdf`, ...) and
+next to each component of `STANDALONE`, which no assembly uses.
 
 The tool copies XML text: every number reaches the unit exactly as written in the component.
 It holds no physics. Besides placing, prefixing and merging, it only
@@ -39,6 +40,10 @@ NAMES = {"name", "class", "childclass", "mesh", "material", "texture", "hfield",
 FILES = {"mesh", "texture", "hfield", "skin"}  # elements whose `file` is a path
 SECTIONS = ("default", "asset", "worldbody", "actuator", "tendon", "equality", "contact", "sensor")
 DROPPED = ("option", "size")  # solver settings: the assembly's scene owns them
+
+
+STANDALONE = ("hands/l30/l30_right.xml",)
+"""Components no assembly uses whose URDF the tool writes from their MJCF."""
 
 
 def prefixed(element, prefix):
@@ -150,6 +155,9 @@ def assemble(check=False):
             if path.parent != folder:
                 components[path] = urdf.velocity_limits(path.parent)
         files[folder / f"{folder.name}.urdf"] = (scene, folder.name, limits)
+    for rel in STANDALONE:
+        path = ROOT / rel
+        components.setdefault(path, urdf.velocity_limits(path.parent))
     for path, limits in components.items():
         files[path.with_suffix(".urdf")] = (path, path.stem, limits)
 

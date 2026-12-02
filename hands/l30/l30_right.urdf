@@ -1,592 +1,137 @@
-<?xml version="1.0" encoding="utf-8"?>
-<robot name="hand">
+<?xml version="1.0"?>
+<!-- Written by tools/assemble.py from l30_right.xml: the same robot. Edit the MJCF, not this file. -->
+<robot name="l30_right">
   <link name="rh_hand_base_link">
-    <inertial>
-      <origin xyz="1.34997853025096E-05 5.20757498699078E-05 0.105451129174887" rpy="0 0 0" />
-      <mass value="1.1019729965561" />
-      <inertia ixx="0.00259916260865796" ixy="-3.6014476606497E-08" ixz="-8.31944871687104E-07" iyy="0.00252693593916793" iyz="1.1601017491222E-07" izz="0.000938081291926509" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_hand_base_link_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_hand_base_link_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="1.34997853e-05 5.207574987e-05 0.1054511292" rpy="7.275344213e-05 0.000500880006 -0.0004994327435"/><mass value="1.101972997"/><inertia ixx="0.002599163043" ixy="0" ixz="0" iyy="0.00252693593" iyz="0" izz="0.0009380808668"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_hand_base_link_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_hand_base_link_grey_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_hand_base_link_col.obj"/></geometry></collision>
   </link>
   <link name="rh_wrist_carpal_link0">
-    <inertial>
-      <origin xyz="-0.00547862271877416 0.000831657003959401 0.0345473802919119" rpy="0 0 0" />
-      <mass value="0.0758139997927062" />
-      <inertia ixx="5.22716274861779E-05" ixy="6.14178336989994E-07" ixz="-2.23105062017991E-07" iyy="2.12566322252109E-05" iyz="-1.25309388746648E-06" izz="3.40774932449244E-05" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_wrist_carpal_link0_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_wrist_carpal_link0_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="-0.005478622719 0.000831657004 0.03454738029" rpy="1.666902134 0.0136483027 0.02034120435"/><mass value="0.07581399979"/><inertia ixx="5.228716816e-05" ixy="0" ixz="0" iyy="3.41944513e-05" iyz="0" izz="2.11241335e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_wrist_carpal_link0_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_wrist_carpal_link0_grey_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_wrist_carpal_link0_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_wrist_pitch" type="revolute">
-    <origin xyz="0 0 0.2305" rpy="0 0 0" />
-    <parent link="rh_hand_base_link" />
-    <child link="rh_wrist_carpal_link0" />
-    <axis xyz="0 1 0" />
-    <limit lower="-0.7025" upper="0.7025" effort="1" velocity="1" />
-  </joint>
+  <joint name="rh_wrist_pitch" type="revolute"><parent link="rh_hand_base_link"/><child link="rh_wrist_carpal_link0"/><origin xyz="0 0 0.2305" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="-0.7025" upper="0.7025" effort="0" velocity="0"/><dynamics damping="0" friction="0"/></joint>
   <link name="rh_pinky_metacarpals">
-    <inertial>
-      <origin xyz="0.00047899772283731 -0.00161247667923029 0.00914563285045394" rpy="0 0 0" />
-      <mass value="0.00315276276084261" />
-      <inertia ixx="2.40672836058198E-07" ixy="3.38076908914706E-09" ixz="-1.91734920353186E-08" iyy="2.13701012719156E-07" iyz="8.93823748003473E-09" izz="1.64596765595736E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_pinky_metacarpals_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_pinky_metacarpals_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="0.0004789977228 -0.001612476679 0.00914563285" rpy="0.1792818005 0.2288106006 0.04106000174"/><mass value="0.003152762761"/><inertia ixx="2.452807926e-07" ixy="0" ixz="0" iyy="2.152773958e-07" iyz="0" izz="1.584124259e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_pinky_metacarpals_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_pinky_metacarpals_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_pinky_mcp_roll" type="revolute">
-    <origin xyz="0 -0.02775 0.05" rpy="0 0 0.13963" />
-    <parent link="rh_wrist_carpal_link0" />
-    <child link="rh_pinky_metacarpals" />
-    <axis xyz="-1 0 0" />
-    <limit lower="-0.2" upper="0.2" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_pinky_mcp_roll" type="revolute"><parent link="rh_wrist_carpal_link0"/><child link="rh_pinky_metacarpals"/><origin xyz="0 -0.02775 0.05" rpy="0 0 0.13963"/><axis xyz="-1 0 0"/><limit lower="-0.2" upper="0.2" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
   <link name="rh_pinky_proximal">
-    <inertial>
-      <origin xyz="-0.000234267029365919 1.28073751982198E-05 0.0110434476468514" rpy="0 0 0" />
-      <mass value="0.00479440018495299" />
-      <inertia ixx="5.41988690353388E-07" ixy="2.77379639368324E-10" ixz="1.25650131556322E-08" iyy="5.41812698556009E-07" iyz="7.40383831537823E-10" izz="1.72528282650046E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_pinky_proximal_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_pinky_proximal_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="-0.0002342670294 1.28073752e-05 0.01104344765" rpy="-0.01121744691 -0.0321102648 0.3942936084"/><mass value="0.004794400185"/><inertia ixx="5.425412511e-07" ixy="0" ixz="0" iyy="5.41688413e-07" iyz="0" izz="1.721000075e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_pinky_proximal_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_pinky_proximal_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_pinky_mcp_pitch" type="revolute">
-    <origin xyz="0.002 -0.002952 0.016742" rpy="0.17458 -0.024029 -0.0042378" />
-    <parent link="rh_pinky_metacarpals" />
-    <child link="rh_pinky_proximal" />
-    <axis xyz="0 1 0" />
-    <limit lower="0" upper="1.518" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_pinky_mcp_pitch" type="revolute"><parent link="rh_pinky_metacarpals"/><child link="rh_pinky_proximal"/><origin xyz="0.002 -0.002952 0.016742" rpy="0.17458 -0.024029 -0.0042378"/><axis xyz="0 1 0"/><limit lower="0" upper="1.518" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
   <link name="rh_pinky_middle">
-    <inertial>
-      <origin xyz="-0.000283617054129369 2.99844076915093E-05 0.00957719095179971" rpy="0 0 0" />
-      <mass value="0.00407756335683284" />
-      <inertia ixx="3.54101225813942E-07" ixy="8.38929508141049E-11" ixz="9.21289669548542E-09" iyy="3.43763143489045E-07" iyz="4.5478316545087E-10" izz="1.2877449237394E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_pinky_middle_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_pinky_middle_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="-0.0002836170541 2.998440769e-05 0.009577190952" rpy="0.001703952037 -0.04081325761 0.009562392353"/><mass value="0.004077563357"/><inertia ixx="3.544782625e-07" ixy="0" ixz="0" iyy="3.437631097e-07" iyz="0" izz="1.283974894e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_pinky_middle_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_pinky_middle_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_pinky_pip" type="revolute">
-    <origin xyz="0.00071664 0 0.029369" rpy="0 0 0" />
-    <parent link="rh_pinky_proximal" />
-    <child link="rh_pinky_middle" />
-    <axis xyz="0 1 0" />
-    <limit lower="0" upper="1.562" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_pinky_pip" type="revolute"><parent link="rh_pinky_proximal"/><child link="rh_pinky_middle"/><origin xyz="0.00071664 0 0.029369" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.562" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
   <link name="rh_pinky_distal">
-    <inertial>
-      <origin xyz="-0.00152722952961314 -9.41012275955388E-07 0.0107763355731674" rpy="0 0 0" />
-      <mass value="0.00350221876137739" />
-      <inertia ixx="1.9393109727325E-07" ixy="2.41846703654458E-13" ixz="3.87728982118656E-08" iyy="1.87876559658542E-07" iyz="-2.83866008428921E-10" izz="7.9067228021648E-08" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_pinky_distal_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_pinky_distal_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="-0.00152722953 -9.41012276e-07 0.01077633557" rpy="-0.0008357776285 -0.2969185515 -0.004833810943"/><mass value="0.003502218761"/><inertia ixx="2.057943126e-07" ixy="0" ixz="0" iyy="1.878767878e-07" iyz="0" izz="6.720378461e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_pinky_distal_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_pinky_distal_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_pinky_dip" type="revolute">
-    <origin xyz="0.00059978 0 0.024225" rpy="0 0 0" />
-    <parent link="rh_pinky_middle" />
-    <child link="rh_pinky_distal" />
-    <axis xyz="0 1 0" />
-    <limit lower="0" upper="1.548" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-    <mimic joint="rh_pinky_pip" multiplier="1" offset="0" />
-  </joint>
+  <joint name="rh_pinky_dip" type="revolute"><parent link="rh_pinky_middle"/><child link="rh_pinky_distal"/><origin xyz="0.00059978 0 0.024225" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.548" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/><mimic joint="rh_pinky_pip" multiplier="1" offset="0"/></joint>
   <link name="rh_ring_metacarpals">
-    <inertial>
-      <origin xyz="0.000478996748681476 -0.00080924722795033 0.00925137003625814" rpy="0 0 0" />
-      <mass value="0.00315276086792121" />
-      <inertia ixx="2.40672821282273E-07" ixy="1.69681993605174E-09" ixz="-1.93952166274462E-08" iyy="2.14880025807652E-07" iyz="4.53899709152229E-09" izz="1.63417652850151E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_ring_metacarpals_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_ring_metacarpals_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="0.0004789967487 -0.000809247228 0.009251370036" rpy="0.08969271166 0.2315032105 0.02060896189"/><mass value="0.003152760868"/><inertia ixx="2.452807926e-07" ixy="0" ixz="0" iyy="2.152772999e-07" iyz="0" izz="1.584124075e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_ring_metacarpals_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_ring_metacarpals_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_ring_mcp_roll" type="revolute">
-    <origin xyz="-0.003 -0.00975 0.06" rpy="0 0 0.069813" />
-    <parent link="rh_wrist_carpal_link0" />
-    <child link="rh_ring_metacarpals" />
-    <axis xyz="-1 0 0" />
-    <limit lower="-0.2" upper="0.2" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_ring_mcp_roll" type="revolute"><parent link="rh_wrist_carpal_link0"/><child link="rh_ring_metacarpals"/><origin xyz="-0.003 -0.00975 0.06" rpy="0 0 0.069813"/><axis xyz="-1 0 0"/><limit lower="-0.2" upper="0.2" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
   <link name="rh_ring_proximal">
-    <inertial>
-      <origin xyz="-0.000436425216992183 1.28404138992205E-05 0.0110372889121969" rpy="0 0 0" />
-      <mass value="0.00479436144684085" />
-      <inertia ixx="5.41406791292963E-07" ixy="2.63620817230693E-10" ixz="1.93183017478601E-08" iyy="5.41814214291651E-07" iyz="7.44496833387681E-10" izz="1.73111475290965E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_ring_proximal_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_ring_proximal_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="-0.000436425217 1.28404139e-05 0.01103728891" rpy="-0.01824552558 -0.04901450076 0.3942885631"/><mass value="0.004794361447"/><inertia ixx="5.425428686e-07" ixy="0" ixz="0" iyy="5.41690113e-07" iyz="0" izz="1.720994993e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_ring_proximal_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_ring_proximal_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_ring_mcp_pitch" type="revolute">
-    <origin xyz="0.002 -0.0014816 0.016935" rpy="0.087268 -0.0060713 -0.00053117" />
-    <parent link="rh_ring_metacarpals" />
-    <child link="rh_ring_proximal" />
-    <axis xyz="0 1 0" />
-    <limit lower="0" upper="1.518" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_ring_mcp_pitch" type="revolute"><parent link="rh_ring_metacarpals"/><child link="rh_ring_proximal"/><origin xyz="0.002 -0.0014816 0.016935" rpy="0.087268 -0.0060713 -0.00053117"/><axis xyz="0 1 0"/><limit lower="0" upper="1.518" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
   <link name="rh_ring_middle">
-    <inertial>
-      <origin xyz="-0.000458856151455769 2.99377064817002E-05 0.00957042299484478" rpy="0 0 0" />
-      <mass value="0.0040775629579783" />
-      <inertia ixx="3.53688098440957E-07" ixy="7.57772965627901E-11" ixz="1.33306823356219E-08" iyy="3.43761529986346E-07" iyz="4.55256750599591E-10" izz="1.29187857143143E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_ring_middle_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_ring_middle_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="-0.0004588561515 2.993770648e-05 0.009570422995" rpy="0.001523149948 -0.05911888757 0.00958545609"/><mass value="0.004077562958"/><inertia ixx="3.544778756e-07" ixy="0" ixz="0" iyy="3.43761489e-07" iyz="0" izz="1.283981209e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_ring_middle_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_ring_middle_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_ring_pip" type="revolute">
-    <origin xyz="0.00017893 0 0.029377" rpy="0 0 0" />
-    <parent link="rh_ring_proximal" />
-    <child link="rh_ring_middle" />
-    <axis xyz="0 1 0" />
-    <limit lower="0" upper="1.562" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_ring_pip" type="revolute"><parent link="rh_ring_proximal"/><child link="rh_ring_middle"/><origin xyz="0.00017893 0 0.029377" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.562" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
   <link name="rh_ring_distal">
-    <inertial>
-      <origin xyz="-0.00172373661429197 -3.11164879571516E-06 0.0107449568961589" rpy="0 0 0" />
-      <mass value="0.00350309873692714" />
-      <inertia ixx="1.92474403425827E-07" ixy="1.20640092848527E-11" ixz="4.08558876609648E-08" iyy="1.87876261680957E-07" iyz="-3.02192799661368E-10" izz="8.05469188316873E-08" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_ring_distal_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_ring_distal_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="-0.001723736614 -3.111648796e-06 0.0107449569" rpy="-0.0009154800033 -0.3153088112 -0.004826150605"/><mass value="0.003503098737"/><inertia ixx="2.058013265e-07" ixy="0" ixz="0" iyy="1.878765863e-07" iyz="0" izz="6.721967114e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_ring_distal_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_ring_distal_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_ring_dip" type="revolute">
-    <origin xyz="0.00015625 0 0.024232" rpy="0 0 0" />
-    <parent link="rh_ring_middle" />
-    <child link="rh_ring_distal" />
-    <axis xyz="0 1 0" />
-    <limit lower="0" upper="1.548" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-    <mimic joint="rh_ring_pip" multiplier="1" offset="0" />
-  </joint>
+  <joint name="rh_ring_dip" type="revolute"><parent link="rh_ring_middle"/><child link="rh_ring_distal"/><origin xyz="0.00015625 0 0.024232" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.548" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/><mimic joint="rh_ring_pip" multiplier="1" offset="0"/></joint>
   <link name="rh_middle_metacarpals">
-    <inertial>
-      <origin xyz="0.00047899548693118 1.41619452224268E-07 0.00928670109183821" rpy="0 0 0" />
-      <mass value="0.00315275775646281" />
-      <inertia ixx="2.40672780720461E-07" ixy="-5.20446677231627E-14" ixz="-1.94693391828821E-08" iyy="2.15277136067171E-07" iyz="1.85891442301762E-12" izz="1.63020377144717E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_middle_metacarpals_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_middle_metacarpals_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="0.0004789954869 1.416194522e-07 0.009286701092" rpy="2.782364018e-05 0.232402854 -1.639839199e-05"/><mass value="0.003152757756"/><inertia ixx="2.452807718e-07" ixy="0" ixz="0" iyy="2.152771361e-07" iyz="0" izz="1.58412386e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_middle_metacarpals_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_middle_metacarpals_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_middle_mcp_roll" type="revolute">
-    <origin xyz="-0.005 0.00825 0.065" rpy="0 0 0" />
-    <parent link="rh_wrist_carpal_link0" />
-    <child link="rh_middle_metacarpals" />
-    <axis xyz="-1 0 0" />
-    <limit lower="-0.2" upper="0.2" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_middle_mcp_roll" type="revolute"><parent link="rh_wrist_carpal_link0"/><child link="rh_middle_metacarpals"/><origin xyz="-0.005 0.00825 0.065" rpy="0 0 0"/><axis xyz="-1 0 0"/><limit lower="-0.2" upper="0.2" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
   <link name="rh_middle_proximal">
-    <inertial>
-      <origin xyz="-0.000503676561097574 1.28371561243946E-05 0.0110344491482042" rpy="0 0 0" />
-      <mass value="0.00479437392482954" />
-      <inertia ixx="5.41159825069566E-07" ixy="2.58921833842032E-10" ixz="2.15611177437861E-08" iyy="5.41815893098318E-07" iyz="7.45760482120116E-10" izz="1.73360745028601E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_middle_proximal_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_middle_proximal_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="-0.0005036765611 1.283715612e-05 0.01103444915" rpy="-0.02057213966 -0.05464689065 0.3940715175"/><mass value="0.004794373925"/><inertia ixx="5.425448154e-07" ixy="0" ixz="0" iyy="5.416919835e-07" iyz="0" izz="1.720996642e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_middle_proximal_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_middle_proximal_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_middle_mcp_pitch" type="revolute">
-    <origin xyz="0.002 0 0.017" rpy="0 0 0" />
-    <parent link="rh_middle_metacarpals" />
-    <child link="rh_middle_proximal" />
-    <axis xyz="0 1 0" />
-    <limit lower="0" upper="1.518" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_middle_mcp_pitch" type="revolute"><parent link="rh_middle_metacarpals"/><child link="rh_middle_proximal"/><origin xyz="0.002 0 0.017" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.518" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
   <link name="rh_middle_middle">
-    <inertial>
-      <origin xyz="-0.000517169925277983 2.98754228977918E-05 0.00956757871676495" rpy="0 0 0" />
-      <mass value="0.00407751219338067" />
-      <inertia ixx="3.53514463922685E-07" ixy="7.3657022527871E-11" ixz="1.46982208762124E-08" iyy="3.43756499464857E-07" iyz="4.54539300765412E-10" izz="1.29358605987391E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_middle_middle_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_middle_middle_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="-0.0005171699253 2.98754229e-05 0.009567578717" rpy="0.001455614968 -0.06521543194 0.009641181805"/><mass value="0.004077512193"/><inertia ixx="3.544751308e-07" ixy="0" ixz="0" iyy="3.437564426e-07" iyz="0" izz="1.28397996e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_middle_middle_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_middle_middle_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_middle_pip" type="revolute">
-    <origin xyz="0 0 0.029378" rpy="0 0 0" />
-    <parent link="rh_middle_proximal" />
-    <child link="rh_middle_middle" />
-    <axis xyz="0 1 0" />
-    <limit lower="0" upper="1.562" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_middle_pip" type="revolute"><parent link="rh_middle_proximal"/><child link="rh_middle_middle"/><origin xyz="0 0 0.029378" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.562" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
   <link name="rh_middle_distal">
-    <inertial>
-      <origin xyz="-0.00179110085677154 -6.27155990778894E-06 0.010733619122048" rpy="0 0 0" />
-      <mass value="0.00350329971145851" />
-      <inertia ixx="1.91968474310272E-07" ixy="3.25672934795713E-11" ixz="4.15319931660195E-08" iyy="1.87867916882108E-07" iyz="-3.3342923408079E-10" izz="8.10470449793565E-08" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_middle_distal_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_middle_distal_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="-0.001791100857 -6.271559908e-06 0.01073361912" rpy="-0.001325261955 -0.3213906368 -0.004375462552"/><mass value="0.003503299711"/><inertia ixx="2.057958549e-07" ixy="0" ixz="0" iyy="1.878684923e-07" iyz="0" izz="6.721908901e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_middle_distal_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_middle_distal_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_middle_dip" type="revolute">
-    <origin xyz="0 0 0.024233" rpy="0 0 0" />
-    <parent link="rh_middle_middle" />
-    <child link="rh_middle_distal" />
-    <axis xyz="0 1 0" />
-    <limit lower="0" upper="1.548" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-    <mimic joint="rh_middle_pip" multiplier="1" offset="0" />
-  </joint>
+  <joint name="rh_middle_dip" type="revolute"><parent link="rh_middle_middle"/><child link="rh_middle_distal"/><origin xyz="0 0 0.024233" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.548" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/><mimic joint="rh_middle_pip" multiplier="1" offset="0"/></joint>
   <link name="rh_index_metacarpals">
-    <inertial>
-      <origin xyz="0.000478996777616184 0.000809530043186162 0.00925134480081063" rpy="0 0 0" />
-      <mass value="0.0031527611229287" />
-      <inertia ixx="2.40672827567239E-07" ixy="-1.69690354862444E-09" ixz="-1.93952088930029E-08" iyy="2.14880686092309E-07" iyz="-4.53533244376235E-09" izz="1.63417005834223E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_index_metacarpals_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_index_metacarpals_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="0.0004789967776 0.0008095300432 0.009251344801" rpy="-0.0896366976 0.2315003856 -0.02064098675"/><mass value="0.003152761123"/><inertia ixx="2.452807983e-07" ixy="0" ixz="0" iyy="2.152773139e-07" iyz="0" izz="1.584124073e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_index_metacarpals_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_index_metacarpals_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_index_mcp_roll" type="revolute">
-    <origin xyz="-0.003 0.02625 0.057" rpy="0 0 -0.069813" />
-    <parent link="rh_wrist_carpal_link0" />
-    <child link="rh_index_metacarpals" />
-    <axis xyz="-1 0 0" />
-    <limit lower="-0.2" upper="0.2" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_index_mcp_roll" type="revolute"><parent link="rh_wrist_carpal_link0"/><child link="rh_index_metacarpals"/><origin xyz="-0.003 0.02625 0.057" rpy="0 0 -0.069813"/><axis xyz="-1 0 0"/><limit lower="-0.2" upper="0.2" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
   <link name="rh_index_proximal">
-    <inertial>
-      <origin xyz="-0.000436423915832606 1.28334138158707E-05 0.011037321692611" rpy="0 0 0" />
-      <mass value="0.00479437219436745" />
-      <inertia ixx="5.41409333909171E-07" ixy="2.63454275053774E-10" ixz="1.93181339182685E-08" iyy="5.418162711372E-07" iyz="7.44368464202594E-10" izz="1.7311148126546E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_index_proximal_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_index_proximal_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="-0.0004364239158 1.283341382e-05 0.01103732169" rpy="-0.0182290675 -0.04901974617 0.3939526993"/><mass value="0.004794372194"/><inertia ixx="5.425451959e-07" ixy="0" ixz="0" iyy="5.416923603e-07" iyz="0" izz="1.720995301e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_index_proximal_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_index_proximal_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_index_mcp_pitch" type="revolute">
-    <origin xyz="0.002 0.0014816 0.016935" rpy="-0.087268 -0.0060713 0.00053117" />
-    <parent link="rh_index_metacarpals" />
-    <child link="rh_index_proximal" />
-    <axis xyz="0 1 0" />
-    <limit lower="0" upper="1.518" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_index_mcp_pitch" type="revolute"><parent link="rh_index_metacarpals"/><child link="rh_index_proximal"/><origin xyz="0.002 0.0014816 0.016935" rpy="-0.087268 -0.0060713 0.00053117"/><axis xyz="0 1 0"/><limit lower="0" upper="1.518" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
   <link name="rh_index_middle">
-    <inertial>
-      <origin xyz="-0.000458822279497813 2.98667460889579E-05 0.00957075840404303" rpy="0 0 0" />
-      <mass value="0.00407737340758924" />
-      <inertia ixx="3.53679765665942E-07" ixy="7.73502662201553E-11" ixz="1.33307995394426E-08" iyy="3.43747612801422E-07" iyz="4.53934187547464E-10" izz="1.29185351052137E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_index_middle_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_index_middle_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="-0.0004588222795 2.986674609e-05 0.009570758404" rpy="0.001508734776 -0.05912105245 0.009719894183"/><mass value="0.004077373408"/><inertia ixx="3.544696052e-07" ixy="0" ixz="0" iyy="3.437475377e-07" iyz="0" izz="1.283955865e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_index_middle_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_index_middle_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_index_pip" type="revolute">
-    <origin xyz="0.00017893 0 0.029377" rpy="0 0 0" />
-    <parent link="rh_index_proximal" />
-    <child link="rh_index_middle" />
-    <axis xyz="0 1 0" />
-    <limit lower="0" upper="1.562" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_index_pip" type="revolute"><parent link="rh_index_proximal"/><child link="rh_index_middle"/><origin xyz="0.00017893 0 0.029377" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.562" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
   <link name="rh_index_distal">
-    <inertial>
-      <origin xyz="-0.00172529715263095 -9.8125680076562E-06 0.0107465442546318" rpy="0 0 0" />
-      <mass value="0.00350310773876192" />
-      <inertia ixx="1.92457776267061E-07" ixy="4.51291785144363E-11" ixz="4.08559018614112E-08" iyy="1.87882674002941E-07" iyz="-3.64177551156427E-10" izz="8.05208762631977E-08" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_index_distal_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_index_distal_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="-0.001725297153 -9.812568008e-06 0.01074654425" rpy="-0.001708817511 -0.3152903343 -0.004114593172"/><mass value="0.003503107739"/><inertia ixx="2.057836989e-07" ixy="0" ixz="0" iyy="1.878834753e-07" iyz="0" izz="6.719415242e-08"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_index_distal_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_index_distal_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_index_dip" type="revolute">
-    <origin xyz="0.00015625 0 0.024232" rpy="0 0 0" />
-    <parent link="rh_index_middle" />
-    <child link="rh_index_distal" />
-    <axis xyz="0 1 0" />
-    <limit lower="0" upper="1.548" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-    <mimic joint="rh_index_pip" multiplier="1" offset="0" />
-  </joint>
+  <joint name="rh_index_dip" type="revolute"><parent link="rh_index_middle"/><child link="rh_index_distal"/><origin xyz="0.00015625 0 0.024232" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.548" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/><mimic joint="rh_index_pip" multiplier="1" offset="0"/></joint>
   <link name="rh_thumb_metacarpals_base2">
-    <inertial>
-      <origin xyz="0.00140716608232868 -0.000215030364679764 0.00050862596168498" rpy="0 0 0" />
-      <mass value="0.00283467118910261" />
-      <inertia ixx="3.86771204569161E-07" ixy="-6.68966448036077E-09" ixz="3.05128856464755E-08" iyy="2.15283713072314E-07" iyz="-1.66795900318767E-09" izz="2.60754627853635E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_thumb_metacarpals_base2_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_thumb_metacarpals_base2_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="0.001407166082 -0.0002150303647 0.0005086259617" rpy="1.582989646 -0.2253567576 -0.03954433141"/><mass value="0.002834671189"/><inertia ixx="3.940364586e-07" ixy="0" ixz="0" iyy="2.537556337e-07" iyz="0" izz="2.150174532e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_thumb_metacarpals_base2_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_thumb_metacarpals_base2_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_thumb_cmc_yaw" type="revolute">
-    <origin xyz="0.015642 0.028971 0.031219" rpy="1.0663 0 0.56506" />
-    <parent link="rh_wrist_carpal_link0" />
-    <child link="rh_thumb_metacarpals_base2" />
-    <axis xyz="0 -1 0" />
-    <limit lower="0" upper="0.611" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_thumb_cmc_yaw" type="revolute"><parent link="rh_wrist_carpal_link0"/><child link="rh_thumb_metacarpals_base2"/><origin xyz="0.015642 0.028971 0.031219" rpy="1.0663 0 0.56506"/><axis xyz="0 -1 0"/><limit lower="0" upper="0.611" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
   <link name="rh_thumb_metacarpals_base1">
-    <inertial>
-      <origin xyz="-0.000213476380251654 -0.000532069894374182 0.0160980509396563" rpy="0 0 0" />
-      <mass value="0.00835249200420063" />
-      <inertia ixx="1.01638676364008E-06" ixy="1.2553507859926E-08" ixz="1.40859720287893E-08" iyy="1.04839095443304E-06" iyz="5.65918879478242E-08" izz="6.35659859863981E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_thumb_metacarpals_base1_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_thumb_metacarpals_base1_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="-0.0002134763803 -0.0005320698944 0.01609805094" rpy="0.01133988345 -0.1359931826 1.252721321"/><mass value="0.008352492004"/><inertia ixx="1.060677115e-06" ixy="0" ixz="0" iyy="1.012108309e-06" iyz="0" izz="6.276521536e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_thumb_metacarpals_base1_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_thumb_metacarpals_base1_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_thumb_cmc_roll" type="revolute">
-    <origin xyz="0.0069427 0 0.00097112" rpy="1.3702 -0.030509 1.2029" />
-    <parent link="rh_thumb_metacarpals_base2" />
-    <child link="rh_thumb_metacarpals_base1" />
-    <axis xyz="0 0.99262 0.12129" />
-    <limit lower="0" upper="0.742" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_thumb_cmc_roll" type="revolute"><parent link="rh_thumb_metacarpals_base2"/><child link="rh_thumb_metacarpals_base1"/><origin xyz="0.0069427 0 0.00097112" rpy="1.3702 -0.030509 1.2029"/><axis xyz="0 0.9926171569 0.1212896526"/><limit lower="0" upper="0.742" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
   <link name="rh_thumb_proximal">
-    <inertial>
-      <origin xyz="0.0004698957445948 -1.42304414728345E-05 0.0117379012913003" rpy="0 0 0" />
-      <mass value="0.00620949277513976" />
-      <inertia ixx="8.34862567637161E-07" ixy="-2.5638759889086E-10" ixz="-2.86311776076476E-08" iyy="7.84162143895955E-07" iyz="-7.50656847047271E-10" izz="3.48505483249654E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_thumb_proximal_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_thumb_proximal_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="0.0004698957446 -1.423044147e-05 0.01173790129" rpy="-0.001985222882 0.05859206414 -0.004054013957"/><mass value="0.006209492775"/><inertia ixx="8.36543103e-07" ixy="0" ixz="0" iyy="7.84162622e-07" iyz="0" izz="3.468244698e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_thumb_proximal_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_thumb_proximal_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_thumb_mcp" type="revolute">
-    <origin xyz="0 -2.9779E-05 0.032459" rpy="0 0 -1.8779" />
-    <parent link="rh_thumb_metacarpals_base1" />
-    <child link="rh_thumb_proximal" />
-    <axis xyz="0 -1 0" />
-    <limit lower="0" upper="1.021" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_thumb_mcp" type="revolute"><parent link="rh_thumb_metacarpals_base1"/><child link="rh_thumb_proximal"/><origin xyz="0 -2.9779e-05 0.032459" rpy="0 0 -1.8779"/><axis xyz="0 -1 0"/><limit lower="0" upper="1.021" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
   <link name="rh_thumb_distal">
-    <inertial>
-      <origin xyz="-0.00200123514084175 1.76224135736425E-05 0.0140428970076925" rpy="0 0 0" />
-      <mass value="0.00845658276975738" />
-      <inertia ixx="7.76073349541239E-07" ixy="-2.3221198597549E-11" ixz="1.66699009282245E-07" iyy="7.64474995724765E-07" iyz="9.14563011760167E-10" izz="3.30171534955403E-07" />
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_thumb_distal_vis.obj" />
-      </geometry>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/visual/rh_thumb_distal_vis.obj" />
-      </geometry>
-    </collision>
+    <inertial><origin xyz="-0.002001235141 1.762241357e-05 0.01404289701" rpy="0.0004647959423 -0.3210153722 0.004190537134"/><mass value="0.00845658277"/><inertia ixx="8.315039374e-07" ixy="0" ixz="0" iyy="7.644754998e-07" iyz="0" izz="2.74740443e-07"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/rh_thumb_distal_vis.obj"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/rh_thumb_distal_col.obj"/></geometry></collision>
   </link>
-  <joint name="rh_thumb_dip" type="revolute">
-    <origin xyz="0.0001393 0 0.027884" rpy="0 0 -3.1416" />
-    <parent link="rh_thumb_proximal" />
-    <child link="rh_thumb_distal" />
-    <axis xyz="0 1 0" />
-    <limit lower="0" upper="1.484" effort="1" velocity="1" />
-    <dynamics damping="0.05" friction="0.05" />
-  </joint>
+  <joint name="rh_thumb_dip" type="revolute"><parent link="rh_thumb_proximal"/><child link="rh_thumb_distal"/><origin xyz="0.0001393 0 0.027884" rpy="0 0 3.141585307"/><axis xyz="0 1 0"/><limit lower="0" upper="1.484" effort="0" velocity="0"/><dynamics damping="0.01" friction="0.01"/></joint>
 </robot>

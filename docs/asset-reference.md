@@ -182,7 +182,12 @@ Each hand folder has `<hand>_left.urdf`, `<hand>_left.xml`, the same for the rig
   hand's shape shows in the viewers: what is black on the hand is a matte dark grey
   (`l30_dark`), what is silver (the forearm panel, the palm's rim, the back of the hand) a
   glossy metallic grey (`l30_grey`).
-- **L6, L20 Lite, L25, L30 right**: carried over from v0.4.0 unchanged in content. They collide with
+- **L30 right**: the L30 left mirrored, (x, y, z) → (x, −y, z), the way the hardware team made the
+  corrected left from the right. Its geometry is v0.4.0's right, unchanged (the left is its
+  mirror); its drives, joint and contact physics, collision hulls, colours and solver options are
+  the left's, mirrored. `tests/test_assets.py` checks that it is the left mirrored, and that both
+  hands take the same joint angles under the same commands. It has no assembly of its own.
+- **L6, L20 Lite, L25**: carried over from v0.4.0 unchanged in content. They collide with
   convex hulls of their visual meshes. They are uncoloured (one neutral grey) until we have their
   real colours, as we do for the O6.
 
@@ -205,15 +210,12 @@ The hand SDK sends and receives one value per driven joint, 0 to 100, in its own
 
 ### Not yet verified
 
-L6, L20 Lite, L25 and the L30 right compile in MuJoCo and their URDF and MJCF agree (the test
+L6, L20 Lite and L25 compile in MuJoCo and their URDF and MJCF agree (the test
 below), but we have not simulated them. Known differences in their data, to be fixed with the
 hardware team:
 
 - Left and right disagree: L25's URDF effort/velocity (100/1 left, 1/100 right); L20 Lite's link
   masses (up to 2.3×), two effort limits and the ring/pinky coupling (1.30 left, 1.34 right).
-- The L30 right is v0.4.0's model, not the verified left's: its geometry has not been checked
-  with the hardware team, and its drives (kp 200, kv 0), joint damping and friction, contact
-  settings and collision shapes are not the trained ones. Its URDF states effort and velocity 1.
 - The URDF's joint damping and friction differ from the MJCF's (MJCF: damping 4–5, friction loss
   0.5).
 - Their MJCF drives have no force limits.
@@ -235,7 +237,7 @@ version. Pin a tag (or its commit) and you get exactly those files.
 **What 1.x keeps** (from 1.0.0 on, until 2.0.0), for LW-v0 and the parts it is built from; and
 from 1.1.0 on, the same for the L30 left bench (`assemblies/l30_left_bench/`, frozen in
 `tests/verified/l30_left_bench.json`) and its parts (the L30 left, the support, the ZED 2i and its
-bracket):
+bracket), and for the L30 right, which the tests keep the left mirrored:
 
 - **Paths:** `assemblies/lw_v0/lw_v0.xml`, `left.xml`, `right.xml`, `top_camera.xml`,
   `lw_v0.urdf`; `assemblies/l30_left_bench/l30_left_bench.xml`, `left.xml`, `top_camera.xml`,
@@ -259,7 +261,7 @@ bracket):
 - A **patch** version (1.0.1) fixes what the promise doesn't cover: documentation, tests, tools,
   file formatting and comments, and the names of meshes, materials, textures and default classes
   inside a file.
-- **Not covered:** the L6, L20 Lite and L25 hands and the L30 right, which we haven't verified in simulation
+- **Not covered:** the L6, L20 Lite and L25 hands, which we haven't verified in simulation
   ([Not yet verified](#not-yet-verified)). Any 1.x version may change them; once verified, each
   joins the promise. Also `tools/` and `tests/`, which are for contributors.
 
@@ -276,10 +278,10 @@ Edit the parts' MJCF, `assembly.yaml` and the assembly's scene (`lw_v0.xml`,
 uv run --group test python tools/assemble.py
 ```
 
-It rewrites each assembly's units and URDF, and the URDF of every part an assembly uses (the
-unverified hands keep their own URDFs). The L30 left's MJCF and meshes are themselves generated,
-by the script that built the model its policy was trained with, so they are replaced as a whole,
-not edited here. Don't edit written files: each starts with a comment
+It rewrites each assembly's units and URDF, the URDF of every part an assembly uses, and the
+L30 right's (the unverified hands keep their own URDFs). The L30 hands' MJCF and meshes are
+themselves generated, by the script that built the model the left's policy was trained with (the
+right with `--side right`), so they are replaced as a whole, not edited here. Don't edit written files: each starts with a comment
 saying so, and CI fails if they differ from what the tool writes. `tests/test_assets.py` checks
 that every MJCF compiles and that each URDF matches its MJCF (joints, couplings, masses, inertias,
 link poses at the home pose, mesh files), that every referenced file exists and every mesh is
@@ -301,7 +303,7 @@ assembly ([Versions](#versions)).
 
 Meshes: one `.obj` per link, `meshes/visual/<link>_vis.obj`, with an `.mtl` and one
 `<folder>_palette.png` per part or robot. A link in two materials has a second one,
-`meshes/visual/<link>_<material>_vis.obj` (the L30 left's base and palm: `_grey`). Colours are texture coordinates into the palette, so URDF tools and
+`meshes/visual/<link>_<material>_vis.obj` (the L30 hands' bases and palms: `_grey`). Colours are texture coordinates into the palette, so URDF tools and
 MuJoCo show the same colours. The palette is named after its folder so that tools which gather
 textures into one folder (USD converters) keep the palettes apart. Collision meshes are
 `meshes/collision/<link>_col.obj`. No STL, glTF or other formats.
