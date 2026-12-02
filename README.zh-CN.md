@@ -27,7 +27,7 @@ uv run --no-project --python 3.12 --with . --with "mujoco==4.0.1" python example
 | 资产 | 内容 | 验证范围 |
 | --- | --- | --- |
 | [LW-v0 整站](assemblies/lw_v0) | AR5_08 双臂、两只 O6、Gemini 335L 腕部相机、ZED 2i 顶部相机、工作台 | 已在 MuJoCo 和 Isaac 后端仿真。腕部相机相对支架 CAD 高 16.4 mm，顶部光学坐标系相对厂商定义前移 22.7 mm。[相机偏差说明](docs/asset-reference.zh-CN.md#lw-v0-的已知问题) |
-| [L30 左手台架](assemblies/l30_left_bench) | L30 左手掌心朝上平放在 LW-v0 的工作台上，带 ZED 2i 顶部相机 | 已验证：手的几何已由硬件团队确认，物理参数即手内旋转策略训练所用的参数。在硬件团队提供颜色之前为统一灰色。[L30 左手台架](docs/asset-reference.zh-CN.md#l30-左手台架) |
+| [L30 左手台架](assemblies/l30_left_bench) | L30 左手掌心朝上平放在 LW-v0 的工作台上，带 ZED 2i 顶部相机 | 已验证：手的几何已由硬件团队确认，物理参数即手内旋转策略训练所用的参数。颜色依据硬件团队的材质：手为哑光深灰，装饰件为金属灰。[L30 左手台架](docs/asset-reference.zh-CN.md#l30-左手台架) |
 | [AR5_08](arms/ar5_08)、[O6](hands/o6)、[L30 左手](hands/l30)、[法兰](flanges)、[支架](brackets)、[相机](cameras)、[支撑件](supports/lw_v0) | 独立部件，可从源码加载 | 已随 LW-v0 或 L30 左手台架验证。机械臂和手的控制器由下游实现。[控制模型](docs/asset-reference.zh-CN.md#机器人控制器) |
 | [L6](hands/l6)、[L20 Lite](hands/l20lite)、[L25](hands/l25)、[L30 右手](hands/l30) | 左右手 URDF、MJCF、网格和 SDK 通道表（L30 仅右手） | 已通过编译和结构对照；动力学待验证。L30 右手与已验证的左手在驱动、接触参数和碰撞形状上不同。[已知差异](docs/asset-reference.zh-CN.md#尚未验证) |
 | [历史工作站与部件](https://github.com/linker-bot/linker-sim-assets/tree/v0.4.0) | A7、A7 Lite、P7 等机械臂和其他工作站 | 按历史版本使用；回放 A7 Lite 数据请参考下表中 Viser 的固定提交。 |

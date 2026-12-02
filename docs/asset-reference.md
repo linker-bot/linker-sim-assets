@@ -178,7 +178,10 @@ Each hand folder has `<hand>_left.urdf`, `<hand>_left.xml`, the same for the rig
 - **O6**: the hand of LW-v0, standalone: the same drives, contact settings, collision hulls,
   couplings and solver options as in LW-v0.
 - **L30 left**: the hand of the [L30 left bench](#l30-left-bench), standalone, with the same
-  physics and solver options. Uncoloured (one neutral grey) until the hardware team's colours.
+  physics and solver options. Coloured after the hardware team's materials, lightened so the
+  hand's shape shows in the viewers: what is black on the hand is a matte dark grey
+  (`l30_dark`), what is silver (the forearm panel, the palm's rim, the back of the hand) a
+  glossy metallic grey (`l30_grey`).
 - **L6, L20 Lite, L25, L30 right**: carried over from v0.4.0 unchanged in content. They collide with
   convex hulls of their visual meshes. They are uncoloured (one neutral grey) until we have their
   real colours, as we do for the O6.
@@ -297,7 +300,8 @@ again (`python tools/verified.py <assembly>`) in a change that is a new major ve
 assembly ([Versions](#versions)).
 
 Meshes: one `.obj` per link, `meshes/visual/<link>_vis.obj`, with an `.mtl` and one
-`<folder>_palette.png` per part or robot. Colours are texture coordinates into the palette, so URDF tools and
+`<folder>_palette.png` per part or robot. A link in two materials has a second one,
+`meshes/visual/<link>_<material>_vis.obj` (the L30 left's base and palm: `_grey`). Colours are texture coordinates into the palette, so URDF tools and
 MuJoCo show the same colours. The palette is named after its folder so that tools which gather
 textures into one folder (USD converters) keep the palettes apart. Collision meshes are
 `meshes/collision/<link>_col.obj`. No STL, glTF or other formats.

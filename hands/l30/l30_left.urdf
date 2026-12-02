@@ -4,11 +4,13 @@
   <link name="lh_hand_base_link">
     <inertial><origin xyz="1.34997853e-05 -5.207574987e-05 0.1054511292" rpy="-7.275344213e-05 0.000500880006 0.0004994327435"/><mass value="1.101972997"/><inertia ixx="0.002599163043" ixy="0" ixz="0" iyy="0.00252693593" iyz="0" izz="0.0009380808668"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/lh_hand_base_link_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/lh_hand_base_link_grey_vis.obj"/></geometry></visual>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/lh_hand_base_link_col.obj"/></geometry></collision>
   </link>
   <link name="lh_wrist_carpal_link0">
     <inertial><origin xyz="-0.005478622719 -0.000831657004 0.03454738029" rpy="1.474690519 0.0136483027 -0.02034120435"/><mass value="0.07581399979"/><inertia ixx="5.228716816e-05" ixy="0" ixz="0" iyy="3.41944513e-05" iyz="0" izz="2.11241335e-05"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/lh_wrist_carpal_link0_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/lh_wrist_carpal_link0_grey_vis.obj"/></geometry></visual>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/lh_wrist_carpal_link0_col.obj"/></geometry></collision>
   </link>
   <joint name="lh_wrist_pitch" type="revolute"><parent link="lh_hand_base_link"/><child link="lh_wrist_carpal_link0"/><origin xyz="0 0 0.2305" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="-0.7025" upper="0.7025" effort="0" velocity="0"/><dynamics damping="0" friction="0"/></joint>

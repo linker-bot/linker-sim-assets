@@ -21,7 +21,11 @@ physics and the `linker-lw-v0` package are those of 1.0.1).
   - `lh_index_mcp_pitch` upper limit 1.57 → 1.518 rad, as on the right hand;
   - masses: wrist carpal link 0.707 → 0.076 kg (as on the right hand), index, middle and ring
     proximal links 5.07 → 4.79 g; the hand 1.90 → 1.27 kg;
-  - the visual meshes are those of the corrected model (grey until the hardware team's colours).
+  - the visual meshes are those of the corrected model, coloured after the hardware team's
+    materials and lightened for the viewers: the hand a matte dark grey (`l30_dark`), the forearm
+    panel, the palm's rim and the back of the hand a glossy metallic grey (`l30_grey`). The base
+    and the palm have a second visual mesh for the grey (`lh_<link>_grey_vis.obj`).
+    `l30_palette.png` is now a 3072 × 2048 atlas; the L30 right's grey is unchanged.
 - **L30 left: the physics a deployed in-hand rotation policy was trained with:**
   - position drives kp 1, kv 0.1 on the 16 finger joints, with joint armature 5e-4, damping 0.01
     and friction loss 0.01; before, kp 200, kv 0, damping 4, friction loss 0.5;
