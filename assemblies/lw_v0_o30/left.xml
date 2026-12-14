@@ -1,0 +1,843 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Written by tools/assemble.py from assemblies/lw_v0_o30/assembly.yaml and the components it names. Edit those, not this file. -->
+<mujoco model="left">
+  <compiler discardvisual="false" autolimits="true" angle="radian" eulerseq="XYZ" />
+  <default>
+    <default class="arm_ar5_08_visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="1" />
+    </default>
+    <default class="arm_ar5_08_collision">
+      <geom type="mesh" contype="1" conaffinity="1" group="3" />
+    </default>
+    <default class="flange_ar5_08_o30_visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="1" />
+    </default>
+    <default class="flange_ar5_08_o30_collision">
+      <geom type="mesh" contype="1" conaffinity="1" group="3" />
+    </default>
+    <default class="hand_hand_linkerhand_o30_visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="1" />
+    </default>
+    <default class="hand_hand_linkerhand_o30_collision">
+      <geom type="mesh" contype="1" conaffinity="1" group="3" solref="0.004 1" solimp="0.95 0.95 0.001 0.5 2" friction="4 0 0" condim="4" margin="0" gap="0" />
+    </default>
+    <default class="hand_hand_linkerhand_o30_joint">
+      <joint type="hinge" armature="0.001" frictionloss="0" solreflimit="0.000125 1" solimplimit="0.95 0.95 0.001 0.5 2" actuatorfrclimited="true" />
+    </default>
+    <default class="bracket_gemini335l_wrist_visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="1" />
+    </default>
+    <default class="bracket_gemini335l_wrist_collision">
+      <geom type="mesh" contype="1" conaffinity="1" group="3" />
+    </default>
+    <default class="camera_gemini335l_visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="1" />
+    </default>
+    <default class="camera_gemini335l_collision">
+      <geom type="mesh" contype="1" conaffinity="1" group="3" />
+    </default>
+  </default>
+  <asset>
+    <mesh name="arm_AR5_5_08L_W4C4A6_base_col" file="../../arms/ar5_08/meshes/collision/AR5_5_08L_W4C4A6_base_col.obj" />
+    <mesh name="arm_AR5_5_08L_W4C4A6_link1_col" file="../../arms/ar5_08/meshes/collision/AR5_5_08L_W4C4A6_link1_col.obj" />
+    <mesh name="arm_AR5_5_08L_W4C4A6_link2_col" file="../../arms/ar5_08/meshes/collision/AR5_5_08L_W4C4A6_link2_col.obj" />
+    <mesh name="arm_AR5_5_08L_W4C4A6_link3_col" file="../../arms/ar5_08/meshes/collision/AR5_5_08L_W4C4A6_link3_col.obj" />
+    <mesh name="arm_AR5_5_08L_W4C4A6_link4_col" file="../../arms/ar5_08/meshes/collision/AR5_5_08L_W4C4A6_link4_col.obj" />
+    <mesh name="arm_AR5_5_08L_W4C4A6_link5_col" file="../../arms/ar5_08/meshes/collision/AR5_5_08L_W4C4A6_link5_col.obj" />
+    <mesh name="arm_AR5_5_08L_W4C4A6_link6_col" file="../../arms/ar5_08/meshes/collision/AR5_5_08L_W4C4A6_link6_col.obj" />
+    <mesh name="arm_AR5_5_08L_W4C4A6_link7_col" file="../../arms/ar5_08/meshes/collision/AR5_5_08L_W4C4A6_link7_col.obj" />
+    <mesh name="arm_AR5_5_08L_W4C4A6_base_vis" file="../../arms/ar5_08/meshes/visual/AR5_5_08L_W4C4A6_base_vis.obj" />
+    <mesh name="arm_AR5_5_08L_W4C4A6_link1_vis" file="../../arms/ar5_08/meshes/visual/AR5_5_08L_W4C4A6_link1_vis.obj" />
+    <mesh name="arm_AR5_5_08L_W4C4A6_link2_vis" file="../../arms/ar5_08/meshes/visual/AR5_5_08L_W4C4A6_link2_vis.obj" />
+    <mesh name="arm_AR5_5_08L_W4C4A6_link3_vis" file="../../arms/ar5_08/meshes/visual/AR5_5_08L_W4C4A6_link3_vis.obj" />
+    <mesh name="arm_AR5_5_08L_W4C4A6_link4_vis" file="../../arms/ar5_08/meshes/visual/AR5_5_08L_W4C4A6_link4_vis.obj" />
+    <mesh name="arm_AR5_5_08L_W4C4A6_link5_vis" file="../../arms/ar5_08/meshes/visual/AR5_5_08L_W4C4A6_link5_vis.obj" />
+    <mesh name="arm_AR5_5_08L_W4C4A6_link6_vis" file="../../arms/ar5_08/meshes/visual/AR5_5_08L_W4C4A6_link6_vis.obj" />
+    <mesh name="arm_AR5_5_08L_W4C4A6_link7_vis" file="../../arms/ar5_08/meshes/visual/AR5_5_08L_W4C4A6_link7_vis.obj" />
+    <texture name="arm_ar5_08_palette" type="2d" file="../../arms/ar5_08/meshes/visual/ar5_08_palette.png" />
+    <material name="arm_AR5_5_08L_W4C4A6_base" texture="arm_ar5_08_palette" metallic="0.05" roughness="0.58" />
+    <material name="arm_AR5_5_08L_W4C4A6_link1" texture="arm_ar5_08_palette" metallic="0.05" roughness="0.58" />
+    <material name="arm_AR5_5_08L_W4C4A6_link2" texture="arm_ar5_08_palette" metallic="0.03" roughness="0.42" />
+    <material name="arm_AR5_5_08L_W4C4A6_link3" texture="arm_ar5_08_palette" metallic="0.03" roughness="0.42" />
+    <material name="arm_AR5_5_08L_W4C4A6_link4" texture="arm_ar5_08_palette" metallic="0.03" roughness="0.42" />
+    <material name="arm_AR5_5_08L_W4C4A6_link5" texture="arm_ar5_08_palette" metallic="0.03" roughness="0.42" />
+    <material name="arm_AR5_5_08L_W4C4A6_link6" texture="arm_ar5_08_palette" metallic="0.05" roughness="0.58" />
+    <material name="arm_AR5_5_08L_W4C4A6_link7" texture="arm_ar5_08_palette" metallic="0.05" roughness="0.58" />
+    <mesh name="flange_flange_link_col" file="../../flanges/ar5_08_o30/meshes/collision/flange_link_col.obj" />
+    <mesh name="flange_flange_link_vis" file="../../flanges/ar5_08_o30/meshes/visual/flange_link_vis.obj" />
+    <texture name="flange_ar5_08_o30_palette" type="2d" file="../../flanges/ar5_08_o30/meshes/visual/ar5_08_o30_palette.png" />
+    <material name="flange_flange_link" texture="flange_ar5_08_o30_palette" metallic="0.8" roughness="0.3" />
+    <mesh name="hand_lh_hand_base_link_0_col" file="../../hands/o30/meshes/collision/lh_hand_base_link_0_col.obj" />
+    <mesh name="hand_lh_hand_base_link_1_col" file="../../hands/o30/meshes/collision/lh_hand_base_link_1_col.obj" />
+    <mesh name="hand_lh_hand_base_link_2_col" file="../../hands/o30/meshes/collision/lh_hand_base_link_2_col.obj" />
+    <mesh name="hand_lh_hand_base_link_3_col" file="../../hands/o30/meshes/collision/lh_hand_base_link_3_col.obj" />
+    <mesh name="hand_lh_hand_base_link_4_col" file="../../hands/o30/meshes/collision/lh_hand_base_link_4_col.obj" />
+    <mesh name="hand_lh_hand_base_link_5_col" file="../../hands/o30/meshes/collision/lh_hand_base_link_5_col.obj" />
+    <mesh name="hand_lh_hand_base_link_6_col" file="../../hands/o30/meshes/collision/lh_hand_base_link_6_col.obj" />
+    <mesh name="hand_lh_hand_base_link_7_col" file="../../hands/o30/meshes/collision/lh_hand_base_link_7_col.obj" />
+    <mesh name="hand_lh_hand_base_link_metal_vis" file="../../hands/o30/meshes/visual/lh_hand_base_link_metal_vis.obj" />
+    <mesh name="hand_lh_hand_base_link_satin_vis" file="../../hands/o30/meshes/visual/lh_hand_base_link_satin_vis.obj" />
+    <mesh name="hand_lh_hand_base_link_vis" file="../../hands/o30/meshes/visual/lh_hand_base_link_vis.obj" />
+    <mesh name="hand_lh_thumb_metacarpals_base1_0_col" file="../../hands/o30/meshes/collision/lh_thumb_metacarpals_base1_0_col.obj" />
+    <mesh name="hand_lh_thumb_metacarpals_base1_1_col" file="../../hands/o30/meshes/collision/lh_thumb_metacarpals_base1_1_col.obj" />
+    <mesh name="hand_lh_thumb_metacarpals_base1_metal_vis" file="../../hands/o30/meshes/visual/lh_thumb_metacarpals_base1_metal_vis.obj" />
+    <mesh name="hand_lh_thumb_metacarpals_base2_0_col" file="../../hands/o30/meshes/collision/lh_thumb_metacarpals_base2_0_col.obj" />
+    <mesh name="hand_lh_thumb_metacarpals_base2_1_col" file="../../hands/o30/meshes/collision/lh_thumb_metacarpals_base2_1_col.obj" />
+    <mesh name="hand_lh_thumb_metacarpals_base2_metal_vis" file="../../hands/o30/meshes/visual/lh_thumb_metacarpals_base2_metal_vis.obj" />
+    <mesh name="hand_lh_thumb_proximal_0_col" file="../../hands/o30/meshes/collision/lh_thumb_proximal_0_col.obj" />
+    <mesh name="hand_lh_thumb_proximal_1_col" file="../../hands/o30/meshes/collision/lh_thumb_proximal_1_col.obj" />
+    <mesh name="hand_lh_thumb_proximal_2_col" file="../../hands/o30/meshes/collision/lh_thumb_proximal_2_col.obj" />
+    <mesh name="hand_lh_thumb_proximal_metal_vis" file="../../hands/o30/meshes/visual/lh_thumb_proximal_metal_vis.obj" />
+    <mesh name="hand_lh_thumb_proximal_satin_vis" file="../../hands/o30/meshes/visual/lh_thumb_proximal_satin_vis.obj" />
+    <mesh name="hand_lh_thumb_proximal_vis" file="../../hands/o30/meshes/visual/lh_thumb_proximal_vis.obj" />
+    <mesh name="hand_lh_thumb_distal_0_col" file="../../hands/o30/meshes/collision/lh_thumb_distal_0_col.obj" />
+    <mesh name="hand_lh_thumb_distal_1_col" file="../../hands/o30/meshes/collision/lh_thumb_distal_1_col.obj" />
+    <mesh name="hand_lh_thumb_distal_metal_vis" file="../../hands/o30/meshes/visual/lh_thumb_distal_metal_vis.obj" />
+    <mesh name="hand_lh_thumb_distal_vis" file="../../hands/o30/meshes/visual/lh_thumb_distal_vis.obj" />
+    <mesh name="hand_lh_index_metacarpals_0_col" file="../../hands/o30/meshes/collision/lh_index_metacarpals_0_col.obj" />
+    <mesh name="hand_lh_index_metacarpals_1_col" file="../../hands/o30/meshes/collision/lh_index_metacarpals_1_col.obj" />
+    <mesh name="hand_lh_index_metacarpals_metal_vis" file="../../hands/o30/meshes/visual/lh_index_metacarpals_metal_vis.obj" />
+    <mesh name="hand_lh_index_proximal_0_col" file="../../hands/o30/meshes/collision/lh_index_proximal_0_col.obj" />
+    <mesh name="hand_lh_index_proximal_1_col" file="../../hands/o30/meshes/collision/lh_index_proximal_1_col.obj" />
+    <mesh name="hand_lh_index_proximal_2_col" file="../../hands/o30/meshes/collision/lh_index_proximal_2_col.obj" />
+    <mesh name="hand_lh_index_proximal_metal_vis" file="../../hands/o30/meshes/visual/lh_index_proximal_metal_vis.obj" />
+    <mesh name="hand_lh_index_proximal_vis" file="../../hands/o30/meshes/visual/lh_index_proximal_vis.obj" />
+    <mesh name="hand_lh_index_middle_0_col" file="../../hands/o30/meshes/collision/lh_index_middle_0_col.obj" />
+    <mesh name="hand_lh_index_middle_1_col" file="../../hands/o30/meshes/collision/lh_index_middle_1_col.obj" />
+    <mesh name="hand_lh_index_middle_2_col" file="../../hands/o30/meshes/collision/lh_index_middle_2_col.obj" />
+    <mesh name="hand_lh_index_middle_metal_vis" file="../../hands/o30/meshes/visual/lh_index_middle_metal_vis.obj" />
+    <mesh name="hand_lh_index_middle_vis" file="../../hands/o30/meshes/visual/lh_index_middle_vis.obj" />
+    <mesh name="hand_lh_index_distal_0_col" file="../../hands/o30/meshes/collision/lh_index_distal_0_col.obj" />
+    <mesh name="hand_lh_index_distal_1_col" file="../../hands/o30/meshes/collision/lh_index_distal_1_col.obj" />
+    <mesh name="hand_lh_index_distal_2_col" file="../../hands/o30/meshes/collision/lh_index_distal_2_col.obj" />
+    <mesh name="hand_lh_index_distal_metal_vis" file="../../hands/o30/meshes/visual/lh_index_distal_metal_vis.obj" />
+    <mesh name="hand_lh_index_distal_vis" file="../../hands/o30/meshes/visual/lh_index_distal_vis.obj" />
+    <mesh name="hand_lh_middle_metacarpals_0_col" file="../../hands/o30/meshes/collision/lh_middle_metacarpals_0_col.obj" />
+    <mesh name="hand_lh_middle_metacarpals_1_col" file="../../hands/o30/meshes/collision/lh_middle_metacarpals_1_col.obj" />
+    <mesh name="hand_lh_middle_metacarpals_metal_vis" file="../../hands/o30/meshes/visual/lh_middle_metacarpals_metal_vis.obj" />
+    <mesh name="hand_lh_middle_proximal_0_col" file="../../hands/o30/meshes/collision/lh_middle_proximal_0_col.obj" />
+    <mesh name="hand_lh_middle_proximal_1_col" file="../../hands/o30/meshes/collision/lh_middle_proximal_1_col.obj" />
+    <mesh name="hand_lh_middle_proximal_2_col" file="../../hands/o30/meshes/collision/lh_middle_proximal_2_col.obj" />
+    <mesh name="hand_lh_middle_proximal_metal_vis" file="../../hands/o30/meshes/visual/lh_middle_proximal_metal_vis.obj" />
+    <mesh name="hand_lh_middle_proximal_vis" file="../../hands/o30/meshes/visual/lh_middle_proximal_vis.obj" />
+    <mesh name="hand_lh_middle_middle_0_col" file="../../hands/o30/meshes/collision/lh_middle_middle_0_col.obj" />
+    <mesh name="hand_lh_middle_middle_1_col" file="../../hands/o30/meshes/collision/lh_middle_middle_1_col.obj" />
+    <mesh name="hand_lh_middle_middle_2_col" file="../../hands/o30/meshes/collision/lh_middle_middle_2_col.obj" />
+    <mesh name="hand_lh_middle_middle_metal_vis" file="../../hands/o30/meshes/visual/lh_middle_middle_metal_vis.obj" />
+    <mesh name="hand_lh_middle_middle_vis" file="../../hands/o30/meshes/visual/lh_middle_middle_vis.obj" />
+    <mesh name="hand_lh_middle_distal_0_col" file="../../hands/o30/meshes/collision/lh_middle_distal_0_col.obj" />
+    <mesh name="hand_lh_middle_distal_1_col" file="../../hands/o30/meshes/collision/lh_middle_distal_1_col.obj" />
+    <mesh name="hand_lh_middle_distal_2_col" file="../../hands/o30/meshes/collision/lh_middle_distal_2_col.obj" />
+    <mesh name="hand_lh_middle_distal_metal_vis" file="../../hands/o30/meshes/visual/lh_middle_distal_metal_vis.obj" />
+    <mesh name="hand_lh_middle_distal_vis" file="../../hands/o30/meshes/visual/lh_middle_distal_vis.obj" />
+    <mesh name="hand_lh_ring_metacarpals_0_col" file="../../hands/o30/meshes/collision/lh_ring_metacarpals_0_col.obj" />
+    <mesh name="hand_lh_ring_metacarpals_1_col" file="../../hands/o30/meshes/collision/lh_ring_metacarpals_1_col.obj" />
+    <mesh name="hand_lh_ring_metacarpals_metal_vis" file="../../hands/o30/meshes/visual/lh_ring_metacarpals_metal_vis.obj" />
+    <mesh name="hand_lh_ring_proximal_0_col" file="../../hands/o30/meshes/collision/lh_ring_proximal_0_col.obj" />
+    <mesh name="hand_lh_ring_proximal_1_col" file="../../hands/o30/meshes/collision/lh_ring_proximal_1_col.obj" />
+    <mesh name="hand_lh_ring_proximal_2_col" file="../../hands/o30/meshes/collision/lh_ring_proximal_2_col.obj" />
+    <mesh name="hand_lh_ring_proximal_metal_vis" file="../../hands/o30/meshes/visual/lh_ring_proximal_metal_vis.obj" />
+    <mesh name="hand_lh_ring_proximal_vis" file="../../hands/o30/meshes/visual/lh_ring_proximal_vis.obj" />
+    <mesh name="hand_lh_ring_middle_0_col" file="../../hands/o30/meshes/collision/lh_ring_middle_0_col.obj" />
+    <mesh name="hand_lh_ring_middle_1_col" file="../../hands/o30/meshes/collision/lh_ring_middle_1_col.obj" />
+    <mesh name="hand_lh_ring_middle_2_col" file="../../hands/o30/meshes/collision/lh_ring_middle_2_col.obj" />
+    <mesh name="hand_lh_ring_middle_metal_vis" file="../../hands/o30/meshes/visual/lh_ring_middle_metal_vis.obj" />
+    <mesh name="hand_lh_ring_middle_vis" file="../../hands/o30/meshes/visual/lh_ring_middle_vis.obj" />
+    <mesh name="hand_lh_ring_distal_0_col" file="../../hands/o30/meshes/collision/lh_ring_distal_0_col.obj" />
+    <mesh name="hand_lh_ring_distal_1_col" file="../../hands/o30/meshes/collision/lh_ring_distal_1_col.obj" />
+    <mesh name="hand_lh_ring_distal_2_col" file="../../hands/o30/meshes/collision/lh_ring_distal_2_col.obj" />
+    <mesh name="hand_lh_ring_distal_metal_vis" file="../../hands/o30/meshes/visual/lh_ring_distal_metal_vis.obj" />
+    <mesh name="hand_lh_ring_distal_vis" file="../../hands/o30/meshes/visual/lh_ring_distal_vis.obj" />
+    <mesh name="hand_lh_pinky_metacarpals_0_col" file="../../hands/o30/meshes/collision/lh_pinky_metacarpals_0_col.obj" />
+    <mesh name="hand_lh_pinky_metacarpals_1_col" file="../../hands/o30/meshes/collision/lh_pinky_metacarpals_1_col.obj" />
+    <mesh name="hand_lh_pinky_metacarpals_metal_vis" file="../../hands/o30/meshes/visual/lh_pinky_metacarpals_metal_vis.obj" />
+    <mesh name="hand_lh_pinky_proximal_0_col" file="../../hands/o30/meshes/collision/lh_pinky_proximal_0_col.obj" />
+    <mesh name="hand_lh_pinky_proximal_1_col" file="../../hands/o30/meshes/collision/lh_pinky_proximal_1_col.obj" />
+    <mesh name="hand_lh_pinky_proximal_2_col" file="../../hands/o30/meshes/collision/lh_pinky_proximal_2_col.obj" />
+    <mesh name="hand_lh_pinky_proximal_metal_vis" file="../../hands/o30/meshes/visual/lh_pinky_proximal_metal_vis.obj" />
+    <mesh name="hand_lh_pinky_proximal_vis" file="../../hands/o30/meshes/visual/lh_pinky_proximal_vis.obj" />
+    <mesh name="hand_lh_pinky_middle_0_col" file="../../hands/o30/meshes/collision/lh_pinky_middle_0_col.obj" />
+    <mesh name="hand_lh_pinky_middle_1_col" file="../../hands/o30/meshes/collision/lh_pinky_middle_1_col.obj" />
+    <mesh name="hand_lh_pinky_middle_2_col" file="../../hands/o30/meshes/collision/lh_pinky_middle_2_col.obj" />
+    <mesh name="hand_lh_pinky_middle_metal_vis" file="../../hands/o30/meshes/visual/lh_pinky_middle_metal_vis.obj" />
+    <mesh name="hand_lh_pinky_middle_vis" file="../../hands/o30/meshes/visual/lh_pinky_middle_vis.obj" />
+    <mesh name="hand_lh_pinky_distal_0_col" file="../../hands/o30/meshes/collision/lh_pinky_distal_0_col.obj" />
+    <mesh name="hand_lh_pinky_distal_1_col" file="../../hands/o30/meshes/collision/lh_pinky_distal_1_col.obj" />
+    <mesh name="hand_lh_pinky_distal_2_col" file="../../hands/o30/meshes/collision/lh_pinky_distal_2_col.obj" />
+    <mesh name="hand_lh_pinky_distal_metal_vis" file="../../hands/o30/meshes/visual/lh_pinky_distal_metal_vis.obj" />
+    <mesh name="hand_lh_pinky_distal_vis" file="../../hands/o30/meshes/visual/lh_pinky_distal_vis.obj" />
+    <texture name="hand_o30_palette" type="2d" file="../../hands/o30/meshes/visual/o30_palette.png" />
+    <material name="hand_lh_hand_base_link_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_hand_base_link_satin" texture="hand_o30_palette" specular="0.46" shininess="0.39" metallic="0.6" roughness="0.43" />
+    <material name="hand_lh_hand_base_link" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="hand_lh_thumb_metacarpals_base1_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_thumb_metacarpals_base2_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_thumb_proximal_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_thumb_proximal_satin" texture="hand_o30_palette" specular="0.46" shininess="0.39" metallic="0.6" roughness="0.43" />
+    <material name="hand_lh_thumb_proximal" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="hand_lh_thumb_distal_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_thumb_distal" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="hand_lh_index_metacarpals_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_index_proximal_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_index_proximal" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="hand_lh_index_middle_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_index_middle" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="hand_lh_index_distal_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_index_distal" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="hand_lh_middle_metacarpals_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_middle_proximal_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_middle_proximal" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="hand_lh_middle_middle_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_middle_middle" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="hand_lh_middle_distal_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_middle_distal" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="hand_lh_ring_metacarpals_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_ring_proximal_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_ring_proximal" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="hand_lh_ring_middle_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_ring_middle" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="hand_lh_ring_distal_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_ring_distal" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="hand_lh_pinky_metacarpals_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_pinky_proximal_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_pinky_proximal" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="hand_lh_pinky_middle_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_pinky_middle" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="hand_lh_pinky_distal_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_pinky_distal" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <mesh name="bracket_left_bracket_link_col" file="../../brackets/gemini335l_wrist/meshes/collision/left_bracket_link_col.obj" />
+    <mesh name="bracket_left_bracket_link_vis" file="../../brackets/gemini335l_wrist/meshes/visual/left_bracket_link_vis.obj" />
+    <texture name="bracket_gemini335l_wrist_palette" type="2d" file="../../brackets/gemini335l_wrist/meshes/visual/gemini335l_wrist_palette.png" />
+    <material name="bracket_left_bracket_link" texture="bracket_gemini335l_wrist_palette" metallic="0" roughness="0.5" />
+    <mesh name="camera_gemini335l_camera_link_col" file="../../cameras/gemini335l/meshes/collision/gemini335l_camera_link_col.obj" />
+    <mesh name="camera_gemini335l_camera_link_vis" file="../../cameras/gemini335l/meshes/visual/gemini335l_camera_link_vis.obj" />
+    <texture name="camera_gemini335l_palette" type="2d" file="../../cameras/gemini335l/meshes/visual/gemini335l_palette.png" />
+    <material name="camera_gemini335l_camera_link" texture="camera_gemini335l_palette" metallic="0" roughness="0.5" />
+  </asset>
+  <worldbody>
+    <body name="arm_AR5_5_08L_W4C4A6_base" gravcomp="1">
+      <inertial pos="-3.32756117005828e-05 -5.336332348134862e-05 0.05327725576477859" quat="0.9907496273073473 -0.003299931537009728 0.0029587459669429845 0.13563013037119376" mass="1.9851084670032253" diaginertia="0.002841170573611531 0.002806933388088207 0.0023093132100751356" />
+      <geom class="arm_ar5_08_visual" mesh="arm_AR5_5_08L_W4C4A6_base_vis" material="arm_AR5_5_08L_W4C4A6_base" />
+      <geom class="arm_ar5_08_collision" mesh="arm_AR5_5_08L_W4C4A6_base_col" euler="0 0 0" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+      <site name="arm_base_mount" pos="0 0 0" />
+      <body name="arm_AR5_5_08L_W4C4A6_link1" pos="0 0 0" euler="0 0 0" gravcomp="1">
+        <inertial pos="-0.000184 0.001568 0.172804" mass="2.166" fullinertia="0.00332249 0.00260904 0.00317691 0.00000032 -0.00000048 -0.00001486" />
+        <joint name="arm_AR5_5_08L_W4C4A6_joint_1" type="hinge" axis="0 0 1" range="-3.1067 3.1067" damping="0" frictionloss="0" armature="0.01" actuatorfrclimited="true" actuatorfrcrange="-120 120" />
+        <geom class="arm_ar5_08_visual" mesh="arm_AR5_5_08L_W4C4A6_link1_vis" material="arm_AR5_5_08L_W4C4A6_link1" />
+        <geom class="arm_ar5_08_collision" mesh="arm_AR5_5_08L_W4C4A6_link1_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+        <body name="arm_AR5_5_08L_W4C4A6_link2" pos="0 0 0.1745" gravcomp="1">
+          <inertial pos="-0.000017 0.001795 0.106689" mass="1.903" fullinertia="0.00779803 0.00674819 0.00305507 0.00000248 -0.00000226 -0.00049283" />
+          <joint name="arm_AR5_5_08L_W4C4A6_joint_2" type="hinge" axis="0 1 0" range="-2.0944 2.0944" damping="0" frictionloss="0" armature="0.01" actuatorfrclimited="true" actuatorfrcrange="-120 120" />
+          <geom class="arm_ar5_08_visual" mesh="arm_AR5_5_08L_W4C4A6_link2_vis" material="arm_AR5_5_08L_W4C4A6_link2" />
+          <geom class="arm_ar5_08_collision" mesh="arm_AR5_5_08L_W4C4A6_link2_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+          <body name="arm_AR5_5_08L_W4C4A6_link3" pos="0 0 0.332" gravcomp="1">
+            <inertial pos="0.008227 -0.001273 -0.020611" mass="1.845" fullinertia="0.00641285 0.00591595 0.00276583 0.00000909 0.00034765 -0.00002314" />
+            <joint name="arm_AR5_5_08L_W4C4A6_joint_3" type="hinge" axis="0 0 1" range="-3.1067 3.1067" damping="0" frictionloss="0" armature="0.01" actuatorfrclimited="true" actuatorfrcrange="-120 120" />
+            <geom class="arm_ar5_08_visual" mesh="arm_AR5_5_08L_W4C4A6_link3_vis" material="arm_AR5_5_08L_W4C4A6_link3" />
+            <geom class="arm_ar5_08_collision" mesh="arm_AR5_5_08L_W4C4A6_link3_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+            <body name="arm_AR5_5_08L_W4C4A6_link4" pos="0.0105 0 0" gravcomp="1">
+              <inertial pos="-0.009242 -0.002172 0.084042" mass="1.037" fullinertia="0.00294639 0.00244447 0.00140961 -0.00002418 -0.00012203 0.00022029" />
+              <joint name="arm_AR5_5_08L_W4C4A6_joint_4" type="hinge" axis="0 1 0" range="-1.0472 2.5307" damping="0" frictionloss="0" armature="0.01" actuatorfrclimited="true" actuatorfrcrange="-120 120" />
+              <geom class="arm_ar5_08_visual" mesh="arm_AR5_5_08L_W4C4A6_link4_vis" material="arm_AR5_5_08L_W4C4A6_link4" />
+              <geom class="arm_ar5_08_collision" mesh="arm_AR5_5_08L_W4C4A6_link4_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+              <body name="arm_AR5_5_08L_W4C4A6_link5" pos="-0.0105 0 0.278" gravcomp="1">
+                <inertial pos="-0.000756 0.000723 -0.086764" mass="1.279" fullinertia="0.00241349 0.00200246 0.00158693 -0.00003807 -0.00004536 0.00006623" />
+                <joint name="arm_AR5_5_08L_W4C4A6_joint_5" type="hinge" axis="0 0 1" range="-3.1067 3.1067" damping="0" frictionloss="0" armature="0.01" actuatorfrclimited="true" actuatorfrcrange="-100 100" />
+                <geom class="arm_ar5_08_visual" mesh="arm_AR5_5_08L_W4C4A6_link5_vis" material="arm_AR5_5_08L_W4C4A6_link5" />
+                <geom class="arm_ar5_08_collision" mesh="arm_AR5_5_08L_W4C4A6_link5_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+                <body name="arm_AR5_5_08L_W4C4A6_link6" pos="0 0 0" gravcomp="1">
+                  <inertial pos="-0.005104 0.000251 0.000056" mass="0.906" fullinertia="0.00061429 0.00074781 0.00075897 -0.00000088 0.00000104 -0.00000047" />
+                  <joint name="arm_AR5_5_08L_W4C4A6_joint_6" type="hinge" axis="0 1 0" range="-1.047197551196598 1.047197551196598" damping="0" frictionloss="0" armature="0.01" actuatorfrclimited="true" actuatorfrcrange="-100 100" />
+                  <geom class="arm_ar5_08_visual" mesh="arm_AR5_5_08L_W4C4A6_link6_vis" material="arm_AR5_5_08L_W4C4A6_link6" />
+                  <geom class="arm_ar5_08_collision" mesh="arm_AR5_5_08L_W4C4A6_link6_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+                  <body name="arm_AR5_5_08L_W4C4A6_link7" pos="0 0 0" gravcomp="1">
+                    <inertial pos="-0.001562 -0.000366 0.05392" mass="0.33" fullinertia="0.00046062 0.00068652 0.00043943 0.00000269 0.00003859 -0.00000095" />
+                    <joint name="arm_AR5_5_08L_W4C4A6_joint_7" type="hinge" axis="1 0 0" range="-1.5707963267948966 1.5707963267948966" damping="0" frictionloss="0" armature="0.01" actuatorfrclimited="true" actuatorfrcrange="-100 100" />
+                    <geom class="arm_ar5_08_visual" mesh="arm_AR5_5_08L_W4C4A6_link7_vis" material="arm_AR5_5_08L_W4C4A6_link7" />
+                    <geom class="arm_ar5_08_collision" mesh="arm_AR5_5_08L_W4C4A6_link7_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+                    <body name="arm_AR5_5_08L_W4C4A6_tcp" pos="0 0 0.09" gravcomp="1">
+                      <inertial pos="0 0 0" mass="1e-6" diaginertia="1e-9 1e-9 1e-9" />
+                      <site name="arm_tool0" pos="0 0 0" />
+                      <frame name="arm_mount_flange" pos="0 0 0" euler="0 0 -1.57079633">
+                        <body name="flange_flange_link" gravcomp="1">
+                          <inertial pos="0 0 0.01025" mass="0.0445" diaginertia="1.25972083e-05 1.25972083e-05 2.20775625e-05" />
+                          <geom class="flange_ar5_08_o30_visual" mesh="flange_flange_link_vis" material="flange_flange_link" />
+                          <geom class="flange_ar5_08_o30_collision" mesh="flange_flange_link_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+                          <frame name="flange_mount_hand" pos="0 0 0.0205" quat="0 0 0 1">
+                            <body name="hand_lh_hand_base_link" gravcomp="1">
+                              <inertial pos="-0.00052254 0.0031135 0.039823" mass="0.5214" fullinertia="0.0005947953 0.0002949276 0.0003516883 5.782862e-06 -3.24215e-05 2.481727e-05" />
+                              <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_hand_base_link_0_col" />
+                              <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_hand_base_link_1_col" />
+                              <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_hand_base_link_2_col" />
+                              <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_hand_base_link_3_col" />
+                              <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_hand_base_link_4_col" />
+                              <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_hand_base_link_5_col" />
+                              <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_hand_base_link_6_col" />
+                              <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_hand_base_link_7_col" />
+                              <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_hand_base_link_metal_vis" material="hand_lh_hand_base_link_metal" />
+                              <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_hand_base_link_satin_vis" material="hand_lh_hand_base_link_satin" />
+                              <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_hand_base_link_vis" material="hand_lh_hand_base_link" />
+                              <site name="hand_wrist_mount" pos="0 0 0" />
+                              <body name="hand_lh_thumb_metacarpals_base1" pos="0.018257 -0.012998 0.024272" quat="0.9983202868095177 0.057936214447980916 0 0" gravcomp="1">
+                                <inertial pos="-0.010272 -0.0067045 -0.0024297" mass="0.0192" fullinertia="1.244251e-06 1.326554e-06 1.800356e-06 2.106703e-07 -1.332636e-07 2.082528e-07" />
+                                <joint name="hand_lh_thumb_cmc_roll" class="hand_hand_linkerhand_o30_joint" axis="-1 0 0" damping="0.687603" range="0.00126888 0.79445039" actuatorfrcrange="-21.6 21.6" />
+                                <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_thumb_metacarpals_base1_0_col" />
+                                <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_thumb_metacarpals_base1_1_col" />
+                                <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_thumb_metacarpals_base1_metal_vis" material="hand_lh_thumb_metacarpals_base1_metal" />
+                                <body name="hand_lh_thumb_metacarpals_base2" pos="-0.00215 -0.015238 0" quat="0.7068140467636226 0.7068166402360937 0.020299475064944332 0.020299549134890144" gravcomp="1">
+                                  <inertial pos="0.00072203 0.0020135 0.0066115" mass="0.0046" fullinertia="1.733519e-07 1.564585e-07 6.857637e-08 5.545677e-10 6.380729e-10 -3.677558e-08" />
+                                  <joint name="hand_lh_thumb_cmc_yaw" class="hand_hand_linkerhand_o30_joint" axis="0 1 0" damping="0.236546" range="0.0018952 1.96448434" actuatorfrcrange="-21.6 21.6" />
+                                  <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_thumb_metacarpals_base2_0_col" />
+                                  <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_thumb_metacarpals_base2_1_col" />
+                                  <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_thumb_metacarpals_base2_metal_vis" material="hand_lh_thumb_metacarpals_base2_metal" />
+                                  <body name="hand_lh_thumb_proximal" pos="0.0009 0.0029895 0.015526" quat="0.9990957564858579 0.04251669521436685 0 0" gravcomp="1">
+                                    <inertial pos="-4.3032e-05 -0.0035862 0.023108" mass="0.0206" fullinertia="3.170444e-06 2.876217e-06 1.859843e-06 2.460998e-10 -1.351656e-10 -1.698747e-07" />
+                                    <joint name="hand_lh_thumb_mcp" class="hand_hand_linkerhand_o30_joint" axis="-1 0 0" damping="0.289225" range="0.00284505 1.56492159" actuatorfrcrange="-21.6 21.6" />
+                                    <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_thumb_proximal_0_col" />
+                                    <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_thumb_proximal_1_col" />
+                                    <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_thumb_proximal_2_col" />
+                                    <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_thumb_proximal_metal_vis" material="hand_lh_thumb_proximal_metal" />
+                                    <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_thumb_proximal_satin_vis" material="hand_lh_thumb_proximal_satin" />
+                                    <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_thumb_proximal_vis" material="hand_lh_thumb_proximal" />
+                                    <body name="hand_lh_thumb_distal" pos="-5.4165e-05 0.0014839 0.046548" quat="0.9997524518182804 -0.0222493838866796 0 0" gravcomp="1">
+                                      <inertial pos="-1.1572e-06 -0.0035103 0.023266" mass="0.0138" fullinertia="1.77569e-06 1.864409e-06 6.011453e-07 1.364077e-10 -2.630761e-10 -2.051586e-08" />
+                                      <joint name="hand_lh_thumb_ip" class="hand_hand_linkerhand_o30_joint" axis="-1 0 0" damping="0.1022" range="0.00031067 1.66227241" actuatorfrcrange="-8.4 8.4" />
+                                      <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_thumb_distal_0_col" />
+                                      <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_thumb_distal_1_col" />
+                                      <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_thumb_distal_metal_vis" material="hand_lh_thumb_distal_metal" />
+                                      <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_thumb_distal_vis" material="hand_lh_thumb_distal" />
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                              <body name="hand_lh_index_metacarpals" pos="0.018557 -0.029003 0.075158" quat="0.999961575098609 0.008766317716642933 0 0" gravcomp="1">
+                                <inertial pos="-0.010541 4.062e-05 -0.0013991" mass="0.029" fullinertia="2.221597e-06 2.562758e-06 1.124473e-06 6.846738e-08 3.585893e-08 3.319288e-09" />
+                                <joint name="hand_lh_index_mcp_roll" class="hand_hand_linkerhand_o30_joint" axis="-1 0 0" damping="1.995318" range="-0.40818714 0.18488354" actuatorfrcrange="-33.6 33.6" />
+                                <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_index_metacarpals_0_col" />
+                                <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_index_metacarpals_1_col" />
+                                <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_index_metacarpals_metal_vis" material="hand_lh_index_metacarpals_metal" />
+                                <body name="hand_lh_index_proximal" pos="-0.0047541 -0.00059586 0.016251" quat="0.9999002972296737 0 0.014120750688629042 0" gravcomp="1">
+                                  <inertial pos="-0.0032586 5.139e-05 0.020221" mass="0.0129" fullinertia="1.384192e-06 1.533992e-06 7.429361e-07 -8.412739e-10 1.023801e-07 -1.812784e-09" />
+                                  <joint name="hand_lh_index_mcp_pitch" class="hand_hand_linkerhand_o30_joint" axis="0 1 0" damping="0.442604" range="0.00039626 1.56008906" actuatorfrcrange="-33.6 33.6" />
+                                  <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_index_proximal_0_col" />
+                                  <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_index_proximal_1_col" />
+                                  <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_index_proximal_2_col" />
+                                  <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_index_proximal_metal_vis" material="hand_lh_index_proximal_metal" />
+                                  <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_index_proximal_vis" material="hand_lh_index_proximal" />
+                                  <body name="hand_lh_index_middle" pos="0 0 0.039699" quat="0.9999807447986345 0 0.006205645169377441 0" gravcomp="1">
+                                    <inertial pos="-0.002766 -3.0161e-07 0.014373" mass="0.0121" fullinertia="1.302656e-06 1.431171e-06 7.567562e-07 -3.53146e-11 4.449369e-08 -5.348588e-11" />
+                                    <joint name="hand_lh_index_pip" class="hand_hand_linkerhand_o30_joint" axis="0 1 0" damping="0.253789" range="0.00167878 1.58533255" actuatorfrcrange="-19.2 19.2" />
+                                    <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_index_middle_0_col" />
+                                    <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_index_middle_1_col" />
+                                    <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_index_middle_2_col" />
+                                    <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_index_middle_metal_vis" material="hand_lh_index_middle_metal" />
+                                    <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_index_middle_vis" material="hand_lh_index_middle" />
+                                    <body name="hand_lh_index_distal" pos="0 0 0.0375" quat="0.9999910949691967 0 -0.004220187472988899 0" gravcomp="1">
+                                      <inertial pos="-0.0035378 -3.3618e-06 0.012017" mass="0.0073" fullinertia="4.914002e-07 4.175109e-07 2.008997e-07 1.90659e-11 3.020275e-08 4.123189e-11" />
+                                      <joint name="hand_lh_index_dip" class="hand_hand_linkerhand_o30_joint" axis="0 1 0" damping="0.070806" range="-0.00072447 1.62792954" actuatorfrcrange="-5.4 5.4" />
+                                      <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_index_distal_0_col" />
+                                      <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_index_distal_1_col" />
+                                      <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_index_distal_2_col" />
+                                      <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_index_distal_metal_vis" material="hand_lh_index_distal_metal" />
+                                      <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_index_distal_vis" material="hand_lh_index_distal" />
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                              <body name="hand_lh_middle_metacarpals" pos="0.01856 -0.00802 0.08159" quat="0.999980939595117 0.006174175772270909 0 0" gravcomp="1">
+                                <inertial pos="-0.010541 4.062e-05 -0.0013991" mass="0.029" fullinertia="2.221597e-06 2.562758e-06 1.124473e-06 6.846738e-08 3.585893e-08 3.319288e-09" />
+                                <joint name="hand_lh_middle_mcp_roll" class="hand_hand_linkerhand_o30_joint" axis="-1 0 0" damping="2.2567" range="-0.33351456 0.28804494" actuatorfrcrange="-33.6 33.6" />
+                                <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_middle_metacarpals_0_col" />
+                                <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_middle_metacarpals_1_col" />
+                                <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_middle_metacarpals_metal_vis" material="hand_lh_middle_metacarpals_metal" />
+                                <body name="hand_lh_middle_proximal" pos="-0.0047541 -0.00059586 0.016251" quat="0.9998644896870421 0 0.016462146362823116 0" gravcomp="1">
+                                  <inertial pos="-0.0032586 5.139e-05 0.020221" mass="0.0129" fullinertia="1.384192e-06 1.533992e-06 7.429361e-07 -8.412739e-10 1.023801e-07 -1.812784e-09" />
+                                  <joint name="hand_lh_middle_mcp_pitch" class="hand_hand_linkerhand_o30_joint" axis="0 1 0" damping="0.445532" range="-0.00248678 1.54050545" actuatorfrcrange="-33.6 33.6" />
+                                  <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_middle_proximal_0_col" />
+                                  <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_middle_proximal_1_col" />
+                                  <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_middle_proximal_2_col" />
+                                  <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_middle_proximal_metal_vis" material="hand_lh_middle_proximal_metal" />
+                                  <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_middle_proximal_vis" material="hand_lh_middle_proximal" />
+                                  <body name="hand_lh_middle_middle" pos="0 0 0.039699" quat="0.999951700486117 0 0.009828361761911078 0" gravcomp="1">
+                                    <inertial pos="-0.002766 -3.0161e-07 0.014373" mass="0.0121" fullinertia="1.302656e-06 1.431171e-06 7.567562e-07 -3.53146e-11 4.449369e-08 -5.348588e-11" />
+                                    <joint name="hand_lh_middle_pip" class="hand_hand_linkerhand_o30_joint" axis="0 1 0" damping="0.253504" range="0 1.58389258" actuatorfrcrange="-19.2 19.2" />
+                                    <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_middle_middle_0_col" />
+                                    <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_middle_middle_1_col" />
+                                    <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_middle_middle_2_col" />
+                                    <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_middle_middle_metal_vis" material="hand_lh_middle_middle_metal" />
+                                    <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_middle_middle_vis" material="hand_lh_middle_middle" />
+                                    <body name="hand_lh_middle_distal" pos="0 0 0.0375" quat="0.9999996469605802 0 -0.0008402849011154214 0" gravcomp="1">
+                                      <inertial pos="-0.0035378 -3.3618e-06 0.012017" mass="0.0073" fullinertia="4.914002e-07 4.175109e-07 2.008997e-07 1.90659e-11 3.020275e-08 4.123189e-11" />
+                                      <joint name="hand_lh_middle_dip" class="hand_hand_linkerhand_o30_joint" axis="0 1 0" damping="0.069512" range="0 1.63906115" actuatorfrcrange="-5.4 5.4" />
+                                      <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_middle_distal_0_col" />
+                                      <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_middle_distal_1_col" />
+                                      <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_middle_distal_2_col" />
+                                      <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_middle_distal_metal_vis" material="hand_lh_middle_distal_metal" />
+                                      <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_middle_distal_vis" material="hand_lh_middle_distal" />
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                              <body name="hand_lh_ring_metacarpals" pos="0.01856 0.01286 0.07922" quat="0.9999970166464788 -0.0024426825708685515 0 0" gravcomp="1">
+                                <inertial pos="-0.010541 4.062e-05 -0.0013991" mass="0.029" fullinertia="2.221597e-06 2.562758e-06 1.124473e-06 6.846738e-08 3.585893e-08 3.319288e-09" />
+                                <joint name="hand_lh_ring_mcp_roll" class="hand_hand_linkerhand_o30_joint" axis="-1 0 0" damping="2.250632" range="-0.25270709 0.35386603" actuatorfrcrange="-33.6 33.6" />
+                                <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_ring_metacarpals_0_col" />
+                                <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_ring_metacarpals_1_col" />
+                                <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_ring_metacarpals_metal_vis" material="hand_lh_ring_metacarpals_metal" />
+                                <body name="hand_lh_ring_proximal" pos="-0.0047541 -0.00059586 0.016251" quat="0.9999607203716879 0 0.008863278949409041 0" gravcomp="1">
+                                  <inertial pos="-0.0032586 5.139e-05 0.020221" mass="0.0129" fullinertia="1.384192e-06 1.533992e-06 7.429361e-07 -8.412739e-10 1.023801e-07 -1.812784e-09" />
+                                  <joint name="hand_lh_ring_mcp_pitch" class="hand_hand_linkerhand_o30_joint" axis="0 1 0" damping="0.447294" range="0.00041927 1.57489012" actuatorfrcrange="-33.6 33.6" />
+                                  <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_ring_proximal_0_col" />
+                                  <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_ring_proximal_1_col" />
+                                  <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_ring_proximal_2_col" />
+                                  <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_ring_proximal_metal_vis" material="hand_lh_ring_proximal_metal" />
+                                  <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_ring_proximal_vis" material="hand_lh_ring_proximal" />
+                                  <body name="hand_lh_ring_middle" pos="0 0 0.039699" quat="0.9998896850837585 0 0.014853203799253945 0" gravcomp="1">
+                                    <inertial pos="-0.002766 -3.0161e-07 0.014373" mass="0.0121" fullinertia="1.302656e-06 1.431171e-06 7.567562e-07 -3.53146e-11 4.449369e-08 -5.348588e-11" />
+                                    <joint name="hand_lh_ring_pip" class="hand_hand_linkerhand_o30_joint" axis="0 1 0" damping="0.253984" range="0 1.57732871" actuatorfrcrange="-19.2 19.2" />
+                                    <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_ring_middle_0_col" />
+                                    <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_ring_middle_1_col" />
+                                    <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_ring_middle_2_col" />
+                                    <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_ring_middle_metal_vis" material="hand_lh_ring_middle_metal" />
+                                    <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_ring_middle_vis" material="hand_lh_ring_middle" />
+                                    <body name="hand_lh_ring_distal" pos="0 0 0.0375" quat="0.9999994604161642 0 0.0010388298131547014 0" gravcomp="1">
+                                      <inertial pos="-0.0035378 -3.3618e-06 0.012017" mass="0.0073" fullinertia="4.914002e-07 4.175109e-07 2.008997e-07 1.90659e-11 3.020275e-08 4.123189e-11" />
+                                      <joint name="hand_lh_ring_dip" class="hand_hand_linkerhand_o30_joint" axis="0 1 0" damping="0.068768" range="0.00132728 1.60837673" actuatorfrcrange="-5.4 5.4" />
+                                      <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_ring_distal_0_col" />
+                                      <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_ring_distal_1_col" />
+                                      <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_ring_distal_2_col" />
+                                      <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_ring_distal_metal_vis" material="hand_lh_ring_distal_metal" />
+                                      <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_ring_distal_vis" material="hand_lh_ring_distal" />
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                              <body name="hand_lh_pinky_metacarpals" pos="0.01856 0.0316 0.06776" quat="0.999997984330101 -0.0020078186509657064 0 0" gravcomp="1">
+                                <inertial pos="-0.010541 4.062e-05 -0.0013991" mass="0.029" fullinertia="2.221597e-06 2.562758e-06 1.124473e-06 6.846738e-08 3.585893e-08 3.319288e-09" />
+                                <joint name="hand_lh_pinky_mcp_roll" class="hand_hand_linkerhand_o30_joint" axis="-1 0 0" damping="1.825317" range="-0.14827737 0.46049943" actuatorfrcrange="-33.6 33.6" />
+                                <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_pinky_metacarpals_0_col" />
+                                <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_pinky_metacarpals_1_col" />
+                                <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_pinky_metacarpals_metal_vis" material="hand_lh_pinky_metacarpals_metal" />
+                                <body name="hand_lh_pinky_proximal" pos="-0.0047541 -0.00059586 0.016251" quat="0.9999556347656104 0 0.009419580696892756 0" gravcomp="1">
+                                  <inertial pos="-0.0032586 5.139e-05 0.020221" mass="0.0129" fullinertia="1.384192e-06 1.533992e-06 7.429361e-07 -8.412739e-10 1.023801e-07 -1.812784e-09" />
+                                  <joint name="hand_lh_pinky_mcp_pitch" class="hand_hand_linkerhand_o30_joint" axis="0 1 0" damping="0.440831" range="0.00319559 1.57534534" actuatorfrcrange="-33.6 33.6" />
+                                  <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_pinky_proximal_0_col" />
+                                  <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_pinky_proximal_1_col" />
+                                  <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_pinky_proximal_2_col" />
+                                  <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_pinky_proximal_metal_vis" material="hand_lh_pinky_proximal_metal" />
+                                  <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_pinky_proximal_vis" material="hand_lh_pinky_proximal" />
+                                  <body name="hand_lh_pinky_middle" pos="0 0 0.039699" quat="0.9999503096818014 0 0.009968859878111538 0" gravcomp="1">
+                                    <inertial pos="-0.002766 -3.0161e-07 0.014373" mass="0.0121" fullinertia="1.302656e-06 1.431171e-06 7.567562e-07 -3.53146e-11 4.449369e-08 -5.348588e-11" />
+                                    <joint name="hand_lh_pinky_pip" class="hand_hand_linkerhand_o30_joint" axis="0 1 0" damping="0.251696" range="0.00326422 1.54286376" actuatorfrcrange="-19.2 19.2" />
+                                    <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_pinky_middle_0_col" />
+                                    <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_pinky_middle_1_col" />
+                                    <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_pinky_middle_2_col" />
+                                    <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_pinky_middle_metal_vis" material="hand_lh_pinky_middle_metal" />
+                                    <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_pinky_middle_vis" material="hand_lh_pinky_middle" />
+                                    <body name="hand_lh_pinky_distal" pos="0 0 0.0375" quat="0.9999871606800838 0 -0.005067393312593992 0" gravcomp="1">
+                                      <inertial pos="-0.0035378 -3.3618e-06 0.012017" mass="0.0073" fullinertia="4.914002e-07 4.175109e-07 2.008997e-07 1.90659e-11 3.020275e-08 4.123189e-11" />
+                                      <joint name="hand_lh_pinky_dip" class="hand_hand_linkerhand_o30_joint" axis="0 1 0" damping="0.06826" range="-0.0042744 1.59803728" actuatorfrcrange="-5.4 5.4" />
+                                      <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_pinky_distal_0_col" />
+                                      <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_pinky_distal_1_col" />
+                                      <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_pinky_distal_2_col" />
+                                      <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_pinky_distal_metal_vis" material="hand_lh_pinky_distal_metal" />
+                                      <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_pinky_distal_vis" material="hand_lh_pinky_distal" />
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </frame>
+                          <site name="flange_arm_mount" pos="0 0 0" size="0.001" />
+                          <site name="flange_bracket_mount" pos="0 0 0" size="0.001" />
+                          <frame name="flange_mount_bracket" pos="0 0 0">
+                            <body name="bracket_bracket_link" gravcomp="1">
+                              <inertial pos="-0.0170487660201 0.0186601157923 0.0113802096453" mass="0.028999999" fullinertia="2.85171737126e-05 1.38172566519e-05 4.09646461979e-05 4.30768571317e-06 -6.26627363413e-07 3.65694809287e-07" />
+                              <geom class="bracket_gemini335l_wrist_visual" mesh="bracket_left_bracket_link_vis" material="bracket_left_bracket_link" />
+                              <geom class="bracket_gemini335l_wrist_collision" mesh="bracket_left_bracket_link_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+                              <body name="bracket_camera_mount" pos="-0.0454344910202 -0.027500000734 0.0374074526432" euler="0 -1.2217304764 3.14159265359" gravcomp="1">
+                                <inertial pos="0 0 0" mass="1e-09" diaginertia="1e-06 1e-06 1e-06" />
+                                <site name="bracket_camera_mount" pos="0 0 0" size="0.001" />
+                                <frame name="bracket_mount_camera" pos="0 0 0">
+                                  <body name="camera_camera_link" gravcomp="1">
+                                    <inertial pos="-0.00833106297068 -0.0474999989383 -4.47034835815e-06" mass="0.132999995" fullinertia="0.00017981969092 1.87769051006e-05 0.0001799143384 -8.37768720529e-21 -6.43257477066e-22 -2.52803256488e-21" />
+                                    <geom class="camera_gemini335l_visual" mesh="camera_gemini335l_camera_link_vis" material="camera_gemini335l_camera_link" />
+                                    <geom class="camera_gemini335l_collision" mesh="camera_gemini335l_camera_link_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+                                    <body name="camera_depth_optical" pos="0 0 0" euler="-1.57079632679 0 -1.57079632679" gravcomp="1">
+                                      <inertial pos="0 0 0" mass="1e-09" diaginertia="1e-06 1e-06 1e-06" />
+                                      <site name="camera_depth_optical" pos="0 0 0" size="0.001" />
+                                      <camera name="camera_depth_optical" quat="0 1 0 0" resolution="1280 800" sensorsize="1280 800" focalpixel="640.0000000000001 627.8742308469962" principalpixel="0 0" />
+                                    </body>
+                                    <body name="camera_rgb_frame" pos="0 -0.02375 0" euler="0.0010157 0 0" gravcomp="1">
+                                      <inertial pos="0 0 0" mass="1e-09" diaginertia="1e-06 1e-06 1e-06" />
+                                      <body name="camera_rgb_optical" pos="0 0 0" euler="-1.57079632679 0 -1.57079632679" gravcomp="1">
+                                        <inertial pos="0 0 0" mass="1e-09" diaginertia="1e-06 1e-06 1e-06" />
+                                        <site name="camera_rgb_optical" pos="0 0 0" size="0.001" />
+                                        <camera name="camera_rgb_optical" quat="0 1 0 0" resolution="1280 800" sensorsize="1280 800" focalpixel="596.8096551281035 593.024387405096" principalpixel="0 0" />
+                                      </body>
+                                    </body>
+                                    <body name="camera_right_ir_frame" pos="0 -0.095 0" euler="0 0 0" gravcomp="1">
+                                      <inertial pos="0 0 0" mass="1e-09" diaginertia="1e-06 1e-06 1e-06" />
+                                      <body name="camera_right_ir_optical" pos="0 0 0" euler="-1.57079632679 0 -1.57079632679" gravcomp="1">
+                                        <inertial pos="0 0 0" mass="1e-09" diaginertia="1e-06 1e-06 1e-06" />
+                                        <site name="camera_right_ir_optical" pos="0 0 0" size="0.001" />
+                                      </body>
+                                    </body>
+                                    <site name="camera_base_mount" pos="0 0 0" size="0.001" />
+                                  </body>
+                                </frame>
+                              </body>
+                              <site name="bracket_flange_mount" pos="0 0 0" size="0.001" />
+                            </body>
+                          </frame>
+                        </body>
+                      </frame>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="arm_AR5_5_08L_W4C4A6_joint_1_drive" joint="arm_AR5_5_08L_W4C4A6_joint_1" kp="16000" kv="614.2237548828125" />
+    <position name="arm_AR5_5_08L_W4C4A6_joint_2_drive" joint="arm_AR5_5_08L_W4C4A6_joint_2" kp="16000" kv="613.7109985351562" />
+    <position name="arm_AR5_5_08L_W4C4A6_joint_3_drive" joint="arm_AR5_5_08L_W4C4A6_joint_3" kp="16000" kv="603.791015625" />
+    <position name="arm_AR5_5_08L_W4C4A6_joint_4_drive" joint="arm_AR5_5_08L_W4C4A6_joint_4" kp="16000" kv="600.3331298828125" />
+    <position name="arm_AR5_5_08L_W4C4A6_joint_5_drive" joint="arm_AR5_5_08L_W4C4A6_joint_5" kp="16000" kv="604.13671875" />
+    <position name="arm_AR5_5_08L_W4C4A6_joint_6_drive" joint="arm_AR5_5_08L_W4C4A6_joint_6" kp="16000" kv="604.7486572265625" />
+    <position name="arm_AR5_5_08L_W4C4A6_joint_7_drive" joint="arm_AR5_5_08L_W4C4A6_joint_7" kp="16000" kv="603.66796875" />
+    <position name="hand_lh_thumb_cmc_roll_drive" joint="hand_lh_thumb_cmc_roll" kp="450" kv="1.031814" />
+    <position name="hand_lh_thumb_cmc_yaw_drive" joint="hand_lh_thumb_cmc_yaw" kp="450" kv="1.000669" />
+    <position name="hand_lh_thumb_mcp_drive" joint="hand_lh_thumb_mcp" kp="450" kv="0.977681" />
+    <position name="hand_lh_thumb_ip_drive" joint="hand_lh_thumb_ip" kp="175" kv="0.588413" />
+    <position name="hand_lh_index_mcp_roll_drive" joint="hand_lh_index_mcp_roll" kp="700" kv="1.263724" />
+    <position name="hand_lh_index_mcp_pitch_drive" joint="hand_lh_index_mcp_pitch" kp="700" kv="1.22988" />
+    <position name="hand_lh_index_pip_drive" joint="hand_lh_index_pip" kp="400" kv="0.895306" />
+    <position name="hand_lh_index_dip_drive" joint="hand_lh_index_dip" kp="112.5" kv="0.469941" />
+    <position name="hand_lh_middle_mcp_roll_drive" joint="hand_lh_middle_mcp_roll" kp="700" kv="1.263774" />
+    <position name="hand_lh_middle_mcp_pitch_drive" joint="hand_lh_middle_mcp_pitch" kp="700" kv="1.229912" />
+    <position name="hand_lh_middle_pip_drive" joint="hand_lh_middle_pip" kp="400" kv="0.895312" />
+    <position name="hand_lh_middle_dip_drive" joint="hand_lh_middle_dip" kp="112.5" kv="0.469941" />
+    <position name="hand_lh_ring_mcp_roll_drive" joint="hand_lh_ring_mcp_roll" kp="700" kv="1.263773" />
+    <position name="hand_lh_ring_mcp_pitch_drive" joint="hand_lh_ring_mcp_pitch" kp="700" kv="1.22994" />
+    <position name="hand_lh_ring_pip_drive" joint="hand_lh_ring_pip" kp="400" kv="0.895315" />
+    <position name="hand_lh_ring_dip_drive" joint="hand_lh_ring_dip" kp="112.5" kv="0.469941" />
+    <position name="hand_lh_pinky_mcp_roll_drive" joint="hand_lh_pinky_mcp_roll" kp="700" kv="1.263714" />
+    <position name="hand_lh_pinky_mcp_pitch_drive" joint="hand_lh_pinky_mcp_pitch" kp="700" kv="1.229894" />
+    <position name="hand_lh_pinky_pip_drive" joint="hand_lh_pinky_pip" kp="400" kv="0.895305" />
+    <position name="hand_lh_pinky_dip_drive" joint="hand_lh_pinky_dip" kp="112.5" kv="0.469941" />
+  </actuator>
+  <contact>
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="arm_AR5_5_08L_W4C4A6_link1" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="arm_AR5_5_08L_W4C4A6_link2" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="arm_AR5_5_08L_W4C4A6_link3" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="arm_AR5_5_08L_W4C4A6_link4" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="arm_AR5_5_08L_W4C4A6_link5" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="arm_AR5_5_08L_W4C4A6_link6" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="arm_AR5_5_08L_W4C4A6_link7" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="flange_flange_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_hand_base_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_thumb_metacarpals_base1" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_thumb_metacarpals_base2" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_thumb_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_thumb_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_index_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_index_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_index_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_index_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_middle_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_middle_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_middle_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_middle_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_ring_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_ring_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_ring_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_ring_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_pinky_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_pinky_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_pinky_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="hand_lh_pinky_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="bracket_bracket_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_base" body2="camera_camera_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="arm_AR5_5_08L_W4C4A6_link2" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="arm_AR5_5_08L_W4C4A6_link3" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="arm_AR5_5_08L_W4C4A6_link4" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="arm_AR5_5_08L_W4C4A6_link5" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="arm_AR5_5_08L_W4C4A6_link6" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="arm_AR5_5_08L_W4C4A6_link7" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="flange_flange_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_hand_base_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_thumb_metacarpals_base1" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_thumb_metacarpals_base2" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_thumb_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_thumb_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_index_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_index_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_index_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_index_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_middle_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_middle_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_middle_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_middle_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_ring_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_ring_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_ring_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_ring_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_pinky_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_pinky_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_pinky_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="hand_lh_pinky_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="bracket_bracket_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link1" body2="camera_camera_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="arm_AR5_5_08L_W4C4A6_link3" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="arm_AR5_5_08L_W4C4A6_link4" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="arm_AR5_5_08L_W4C4A6_link5" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="arm_AR5_5_08L_W4C4A6_link6" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="arm_AR5_5_08L_W4C4A6_link7" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="flange_flange_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_hand_base_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_thumb_metacarpals_base1" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_thumb_metacarpals_base2" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_thumb_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_thumb_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_index_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_index_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_index_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_index_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_middle_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_middle_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_middle_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_middle_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_ring_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_ring_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_ring_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_ring_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_pinky_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_pinky_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_pinky_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="hand_lh_pinky_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="bracket_bracket_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link2" body2="camera_camera_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="arm_AR5_5_08L_W4C4A6_link4" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="arm_AR5_5_08L_W4C4A6_link5" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="arm_AR5_5_08L_W4C4A6_link6" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="arm_AR5_5_08L_W4C4A6_link7" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="flange_flange_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_hand_base_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_thumb_metacarpals_base1" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_thumb_metacarpals_base2" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_thumb_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_thumb_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_index_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_index_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_index_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_index_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_middle_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_middle_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_middle_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_middle_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_ring_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_ring_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_ring_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_ring_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_pinky_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_pinky_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_pinky_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="hand_lh_pinky_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="bracket_bracket_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link3" body2="camera_camera_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="arm_AR5_5_08L_W4C4A6_link5" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="arm_AR5_5_08L_W4C4A6_link6" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="arm_AR5_5_08L_W4C4A6_link7" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="flange_flange_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_hand_base_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_thumb_metacarpals_base1" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_thumb_metacarpals_base2" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_thumb_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_thumb_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_index_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_index_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_index_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_index_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_middle_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_middle_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_middle_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_middle_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_ring_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_ring_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_ring_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_ring_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_pinky_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_pinky_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_pinky_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="hand_lh_pinky_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="bracket_bracket_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link4" body2="camera_camera_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="arm_AR5_5_08L_W4C4A6_link6" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="arm_AR5_5_08L_W4C4A6_link7" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="flange_flange_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_hand_base_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_thumb_metacarpals_base1" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_thumb_metacarpals_base2" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_thumb_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_thumb_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_index_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_index_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_index_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_index_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_middle_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_middle_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_middle_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_middle_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_ring_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_ring_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_ring_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_ring_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_pinky_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_pinky_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_pinky_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="hand_lh_pinky_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="bracket_bracket_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link5" body2="camera_camera_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="arm_AR5_5_08L_W4C4A6_link7" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="flange_flange_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_hand_base_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_thumb_metacarpals_base1" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_thumb_metacarpals_base2" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_thumb_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_thumb_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_index_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_index_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_index_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_index_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_middle_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_middle_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_middle_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_middle_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_ring_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_ring_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_ring_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_ring_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_pinky_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_pinky_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_pinky_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="hand_lh_pinky_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="bracket_bracket_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link6" body2="camera_camera_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="flange_flange_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_hand_base_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_thumb_metacarpals_base1" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_thumb_metacarpals_base2" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_thumb_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_thumb_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_index_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_index_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_index_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_index_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_middle_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_middle_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_middle_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_middle_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_ring_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_ring_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_ring_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_ring_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_pinky_metacarpals" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_pinky_proximal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_pinky_middle" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="hand_lh_pinky_distal" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="bracket_bracket_link" />
+    <exclude body1="arm_AR5_5_08L_W4C4A6_link7" body2="camera_camera_link" />
+    <exclude body1="flange_flange_link" body2="hand_lh_hand_base_link" />
+    <exclude body1="flange_flange_link" body2="hand_lh_thumb_metacarpals_base1" />
+    <exclude body1="flange_flange_link" body2="hand_lh_thumb_metacarpals_base2" />
+    <exclude body1="flange_flange_link" body2="hand_lh_thumb_proximal" />
+    <exclude body1="flange_flange_link" body2="hand_lh_thumb_distal" />
+    <exclude body1="flange_flange_link" body2="hand_lh_index_metacarpals" />
+    <exclude body1="flange_flange_link" body2="hand_lh_index_proximal" />
+    <exclude body1="flange_flange_link" body2="hand_lh_index_middle" />
+    <exclude body1="flange_flange_link" body2="hand_lh_index_distal" />
+    <exclude body1="flange_flange_link" body2="hand_lh_middle_metacarpals" />
+    <exclude body1="flange_flange_link" body2="hand_lh_middle_proximal" />
+    <exclude body1="flange_flange_link" body2="hand_lh_middle_middle" />
+    <exclude body1="flange_flange_link" body2="hand_lh_middle_distal" />
+    <exclude body1="flange_flange_link" body2="hand_lh_ring_metacarpals" />
+    <exclude body1="flange_flange_link" body2="hand_lh_ring_proximal" />
+    <exclude body1="flange_flange_link" body2="hand_lh_ring_middle" />
+    <exclude body1="flange_flange_link" body2="hand_lh_ring_distal" />
+    <exclude body1="flange_flange_link" body2="hand_lh_pinky_metacarpals" />
+    <exclude body1="flange_flange_link" body2="hand_lh_pinky_proximal" />
+    <exclude body1="flange_flange_link" body2="hand_lh_pinky_middle" />
+    <exclude body1="flange_flange_link" body2="hand_lh_pinky_distal" />
+    <exclude body1="flange_flange_link" body2="bracket_bracket_link" />
+    <exclude body1="flange_flange_link" body2="camera_camera_link" />
+    <exclude body1="hand_lh_hand_base_link" body2="hand_lh_thumb_metacarpals_base1" />
+    <exclude body1="hand_lh_hand_base_link" body2="hand_lh_thumb_metacarpals_base2" />
+    <exclude body1="hand_lh_hand_base_link" body2="hand_lh_index_metacarpals" />
+    <exclude body1="hand_lh_hand_base_link" body2="hand_lh_middle_metacarpals" />
+    <exclude body1="hand_lh_hand_base_link" body2="hand_lh_ring_metacarpals" />
+    <exclude body1="hand_lh_hand_base_link" body2="hand_lh_pinky_metacarpals" />
+    <exclude body1="hand_lh_hand_base_link" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_hand_base_link" body2="camera_camera_link" />
+    <exclude body1="hand_lh_thumb_metacarpals_base1" body2="hand_lh_thumb_metacarpals_base2" />
+    <exclude body1="hand_lh_thumb_metacarpals_base1" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_thumb_metacarpals_base1" body2="camera_camera_link" />
+    <exclude body1="hand_lh_thumb_metacarpals_base2" body2="hand_lh_thumb_proximal" />
+    <exclude body1="hand_lh_thumb_metacarpals_base2" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_thumb_metacarpals_base2" body2="camera_camera_link" />
+    <exclude body1="hand_lh_thumb_proximal" body2="hand_lh_thumb_distal" />
+    <exclude body1="hand_lh_thumb_proximal" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_thumb_proximal" body2="camera_camera_link" />
+    <exclude body1="hand_lh_thumb_distal" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_thumb_distal" body2="camera_camera_link" />
+    <exclude body1="hand_lh_index_metacarpals" body2="hand_lh_index_proximal" />
+    <exclude body1="hand_lh_index_metacarpals" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_index_metacarpals" body2="camera_camera_link" />
+    <exclude body1="hand_lh_index_proximal" body2="hand_lh_index_middle" />
+    <exclude body1="hand_lh_index_proximal" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_index_proximal" body2="camera_camera_link" />
+    <exclude body1="hand_lh_index_middle" body2="hand_lh_index_distal" />
+    <exclude body1="hand_lh_index_middle" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_index_middle" body2="camera_camera_link" />
+    <exclude body1="hand_lh_index_distal" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_index_distal" body2="camera_camera_link" />
+    <exclude body1="hand_lh_middle_metacarpals" body2="hand_lh_middle_proximal" />
+    <exclude body1="hand_lh_middle_metacarpals" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_middle_metacarpals" body2="camera_camera_link" />
+    <exclude body1="hand_lh_middle_proximal" body2="hand_lh_middle_middle" />
+    <exclude body1="hand_lh_middle_proximal" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_middle_proximal" body2="camera_camera_link" />
+    <exclude body1="hand_lh_middle_middle" body2="hand_lh_middle_distal" />
+    <exclude body1="hand_lh_middle_middle" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_middle_middle" body2="camera_camera_link" />
+    <exclude body1="hand_lh_middle_distal" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_middle_distal" body2="camera_camera_link" />
+    <exclude body1="hand_lh_ring_metacarpals" body2="hand_lh_ring_proximal" />
+    <exclude body1="hand_lh_ring_metacarpals" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_ring_metacarpals" body2="camera_camera_link" />
+    <exclude body1="hand_lh_ring_proximal" body2="hand_lh_ring_middle" />
+    <exclude body1="hand_lh_ring_proximal" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_ring_proximal" body2="camera_camera_link" />
+    <exclude body1="hand_lh_ring_middle" body2="hand_lh_ring_distal" />
+    <exclude body1="hand_lh_ring_middle" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_ring_middle" body2="camera_camera_link" />
+    <exclude body1="hand_lh_ring_distal" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_ring_distal" body2="camera_camera_link" />
+    <exclude body1="hand_lh_pinky_metacarpals" body2="hand_lh_pinky_proximal" />
+    <exclude body1="hand_lh_pinky_metacarpals" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_pinky_metacarpals" body2="camera_camera_link" />
+    <exclude body1="hand_lh_pinky_proximal" body2="hand_lh_pinky_middle" />
+    <exclude body1="hand_lh_pinky_proximal" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_pinky_proximal" body2="camera_camera_link" />
+    <exclude body1="hand_lh_pinky_middle" body2="hand_lh_pinky_distal" />
+    <exclude body1="hand_lh_pinky_middle" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_pinky_middle" body2="camera_camera_link" />
+    <exclude body1="hand_lh_pinky_distal" body2="bracket_bracket_link" />
+    <exclude body1="hand_lh_pinky_distal" body2="camera_camera_link" />
+    <exclude body1="bracket_bracket_link" body2="camera_camera_link" />
+  </contact>
+</mujoco>

@@ -12,10 +12,12 @@ body that holds the frame.
 
 | Component | Mount | In body | Pose | Fits |
 | --- | --- | --- | --- | --- |
-| `arms/ar5_08` (left) | `mount_flange` | `AR5_5_08L_W4C4A6_tcp` | at the tool point; Euler angles `0 0 -1.57079633` (radians) | `flanges/ar5_08_o6` |
-| `arms/ar5_08` (right) | `mount_flange` | `AR5_5_08R_W4C4A6_tcp` | at the tool point; Euler angles `0 0 1.57079633` (radians) | `flanges/ar5_08_o6` |
+| `arms/ar5_08` (left) | `mount_flange` | `AR5_5_08L_W4C4A6_tcp` | at the tool point; Euler angles `0 0 -1.57079633` (radians) | `flanges/ar5_08_o6`, `flanges/ar5_08_o30` |
+| `arms/ar5_08` (right) | `mount_flange` | `AR5_5_08R_W4C4A6_tcp` | at the tool point; Euler angles `0 0 1.57079633` (radians) | `flanges/ar5_08_o6`, `flanges/ar5_08_o30` |
 | `flanges/ar5_08_o6` | `mount_hand` | `hand_mount` (0.0225 along z from the flange origin) | 0.002 back along z; rotated π about z (exact) | `hands/o6` left or right |
 | `flanges/ar5_08_o6` | `mount_bracket` | `flange_link` | at the flange origin | `brackets/gemini335l_wrist` left or right |
+| `flanges/ar5_08_o30` | `mount_hand` | `flange_link` | 0.0205 along z from the flange origin; rotated π about z (exact) | `hands/o30` left or right |
+| `flanges/ar5_08_o30` | `mount_bracket` | `flange_link` | at the flange origin | `brackets/gemini335l_wrist` left or right |
 | `brackets/gemini335l_wrist` (left) | `mount_camera` | `camera_mount` | at the camera's seat | `cameras/gemini335l` |
 | `brackets/gemini335l_wrist` (right) | `mount_camera` | `camera_mount` | at the camera's seat | `cameras/gemini335l` |
 | `brackets/zed2i_column` | `mount_camera` | `camera_base_link` | at the camera's seat on the column | `cameras/zed2i` |
@@ -28,6 +30,13 @@ The component frames these mounts join:
   other way on each.
 - **Flange** (`flanges/ar5_08_o6`): one part for both arms. Its origin is the arm's tool point,
   z pointing away from the arm.
+- **AR5_08 → O30 adapter** (`flanges/ar5_08_o30`): modelled, not the hardware's (no CAD yet): a
+  63 mm aluminium disc from the arm's tool point to the O30's mounting face, which it holds where the
+  O6 flange holds the O6 (0.0205 beyond the tool point, turned π), so the O30's palm faces the way
+  the O6's does on LW-v0. Its origin is the arm's tool point, z pointing away from the arm.
+- **O30 hand** (`hands/o30`): the root `{l,r}h_hand_base_link` (site `wrist_mount`) is the wrist's
+  mounting face (the manual's oval flange, 37 × 53.5 mm, 4 × M3), z pointing towards the
+  fingertips, x out of the palm; the whole base link lies on its +z side.
 - **O6 hand** (`hands/o6`): the root `{l,r}h_hand_base_link` is the wrist's mounting face, z
   pointing towards the fingertips. On LW-v0 it sits 0.0205 beyond the flange origin.
 - **L30 hand** (`hands/l30`): the root `{l,r}h_hand_base_link` (site `wrist_mount`) is the
