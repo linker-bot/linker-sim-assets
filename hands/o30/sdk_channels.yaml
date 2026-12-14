@@ -1,0 +1,37 @@
+# LinkerHand O30: the hand SDK's joint vector, mapped to this hand's URDF/MJCF joints.
+#
+# convention linear-fit-v0: an SDK value of 100 is the joint's lower limit and 0 its
+# upper limit, linear in between. Limits are the joint limits in o30_left/right.urdf.
+# "{S}" in a joint name is `l` for the left hand and `r` for the right hand.
+schema_version: 1
+convention: linear-fit-v0
+
+# SDK channel index -> joint. From the SDK's declared O30 profile (linkerbot-hand,
+# thumb_rotation, thumb_roll, the four side-swings, the five root1 (MCP), the four root2 (PIP),
+# the five tips), which the SDK itself marks unverified; the two thumb-base channels in
+# particular are to be confirmed on the hand.
+channels:
+  - "{S}h_thumb_cmc_roll"
+  - "{S}h_thumb_cmc_yaw"
+  - "{S}h_index_mcp_roll"
+  - "{S}h_middle_mcp_roll"
+  - "{S}h_ring_mcp_roll"
+  - "{S}h_pinky_mcp_roll"
+  - "{S}h_thumb_mcp"
+  - "{S}h_index_mcp_pitch"
+  - "{S}h_middle_mcp_pitch"
+  - "{S}h_ring_mcp_pitch"
+  - "{S}h_pinky_mcp_pitch"
+  - "{S}h_index_pip"
+  - "{S}h_middle_pip"
+  - "{S}h_ring_pip"
+  - "{S}h_pinky_pip"
+  - "{S}h_thumb_ip"
+  - "{S}h_index_dip"
+  - "{S}h_middle_dip"
+  - "{S}h_ring_dip"
+  - "{S}h_pinky_dip"
+
+# Per-joint [lower, upper] range to use instead of the URDF limit. Empty: the URDF
+# limits are the range the SDK uses.
+clip_overrides: {}
