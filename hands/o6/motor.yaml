@@ -10,7 +10,7 @@
 #
 # "{S}" in a joint name is l for the left hand and r for the right hand.
 schema_version: 1
-model: geared-shaft-v1
+model: geared-shaft-v2
 
 shafts:            # the driven joints, the order of every list below
   - "{S}h_thumb_cmc_pitch"
@@ -24,3 +24,4 @@ advancing_cap: [5.0, 3.0, 5.0, 5.0, 5.0, 5.0]            # N·m: the motor's tor
 output_damping: [40.0, 20.0, 40.0, 40.0, 40.0, 40.0]     # N·m·s/rad: damping between shaft and joint
 viscosity: [20.0, 20.0, 4.2, 4.2, 4.2, 4.2]              # N·m·s/rad: viscous loss of motor and gear
 speed_limit: 1.0                                         # rad/s: maximum shaft speed
+shaft_inertia: [0.15, 0.09, 0.15, 0.15, 0.15, 0.15]      # kg·m²: the shaft's spin-up inertia (no rotor data: advancing_cap x 0.03 s / speed_limit)
