@@ -75,6 +75,7 @@
     <mesh name="hand_lh_hand_base_link_5_col" file="../../hands/o30/meshes/collision/lh_hand_base_link_5_col.obj" />
     <mesh name="hand_lh_hand_base_link_6_col" file="../../hands/o30/meshes/collision/lh_hand_base_link_6_col.obj" />
     <mesh name="hand_lh_hand_base_link_7_col" file="../../hands/o30/meshes/collision/lh_hand_base_link_7_col.obj" />
+    <mesh name="hand_lh_hand_base_link_bellows_vis" file="../../hands/o30/meshes/visual/lh_hand_base_link_bellows_vis.obj" />
     <mesh name="hand_lh_hand_base_link_metal_vis" file="../../hands/o30/meshes/visual/lh_hand_base_link_metal_vis.obj" />
     <mesh name="hand_lh_hand_base_link_satin_vis" file="../../hands/o30/meshes/visual/lh_hand_base_link_satin_vis.obj" />
     <mesh name="hand_lh_hand_base_link_vis" file="../../hands/o30/meshes/visual/lh_hand_base_link_vis.obj" />
@@ -83,6 +84,7 @@
     <mesh name="hand_lh_thumb_metacarpals_base1_metal_vis" file="../../hands/o30/meshes/visual/lh_thumb_metacarpals_base1_metal_vis.obj" />
     <mesh name="hand_lh_thumb_metacarpals_base2_0_col" file="../../hands/o30/meshes/collision/lh_thumb_metacarpals_base2_0_col.obj" />
     <mesh name="hand_lh_thumb_metacarpals_base2_1_col" file="../../hands/o30/meshes/collision/lh_thumb_metacarpals_base2_1_col.obj" />
+    <mesh name="hand_lh_thumb_metacarpals_base2_bellows_vis" file="../../hands/o30/meshes/visual/lh_thumb_metacarpals_base2_bellows_vis.obj" />
     <mesh name="hand_lh_thumb_metacarpals_base2_metal_vis" file="../../hands/o30/meshes/visual/lh_thumb_metacarpals_base2_metal_vis.obj" />
     <mesh name="hand_lh_thumb_proximal_0_col" file="../../hands/o30/meshes/collision/lh_thumb_proximal_0_col.obj" />
     <mesh name="hand_lh_thumb_proximal_1_col" file="../../hands/o30/meshes/collision/lh_thumb_proximal_1_col.obj" />
@@ -167,10 +169,12 @@
     <mesh name="hand_lh_pinky_distal_metal_vis" file="../../hands/o30/meshes/visual/lh_pinky_distal_metal_vis.obj" />
     <mesh name="hand_lh_pinky_distal_vis" file="../../hands/o30/meshes/visual/lh_pinky_distal_vis.obj" />
     <texture name="hand_o30_palette" type="2d" file="../../hands/o30/meshes/visual/o30_palette.png" />
+    <material name="hand_lh_hand_base_link_bellows" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
     <material name="hand_lh_hand_base_link_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="hand_lh_hand_base_link_satin" texture="hand_o30_palette" specular="0.46" shininess="0.39" metallic="0.6" roughness="0.43" />
     <material name="hand_lh_hand_base_link" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
     <material name="hand_lh_thumb_metacarpals_base1_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
+    <material name="hand_lh_thumb_metacarpals_base2_bellows" texture="hand_o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
     <material name="hand_lh_thumb_metacarpals_base2_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="hand_lh_thumb_proximal_metal" texture="hand_o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="hand_lh_thumb_proximal_satin" texture="hand_o30_palette" specular="0.46" shininess="0.39" metallic="0.6" roughness="0.43" />
@@ -274,6 +278,7 @@
                               <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_hand_base_link_5_col" />
                               <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_hand_base_link_6_col" />
                               <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_hand_base_link_7_col" />
+                              <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_hand_base_link_bellows_vis" material="hand_lh_hand_base_link_bellows" />
                               <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_hand_base_link_metal_vis" material="hand_lh_hand_base_link_metal" />
                               <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_hand_base_link_satin_vis" material="hand_lh_hand_base_link_satin" />
                               <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_hand_base_link_vis" material="hand_lh_hand_base_link" />
@@ -289,6 +294,7 @@
                                   <joint name="hand_lh_thumb_cmc_yaw" class="hand_hand_linkerhand_o30_joint" axis="0 1 0" damping="0.236546" range="0.0018952 1.96448434" actuatorfrcrange="-21.6 21.6" />
                                   <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_thumb_metacarpals_base2_0_col" />
                                   <geom class="hand_hand_linkerhand_o30_collision" mesh="hand_lh_thumb_metacarpals_base2_1_col" />
+                                  <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_thumb_metacarpals_base2_bellows_vis" material="hand_lh_thumb_metacarpals_base2_bellows" />
                                   <geom class="hand_hand_linkerhand_o30_visual" mesh="hand_lh_thumb_metacarpals_base2_metal_vis" material="hand_lh_thumb_metacarpals_base2_metal" />
                                   <body name="hand_lh_thumb_proximal" pos="0.0009 0.0029895 0.015526" quat="0.9990957564858579 0.04251669521436685 0 0" gravcomp="1">
                                     <inertial pos="-4.3032e-05 -0.0035862 0.023108" mass="0.0206" fullinertia="3.170444e-06 2.876217e-06 1.859843e-06 2.460998e-10 -1.351656e-10 -1.698747e-07" />

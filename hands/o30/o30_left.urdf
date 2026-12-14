@@ -11,6 +11,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/lh_hand_base_link_5_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/lh_hand_base_link_6_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/lh_hand_base_link_7_col.obj"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/lh_hand_base_link_bellows_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/lh_hand_base_link_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/lh_hand_base_link_satin_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/lh_hand_base_link_vis.obj"/></geometry></visual>
@@ -26,6 +27,7 @@
     <inertial><origin xyz="0.00072203 0.0020135 0.0066115" rpy="-0.3477980702 0.02269243649 0.08206635244"/><mass value="0.0046"/><inertia ixx="1.73382983e-07" ixy="0" ixz="0" iyy="1.697913648e-07" iyz="0" izz="5.521242223e-08"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/lh_thumb_metacarpals_base2_0_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/collision/lh_thumb_metacarpals_base2_1_col.obj"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/lh_thumb_metacarpals_base2_bellows_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/visual/lh_thumb_metacarpals_base2_metal_vis.obj"/></geometry></visual>
   </link>
   <joint name="lh_thumb_cmc_yaw" type="revolute"><parent link="lh_thumb_metacarpals_base1"/><child link="lh_thumb_metacarpals_base2"/><origin xyz="-0.00215 -0.015238 0" rpy="1.57079999 -2.1e-07 0.05742358"/><axis xyz="0 1 0"/><limit lower="0.0018952" upper="1.96448434" effort="21.6" velocity="3.0438"/><dynamics damping="0.236546" friction="0"/></joint>
