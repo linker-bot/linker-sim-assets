@@ -43,6 +43,15 @@ bypass-selection = true
 "hands/o6/meshes" = "linker_lw_v0/hands/o6/meshes"
 "hands/o6/sdk_channels.yaml" = "linker_lw_v0/hands/o6/sdk_channels.yaml"
 "hands/o6/motor.yaml" = "linker_lw_v0/hands/o6/motor.yaml"
+"assemblies/lw_v0_o30/lw_v0_o30.xml" = "linker_lw_v0/assemblies/lw_v0_o30/lw_v0_o30.xml"
+"assemblies/lw_v0_o30/left.xml" = "linker_lw_v0/assemblies/lw_v0_o30/left.xml"
+"assemblies/lw_v0_o30/right.xml" = "linker_lw_v0/assemblies/lw_v0_o30/right.xml"
+"assemblies/lw_v0_o30/top_camera.xml" = "linker_lw_v0/assemblies/lw_v0_o30/top_camera.xml"
+"assemblies/lw_v0_o30/lw_v0_o30.urdf" = "linker_lw_v0/assemblies/lw_v0_o30/lw_v0_o30.urdf"
+"flanges/ar5_08_o30/meshes" = "linker_lw_v0/flanges/ar5_08_o30/meshes"
+"hands/o30/meshes" = "linker_lw_v0/hands/o30/meshes"
+"hands/o30/sdk_channels.yaml" = "linker_lw_v0/hands/o30/sdk_channels.yaml"
+"hands/o30/motor.yaml" = "linker_lw_v0/hands/o30/motor.yaml"
 
 [tool.hatch.build.targets.sdist]
 include = ["assemblies/lw_v0/lw_v0.xml", "assemblies/lw_v0/left.xml", "assemblies/lw_v0/right.xml",
@@ -50,6 +59,9 @@ include = ["assemblies/lw_v0/lw_v0.xml", "assemblies/lw_v0/left.xml", "assemblie
            "supports/lw_v0/meshes", "arms/ar5_08/meshes", "arms/ar5_08/controller.yaml", "flanges/ar5_08_o6/meshes",
            "brackets/gemini335l_wrist/meshes", "brackets/zed2i_column/meshes", "cameras/gemini335l/meshes",
            "cameras/zed2i/meshes", "hands/o6/meshes", "hands/o6/sdk_channels.yaml", "hands/o6/motor.yaml",
+           "assemblies/lw_v0_o30/lw_v0_o30.xml", "assemblies/lw_v0_o30/left.xml", "assemblies/lw_v0_o30/right.xml",
+           "assemblies/lw_v0_o30/top_camera.xml", "assemblies/lw_v0_o30/lw_v0_o30.urdf", "flanges/ar5_08_o30/meshes",
+           "hands/o30/meshes", "hands/o30/sdk_channels.yaml", "hands/o30/motor.yaml",
            "LICENSE", "NOTICE", "README.md"]
 
 # The test environment: `uv run --group test pytest`. CI runs it on both MuJoCo versions the

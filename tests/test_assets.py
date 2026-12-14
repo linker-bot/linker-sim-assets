@@ -442,7 +442,7 @@ def test_motor_fits_the_hand(hand, side):
     """motor.yaml's shafts are the hand's driven joints; its torque budget fits each drive.
     (The O6 also in LW-v0, which uses it.)"""
     spec = yaml.safe_load((ROOT / f"hands/{hand}/motor.yaml").read_text())
-    assert spec["model"] == "geared-shaft-v1"
+    assert spec["model"] == "geared-shaft-v2"
     shafts = [j.replace("{S}", side[0]) for j in spec["shafts"]]
     n = len(shafts)
     places = [(ROOT / f"hands/{hand}/{hand}_{side}.xml", "")] + ([(LW_V0, f"{side}/hand_")] if hand == "o6" else [])
@@ -462,6 +462,8 @@ def test_motor_fits_the_hand(hand, side):
     speed = spec["speed_limit"]  # one for every shaft, or one each
     assert spec["motor_stiffness"] > 0 and min(np.atleast_1d(speed)) > 0
     assert np.ndim(speed) == 0 or len(speed) == n
+    inertia = spec.get("shaft_inertia", 0.0)  # optional; one for every shaft, or one each
+    assert min(np.atleast_1d(inertia)) >= 0 and (np.ndim(inertia) == 0 or len(inertia) == n)
 
 
 @pytest.mark.parametrize("side", ["left", "right"])
