@@ -318,15 +318,16 @@ def test_sdk_channels_name_each_actuated_joint_once(hand, side):
         assert sorted(names) == driven, f"{key}: {sorted(set(names) ^ set(driven))}"
 
 
-# ---------------------------------------------------------------- L30 right = verified left, mirrored
+# ---------------------------------------------------------------- right hand = left hand, mirrored
 
 MIRROR = np.diag([1.0, -1.0, 1.0])  # (x, y, z) -> (x, -y, z), how the left was made from the right
+MIRRORED = ("l30", "o30")  # hands whose right is the left mirrored, physics included
 
 
-def _l30_pair():
-    """The verified L30 left and the L30 right, and index maps left -> right by name."""
-    left = mujoco.MjModel.from_xml_path(str(ROOT / "hands/l30/l30_left.xml"))
-    right = mujoco.MjModel.from_xml_path(str(ROOT / "hands/l30/l30_right.xml"))
+def _pair(hand):
+    """A hand's left and right, and index maps left -> right by name."""
+    left = mujoco.MjModel.from_xml_path(str(ROOT / f"hands/{hand}/{hand}_left.xml"))
+    right = mujoco.MjModel.from_xml_path(str(ROOT / f"hands/{hand}/{hand}_right.xml"))
 
     def index(kind, n):
         names = [mujoco.mj_id2name(right, kind, i) for i in range(getattr(right, n))]
@@ -340,11 +341,13 @@ def _l30_pair():
     return left, right, maps
 
 
-def test_l30_right_is_the_verified_left_mirrored():
+@pytest.mark.parametrize("hand", MIRRORED)
+def test_right_is_the_left_mirrored(hand):
     """The L30 right has no assembly of its own: it is the verified left mirrored, with the
-    left's physics. Geometry: frames, inertias, joint axes (equal angles give mirror poses) and
-    every mesh mirrored; physics: every drive, joint and contact parameter equal."""
-    left, right, m = _l30_pair()
+    left's physics; the O30's right is its left mirrored, as delivered. Geometry: frames,
+    inertias, joint axes (equal angles give mirror poses) and every mesh mirrored; physics:
+    every drive, joint and contact parameter equal."""
+    left, right, m = _pair(hand)
     np.testing.assert_array_equal(right.body_mass[m["body"]], left.body_mass)
     for b in range(left.nbody):
         r = m["body"][b]
@@ -359,6 +362,7 @@ def test_l30_right_is_the_verified_left_mirrored():
     dofs = [right.jnt_dofadr[m["joint"][j]] for j in range(left.njnt)]
     for key in ("dof_armature", "dof_damping", "dof_frictionloss"):
         np.testing.assert_array_equal(getattr(right, key)[dofs], getattr(left, key)[[left.jnt_dofadr[j] for j in range(left.njnt)]], err_msg=key)
+    np.testing.assert_array_equal(right.jnt_actfrcrange[m["joint"]], left.jnt_actfrcrange)
     for key in ("actuator_gainprm", "actuator_biasprm", "actuator_ctrlrange"):
         np.testing.assert_array_equal(getattr(right, key)[m["actuator"]], getattr(left, key), err_msg=key)
     for key in ("geom_friction", "geom_solimp", "geom_solref", "geom_contype", "geom_conaffinity", "geom_group"):
@@ -392,12 +396,21 @@ def test_l30_right_is_the_verified_left_mirrored():
         np.testing.assert_allclose(dr.xpos[m["body"]], dl.xpos @ MIRROR, atol=1e-12)
 
 
-def test_l30_right_moves_as_the_left_mirrored():
-    """Driven by the same commands for 1 s (self-contacts included), both hands take the same
-    joint angles, to rounding."""
-    left, right, m = _l30_pair()
+@pytest.mark.parametrize("hand", MIRRORED)
+def test_right_moves_as_the_left_mirrored(hand):
+    """Driven by the same commands for 1 s, both hands take the same joint angles, to rounding.
+    The L30 with its self-contacts. The O30 without: its stiff drives (up to 34 N·m) push the
+    fingers millimetres into each other under these random targets, and MuJoCo's contact frames
+    are not mirror-symmetric, so rounding grows there; its meshes are checked mirrored above."""
+    left, right, m = _pair(hand)
+    if hand == "o30":
+        for model in (left, right):
+            model.opt.disableflags |= mujoco.mjtDisableBit.mjDSBL_CONTACT
     dl, dr = mujoco.MjData(left), mujoco.MjData(right)
-    keys = np.random.default_rng(1).uniform(*left.actuator_ctrlrange.T, size=(3, left.nu))
+    # each drive's command range, or its joint's range where the drive has none
+    span = np.array([left.actuator_ctrlrange[u] if left.actuator_ctrllimited[u]
+                     else left.jnt_range[left.actuator_trnid[u, 0]] for u in range(left.nu)])
+    keys = np.random.default_rng(1).uniform(*span.T, size=(3, left.nu))
     steps = round(1 / left.opt.timestep)
     for k in range(steps):
         s = 2 * k / steps
@@ -420,15 +433,23 @@ def _quat_matrix(quat):
 # ---------------------------------------------------------------- controller data
 
 
+MOTOR_HANDS = sorted(p.parent.name for p in ROOT.glob("hands/*/motor.yaml"))
+
+
+@pytest.mark.parametrize("hand", MOTOR_HANDS)
 @pytest.mark.parametrize("side", ["left", "right"])
-def test_o6_motor_fits_the_hand(side):
-    """motor.yaml's shafts are the O6's driven joints; its torque budget fits each drive."""
-    spec = yaml.safe_load((ROOT / "hands/o6/motor.yaml").read_text())
+def test_motor_fits_the_hand(hand, side):
+    """motor.yaml's shafts are the hand's driven joints; its torque budget fits each drive.
+    (The O6 also in LW-v0, which uses it.)"""
+    spec = yaml.safe_load((ROOT / f"hands/{hand}/motor.yaml").read_text())
+    assert spec["model"] == "geared-shaft-v1"
     shafts = [j.replace("{S}", side[0]) for j in spec["shafts"]]
-    for path, prefix in ((ROOT / f"hands/o6/o6_{side}.xml", ""), (LW_V0, f"{side}/hand_")):
+    n = len(shafts)
+    places = [(ROOT / f"hands/{hand}/{hand}_{side}.xml", "")] + ([(LW_V0, f"{side}/hand_")] if hand == "o6" else [])
+    for path, prefix in places:
         model = mujoco.MjModel.from_xml_path(str(path))
         driven = {model.joint(model.actuator_trnid[u, 0]).name for u in range(model.nu)}
-        assert {prefix + s for s in shafts} <= driven and len(shafts) == len(set(shafts)) == 6
+        assert {prefix + s for s in shafts} <= driven and n == len(set(shafts))
         for i, shaft in enumerate(shafts):
             joint = model.joint(prefix + shaft).id
             actuator = next(u for u in range(model.nu) if model.actuator_trnid[u, 0] == joint)
@@ -437,8 +458,10 @@ def test_o6_motor_fits_the_hand(side):
             # The drive's damping includes the motor's output damping (any rest is passive).
             assert spec["output_damping"][i] <= -model.actuator_biasprm[actuator][2], shaft
     for key in ("advancing_cap", "output_damping", "viscosity"):
-        assert len(spec[key]) == 6 and min(spec[key]) > 0, key
-    assert spec["motor_stiffness"] > 0 and spec["speed_limit"] > 0
+        assert len(spec[key]) == n and min(spec[key]) > 0, key
+    speed = spec["speed_limit"]  # one for every shaft, or one each
+    assert spec["motor_stiffness"] > 0 and min(np.atleast_1d(speed)) > 0
+    assert np.ndim(speed) == 0 or len(speed) == n
 
 
 @pytest.mark.parametrize("side", ["left", "right"])
