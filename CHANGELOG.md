@@ -2,6 +2,32 @@
 
 The version is the git tag; the `linker-lw-v0` package carries the same version.
 
+## Unreleased
+
+**The LinkerHand O30, LW-v0 with O30 hands, and the hand motor model `geared-shaft-v2` (the O6 too).**
+The version is not decided: the O6's change alters LW-v0's verified physics (its 1.x promise).
+
+- **New hand `hands/o30/`** (V3.4), left and right: the hardware team's delivery (`calibrated.urdf`),
+  bodies, inertials, joints and ranges as delivered; the right is the left mirrored and equals the
+  delivered right. 20 joints, all driven through self-locking gears (`motor.yaml`, `geared-shaft-v2`):
+  torque budgets from the manual's fingertip forces, speed limits from the delivery's URDF, the
+  transmission scaled per joint. Coloured after the product renders, the thumb's bellows included;
+  61 convex collision pieces per hand. `sdk_channels.yaml` from the SDK's declared profile.
+- **New assembly `assemblies/lw_v0_o30/`**: LW-v0 with the O30 on both arms, on a new part
+  `flanges/ar5_08_o30` (a modelled AR5_08 → O30 adapter that holds the O30 where LW-v0's O6 sits).
+- **Hand motor model `geared-shaft-v2`** (docs, "Hand motor"): the shaft is updated every physics step
+  instead of once per command; joint speed counts as progress only up to the shaft's own speed; a shaft
+  whose transmission carries the full budget does not advance; an optional `shaft_inertia` limits its
+  spin-up; `speed_limit` may be one value per shaft. Under v1, a fast finger hitting an object jammed at
+  6-9 × its torque budget and coasted through loads twice its budget; under v2, 2-3 × and 1-11 mrad.
+  `geared-shaft-v1` stays documented and is what a v1 `motor.yaml` means.
+- **O6: `geared-shaft-v2`** (`shaft_inertia` 0.15 / 0.09 kg·m²) and joint limits `solimplimit`
+  0.95 (was 0.9999, which oscillated at the stops): stalls hold 1.0-1.3 × the budget from rest (v1:
+  up to 2.9 ×), 1.6-3 × after a fast approach (v1: 5-6 ×); free speeds unchanged.
+- Tools and tests: `tools/urdf.py` reads one speed limit per shaft; the mirror tests run for every
+  mirrored hand (L30, O30), the motor test for every hand with a `motor.yaml`. The package
+  `linker-lw-v0` also carries LW-v0 with O30 hands.
+
 ## 1.1.0
 
 **The L30 left is verified, in a new assembly, and the L30 right is its mirror; LW-v0 is

@@ -6,12 +6,14 @@
 
 | You use | Load |
 | --- | --- |
-| MuJoCo | `assemblies/lw_v0/lw_v0.xml` (the whole station) or `assemblies/l30_left_bench/l30_left_bench.xml`, or one unit: `left.xml`, `right.xml`, `top_camera.xml`. One part alone: its folder's `.xml`, e.g. `arms/ar5_08/ar5_08_left.xml`, `hands/<hand>/<hand>_<side>.xml` |
-| ROS, Isaac Sim, PyBullet, Drake, viser and other URDF tools | `assemblies/lw_v0/lw_v0.urdf` or `assemblies/l30_left_bench/l30_left_bench.urdf`, or a part's `.urdf`, e.g. `hands/<hand>/<hand>_<side>.urdf` |
+| MuJoCo | `assemblies/lw_v0/lw_v0.xml` (the whole station), `assemblies/lw_v0_o30/lw_v0_o30.xml` (the station with O30 hands) or `assemblies/l30_left_bench/l30_left_bench.xml`, or one unit: `left.xml`, `right.xml`, `top_camera.xml`. One part alone: its folder's `.xml`, e.g. `arms/ar5_08/ar5_08_left.xml`, `hands/<hand>/<hand>_<side>.xml` |
+| ROS, Isaac Sim, PyBullet, Drake, viser and other URDF tools | `assemblies/lw_v0/lw_v0.urdf`, `assemblies/lw_v0_o30/lw_v0_o30.urdf` or `assemblies/l30_left_bench/l30_left_bench.urdf`, or a part's `.urdf`, e.g. `hands/<hand>/<hand>_<side>.urdf` |
 | Python (`linker-sim-mujoco`, `linker-sim-isaac`) | The package `linker-lw-v0` from this repository at a tag, e.g. in `pyproject.toml`: `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v1.0.1"`; then `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
 
 The package `linker-lw-v0` holds LW-v0's files at the same paths as this repository, the O6's
-meshes it uses, `hands/o6/sdk_channels.yaml` and `motor.yaml`, and `arms/ar5_08/controller.yaml`. It contains no code. Everything else, the L30 left bench too:
+meshes it uses, `hands/o6/sdk_channels.yaml` and `motor.yaml`, and `arms/ar5_08/controller.yaml`; and the
+same for LW-v0 with O30 hands (`assemblies/lw_v0_o30/`, the O30's meshes, `sdk_channels.yaml` and `motor.yaml`,
+the AR5_08 → O30 adapter's meshes). It contains no code. Everything else, the L30 left bench too:
 clone the repository or download its ZIP.
 
 `lw_v0.xml` places four units with MuJoCo's `<attach>`: `left.xml`, `right.xml` (each one
@@ -122,6 +124,26 @@ convex hulls of the links' meshes (`meshes/collision/`), with friction 0.5. The 
 0.02 1, solimp 0.95 0.99 0.001. The L30's controller is not modelled: the drives are the ones the
 policy was trained with. `l30_left.urdf` has effort and velocity 0, because no limit is stated.
 
+## LW-v0 with O30 hands
+
+`assemblies/lw_v0_o30/`: LW-v0 with the LinkerHand O30 in place of the O6 on both arms. The arms,
+cameras, support, scene layout, solver options and names are LW-v0's (`left/hand_lh_<joint>`, …); the
+O30 sits on `flanges/ar5_08_o30` where LW-v0's O6 sits on its flange (0.0205 m beyond the arm's tool point,
+turned π about z), so its palm faces the same way. That adapter is modelled, not the hardware's: a 63 mm
+disc from the tool point to the O30's mounting face ([MOUNTS.md](../MOUNTS.md)).
+
+| | |
+| --- | --- |
+| Joints | Per side: 7 arm joints and 20 hand joints, all driven; 54 in total |
+| Drives | Position drives on the 7 arm joints and the 20 hand joints per side, in joint order |
+| Home pose | Keyframe `home` in `lw_v0_o30.xml`: LW-v0's arm poses, every hand joint at 0 (or its lower limit where that is just above 0) |
+| Physics | LW-v0's: 480 Hz, implicit-fast, Newton solver, elliptic friction cone |
+| Cameras | LW-v0's |
+
+The O30's drives are modelled (see [Hands](#hands) and [Hand motor](#hand-motor-handshandmotoryaml)):
+each joint's torque budget is the manual's fingertip force (fingers 30 N, thumb 24 N) at the joint's lever,
+its speed limit the hardware team's URDF velocity, and its transmission scaled to its budget.
+
 ## Robot controllers
 
 The real arm and hand have controllers between a command and the joints. Their behaviour is
@@ -130,37 +152,141 @@ constants are data files; `linker-sim-mujoco` and `linker-sim-isaac` implement b
 loads only the MJCF has the drives without these controllers:** the fingers reach their
 targets as fast as their 60 N·m drives allow, much faster and harder than the real hand.
 
-### O6 hand motor (`hands/o6/motor.yaml`, model `geared-shaft-v1`)
+### Hand motor (`hands/<hand>/motor.yaml`)
 
-Each driven joint is moved by a motor shaft through a self-locking gear. The shaft is
-the joint drive's target: the MJCF `<position>` drive (stiffness `Kp`, damping `kv`) pulls
-the joint toward it, and the coupled joints follow through `<equality>`. Once per command
-(period `dt`; 1/60 s in our products), for each shaft `s` with target `t` (clamped to the
-joint range), measured joint position `q` and its previous value `q0`:
+The O6 and the O30 run `geared-shaft-v2`. `geared-shaft-v1` is the model of the O6 up to this
+release; a `motor.yaml` that names it keeps that behaviour.
+
+Each driven joint of a hand is moved by a motor shaft through a self-locking gear. The shaft is the
+joint drive's target. The MJCF `<position>` drive (stiffness `Kp`, damping `kv`, force limit the joint's
+`actuatorfrcrange`) pulls the joint toward it, and any coupled joints follow through `<equality>`. The
+motor's constants are in `motor.yaml`; `motor.yaml`'s `model` names the algorithm the simulator must run.
+
+#### motor.yaml
+
+| key | type | meaning |
+|---|---|---|
+| `schema_version` | int | `1` for both models |
+| `model` | string | `geared-shaft-v1` or `geared-shaft-v2` |
+| `shafts` | list of joint names | the driven joints, in the order of every list below. `{S}` stands for the side: `l` (left hand) or `r` (right hand). |
+| `motor_stiffness` | scalar | N·m/rad: motor torque per radian of shaft error |
+| `advancing_cap` | list, one per shaft | N·m: the torque budget for moving the shaft |
+| `output_damping` | list | N·m·s/rad: damping between shaft and joint |
+| `viscosity` | list | N·m·s/rad: viscous loss of motor and gear |
+| `speed_limit` | v1: scalar. v2: scalar or list | rad/s: maximum shaft speed |
+| `shaft_inertia` | v2 only, optional; scalar or list | kg·m²: the shaft's spin-up inertia. Absent or 0: no spin-up limit |
+
+**Derived constants**, per shaft `i` driving joint `j`:
+- `Kp`, `kv` are the drive's gains. `cap` is the joint's `actuatorfrcrange` upper bound.
+- `passive` is the passive damping the shaft sees:
 
 ```
-v      = (q - q0) / dt                                         joint speed
-tau    = clamp(motor_stiffness * (t - s), ±advancing_cap)       motor torque
-load   = (tau - Kp * (s - (q + dt*v)) + output_damping * v)
-         / (Kp + (output_damping + viscosity) / dt)               step the torque can make against the finger
-free   = min(dt * speed_limit, dt * |tau| / (viscosity + passive))  step of the unloaded motor
-step   = sign(tau) * min(max(sign(tau) * load, 0), |t - s|, free)  never backwards, never past t
+passive_i = damping(j) + kv_i - output_damping_i + Σ_c damping(c) * r_c²
+```
+
+Here `damping` is the MJCF joint damping. The sum runs over the joints `c` coupled to `j` by a linear
+joint equality `q_c = r_c * q_j` (polycoef `0 r_c 0 0 0`). For example, O6 thumb flexion:
+4 + 40 − 40 + 0.4 × 1.86² = 5.38384.
+
+**Domains.** Every model requires:
+- `Kp > 0` and `cap > 1` N·m (the torque guard's margin);
+- `motor_stiffness, advancing_cap, output_damping, viscosity, speed_limit ≥ 0`;
+- `viscosity + passive ≥ 0`.
+
+v2 also requires `shaft_inertia ≥ 0`.
+
+#### Commands (both models)
+
+Once per command (period `dt_c`, 1/60 s in our products), each shaft gets its target `t`: the command
+clamped into the joint range. A non-finite command keeps the shaft's previous target. Throughout,
+`sign(0) = 0`.
+
+#### Torque guard (both models)
+
+Before each physics step, the drive's position target is kept within the drive's force limit, less 1 N·m:
+
+```
+torque = Kp * (target - q) - kv * q̇
+if |torque| > cap - 1:
+    target = q + (kv * q̇ + clamp(torque, ±(cap - 1))) / Kp
+```
+
+`q` and `q̇` are the joint's measured position and velocity at that step. A drive is then never asked for
+more than it can give. Without this, a drive held at its limit loses its implicit damping on MuJoCo 4 and
+oscillates, and a stalled finger can stay locked.
+
+#### geared-shaft-v1
+
+Once per command, for each shaft `s` with target `t`, measured joint position `q` and its value at the
+previous command `q0`:
+
+```
+v      = (q - q0) / dt_c                                          joint speed
+tau    = clamp(motor_stiffness * (t - s), ±advancing_cap)          motor torque
+load   = (tau - Kp * (s - (q + dt_c*v)) + output_damping * v)
+         / (Kp + (output_damping + viscosity) / dt_c)               step the torque can make against the finger
+free   = min(dt_c * speed_limit, dt_c * |tau| / (viscosity + passive))   step of the unloaded motor
+step   = sign(tau) * min(max(sign(tau) * load, 0), |t - s|, free)    never backwards, never past t
 s      = s + step
 ```
 
-`passive` is the passive damping the shaft sees: the joint's own damping, plus the part of the
-drive's `kv` that is not the motor's `output_damping`, plus each coupled joint's damping times
-its coupling ratio squared (e.g. thumb flexion: 4 + 0.4 × 1.86² = 5.38384). Between commands
-the drive's target moves linearly from the old shaft position to the new one, plus the
-velocity feed-forward `output_damping / Kp × step / dt`, so the drive does not lag the shaft.
+Between commands, the drive's target moves linearly from the old shaft position to the new one. It also
+carries the velocity feed-forward `output_damping / Kp × step / dt_c`, and ends on `s + output_damping/Kp × step/dt_c`.
+At reset, `s` is the measured joint position, clamped into the range.
 
-Each physics step the target is then kept within the drive's force limit (the joint's
-`actuatorfrcrange`, 10 N·m thumb yaw, 60 N·m the others) less 1 N·m: if
-`Kp * (target - q) - kv * qdot` would exceed it, the target becomes the one that gives exactly
-that torque (`q` and `qdot` measured at that step). A drive is then never asked for more than
-it can give. Without this step, on MuJoCo 4 a drive held at its limit loses its implicit
-damping and oscillates at the limit, and the motor model above, which reads that oscillation
-as a load, stops the shaft for good: the finger no longer opens. (New in 0.6.0.)
+#### geared-shaft-v2
+
+**State per shaft:** the shaft position `s`, its speed `w`, and the target `t`.
+
+**Reset** (also per environment): `s = clamp(q, joint range)`, `w = 0`, `t = s`.
+
+**Per physics step** (period `dt`, 1/480 s in our products), before the torque guard. `q` and `q̇` are the
+driven joint's measured position and velocity at the start of the step:
+
+```
+error   = t - s
+tau     = clamp(motor_stiffness * error, ±advancing_cap)
+d       = sign(tau);  T = |tau|
+spring  = d * Kp * (s - q)                                          transmission load against the motion
+credit  = min(d * q̇, max(d * w, 0))                                 joint speed counted, at most the shaft's own
+loaded  = (T - spring + (output_damping + Kp*dt) * credit)
+          / (viscosity + output_damping + Kp*dt)                    speed the torque can hold against the load
+free    = speed_limit                                   if viscosity + passive = 0
+        = min(speed_limit, T / (viscosity + passive))   otherwise   speed of the unloaded motor
+spin_up = max(d * w, 0) + dt * max(T - max(spring, 0), 0) / shaft_inertia   if shaft_inertia > 0, else ∞
+speed   = min(loaded, free, spin_up, |error| / dt)
+speed   = 0  if spring >= T  or  speed < 0                          budget spent, or no torque: self-locked
+s_new   = s + d * speed * dt, clamped into [min(s, t), max(s, t)]   never backwards, never past t
+w       = (s_new - s) / dt;   s = s_new
+target  = s + output_damping / Kp * w                               the drive's position target for this step
+```
+
+**Properties.**
+- **Self-locking.** The shaft never moves away from its target, whatever the load. A shaft whose
+  transmission already carries the full motor torque (`spring ≥ T`) does not advance.
+- **Free motion.** Unloaded, the shaft runs at `min(speed_limit, advancing_cap / (viscosity + passive))`,
+  the same speed as in v1.
+- **Joint speed.** A joint that runs ahead of the shaft, for example coasting or pulled by an external
+  load, never pulls the shaft faster than its own speed.
+
+**`shaft_inertia` limits spin-up only.**
+- The shaft speeds up at most by its net torque (motor torque less the transmission's load, without
+  viscous drag) over this inertia.
+- It slows down without limit, because a self-locking worm stops under load. The rotor's kinetic energy
+  is not carried into a stop.
+- The step itself already acts like a spin-up inertia of about `(viscosity + output_damping + Kp*dt) * dt`.
+  - It is proportional to the physics step.
+  - It is 0.002–0.01 kg·m² on the O30 and 0.09–0.14 kg·m² on the O6.
+  - A `shaft_inertia` below it has little effect.
+  - On a low-damping transmission, a real small-motor inertia (0.001–0.03 kg·m²) may be too small to keep
+    the joint from overshooting its speed when the shaft starts.
+- **How to set it.** Use the rotor inertia × gear ratio² if it is known and above the step's own value.
+  Otherwise use `advancing_cap × 0.03 s / speed_limit`, so the unloaded shaft reaches the speed limit in
+  about 30 ms under its full budget.
+
+**Precision.** The state (`s`, `w`, `t`) is float64. The inputs `q`, `q̇` and the commands are used as the
+engine and action layer hold them: float32 in our products. The drive target is written in the engine's
+precision (float32).
 
 ### AR5_08 arm controller (`arms/ar5_08/controller.yaml`)
 
@@ -173,10 +299,31 @@ are in the MJCF.
 ## Hands
 
 Each hand folder has `<hand>_left.urdf`, `<hand>_left.xml`, the same for the right hand,
-`sdk_channels.yaml` and `meshes/`.
+`sdk_channels.yaml` and `meshes/`; a hand with a motor model also has `motor.yaml`.
 
 - **O6**: the hand of LW-v0, standalone: the same drives, contact settings, collision hulls,
-  couplings and solver options as in LW-v0.
+  couplings and solver options as in LW-v0; motor model `geared-shaft-v2`.
+- **O30** (V3.4): the hand of [LW-v0 with O30 hands](#lw-v0-with-o30-hands), standalone, with its solver
+  options. 20 joints, all driven, each by a motor through a self-locking gear (`motor.yaml`,
+  `geared-shaft-v2`). Bodies, inertials, joints and their ranges are the hardware team's delivery as
+  delivered (`calibrated.urdf`, V3.4); the right is the left mirrored, (x, y, z) → (x, −y, z), and equals
+  the delivered right (`tests/test_assets.py` checks both hands move alike). Its drives are modelled:
+  - torque budget (`advancing_cap`): the manual's fingertip force (fingers 30 N, thumb 24 N) at each
+    joint's lever to its fingertip pad, finger straight: finger MCP 2.8, PIP 1.6, DIP 0.45 N·m; thumb
+    CMC and MCP 1.8, IP 0.7 N·m; the side-swing joints take their finger's MCP value;
+  - speed limit: the delivery's URDF velocity of each joint (0.5–0.6 rad/s side-swings, 1.05–3.0 rad/s
+    the others);
+  - the transmission per joint: the drive's force limit is 12 × the budget (as the O6's fingers),
+    `kp` = force limit / 0.048 rad (the O6's compliance), `kv` = `output_damping` = 0.7 × the critical
+    damping of the joint's inertia; viscosity and joint damping together `budget / (1.25 × speed limit)`,
+    so the unloaded finger reaches its speed limit; `shaft_inertia` by the fallback rule;
+  - joint armature 0.001, joint limits `solimplimit` 0.95, contact settings as the O6's in LW-v0.
+
+  Coloured after the product renders: matte white and light grey shells, satin and polished metal at the
+  knuckles, joints and wrist ring, the blue light on the back. 61 convex collision pieces per hand, at most
+  128 vertices each. A finger's side-swing alone meets its neighbour after a few degrees (so does the
+  CAD); the fingers spread their full range together. The SDK channel order (`sdk_channels.yaml`) is
+  the SDK's declared O30 profile; its two thumb-base channels are still to be confirmed on the hand.
 - **L30 left**: the hand of the [L30 left bench](#l30-left-bench), standalone, with the same
   physics and solver options. Coloured after the hardware team's materials, lightened so the
   hand's shape shows in the viewers: what is black on the hand is a matte dark grey
@@ -279,9 +426,11 @@ uv run --group test python tools/assemble.py
 ```
 
 It rewrites each assembly's units and URDF, the URDF of every part an assembly uses, and the
-L30 right's (the unverified hands keep their own URDFs). The L30 hands' MJCF and meshes are
+L30 right's and the O30's (the unverified hands keep their own URDFs). The L30 hands' MJCF and meshes are
 themselves generated, by the script that built the model the left's policy was trained with (the
-right with `--side right`), so they are replaced as a whole, not edited here. Don't edit written files: each starts with a comment
+right with `--side right`), so they are replaced as a whole, not edited here. The O30's MJCF, `motor.yaml`,
+`sdk_channels.yaml` and meshes are generated too, from the hardware team's delivery, and replaced as a
+whole. Don't edit written files: each starts with a comment
 saying so, and CI fails if they differ from what the tool writes. `tests/test_assets.py` checks
 that every MJCF compiles and that each URDF matches its MJCF (joints, couplings, masses, inertias,
 link poses at the home pose, mesh files), that every referenced file exists and every mesh is
@@ -303,7 +452,8 @@ assembly ([Versions](#versions)).
 
 Meshes: one `.obj` per link, `meshes/visual/<link>_vis.obj`, with an `.mtl` and one
 `<folder>_palette.png` per part or robot. A link in two materials has a second one,
-`meshes/visual/<link>_<material>_vis.obj` (the L30 hands' bases and palms: `_grey`). Colours are texture coordinates into the palette, so URDF tools and
+`meshes/visual/<link>_<material>_vis.obj` (the L30 hands' bases and palms: `_grey`; the O30: `_satin`,
+`_metal`, and `_bellows` for the thumb's bellows). Colours are texture coordinates into the palette, so URDF tools and
 MuJoCo show the same colours. The palette is named after its folder so that tools which gather
 textures into one folder (USD converters) keep the palettes apart. Collision meshes are
 `meshes/collision/<link>_col.obj`. No STL, glTF or other formats.
