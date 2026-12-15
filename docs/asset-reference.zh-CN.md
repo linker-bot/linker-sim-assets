@@ -6,12 +6,13 @@
 
 | 你使用 | 加载 |
 | --- | --- |
-| MuJoCo | `assemblies/lw_v0/lw_v0.xml`（整个工作站）或 `assemblies/l30_left_bench/l30_left_bench.xml`，或单个单元：`left.xml`、`right.xml`、`top_camera.xml`。单独加载一个部件：该部件目录中的 `.xml`，例如 `arms/ar5_08/ar5_08_left.xml`、`hands/<hand>/<hand>_<side>.xml` |
-| ROS、Isaac Sim、PyBullet、Drake、viser 等 URDF 工具 | `assemblies/lw_v0/lw_v0.urdf` 或 `assemblies/l30_left_bench/l30_left_bench.urdf`，或某个部件的 `.urdf`，例如 `hands/<hand>/<hand>_<side>.urdf` |
+| MuJoCo | `assemblies/lw_v0/lw_v0.xml`（整个工作站）、`assemblies/lw_v0_o30/lw_v0_o30.xml`（配 O30 灵巧手的工作站）或 `assemblies/l30_left_bench/l30_left_bench.xml`，或单个单元：`left.xml`、`right.xml`、`top_camera.xml`。单独加载一个部件：该部件目录中的 `.xml`，例如 `arms/ar5_08/ar5_08_left.xml`、`hands/<hand>/<hand>_<side>.xml` |
+| ROS、Isaac Sim、PyBullet、Drake、viser 等 URDF 工具 | `assemblies/lw_v0/lw_v0.urdf`、`assemblies/lw_v0_o30/lw_v0_o30.urdf` 或 `assemblies/l30_left_bench/l30_left_bench.urdf`，或某个部件的 `.urdf`，例如 `hands/<hand>/<hand>_<side>.urdf` |
 | Python（`linker-sim-mujoco`、`linker-sim-isaac`） | 从本仓库的某个标签安装 `linker-lw-v0`，例如在 `pyproject.toml` 中写 `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v1.0.1"`；然后 `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
 
 `linker-lw-v0` 包含 LW-v0 的文件（路径与本仓库相同）、它用到的 O6 网格，以及
-`hands/o6/sdk_channels.yaml`、`motor.yaml` 以及 `arms/ar5_08/controller.yaml`。包中没有代码。其他文件（包括 L30 左手台架）请克隆本仓库或下载 ZIP。
+`hands/o6/sdk_channels.yaml`、`motor.yaml` 以及 `arms/ar5_08/controller.yaml`；配 O30 灵巧手的 LW-v0 也一样
+（`assemblies/lw_v0_o30/`、O30 的网格、`sdk_channels.yaml` 和 `motor.yaml`，以及 AR5_08 → O30 转接件的网格）。包中没有代码。其他文件（包括 L30 左手台架）请克隆本仓库或下载 ZIP。
 
 `lw_v0.xml` 用 MuJoCo 的 `<attach>` 放置四个单元：`left.xml`、`right.xml`（各为一个关节链：机械臂、
 法兰、灵巧手、相机支架和腕部相机）、`top_camera.xml`（装在立柱支架上的 ZED 2i）以及工作台。不支持
@@ -109,36 +110,155 @@ armature 0.1）。碰撞形状是各连杆网格的凸包（`meshes/collision/`�
 有自己的接触参数：摩擦 2.0 / 0.1 / 0.02，solref 0.02 1，solimp 0.95 0.99 0.001。L30 的控制器没有建模：驱动就是
 策略训练时的驱动。`l30_left.urdf` 的 effort 和 velocity 为 0，因为没有给出限值。
 
+## LW-v0 配 O30 灵巧手
+
+`assemblies/lw_v0_o30/`：把 LW-v0 两侧机械臂上的 O6 换成 LinkerHand O30。机械臂、相机、支撑件、场景布局、
+求解器选项和名称都与 LW-v0 相同（`left/hand_lh_<joint>`、…）；O30 装在 `flanges/ar5_08_o30` 上，位置与 LW-v0
+的 O6 在其法兰上的位置相同（机械臂工具点之外 0.0205 m，绕 z 转 π），因此掌心朝向相同。该转接件是建模得到的，
+不是硬件上的转接件：一个直径 63 mm、从工具点延伸到 O30 安装面的圆盘（[MOUNTS.md](../MOUNTS.md)）。
+
+| | |
+| --- | --- |
+| 关节 | 每侧：7 个机械臂关节和 20 个手部关节，全部驱动；共 54 个 |
+| 驱动 | 每侧 7 个机械臂关节和 20 个手部关节上的位置驱动，按关节顺序排列 |
+| 初始姿态 | `lw_v0_o30.xml` 中的关键帧 `home`：LW-v0 的机械臂姿态，每个手部关节为 0（下限略高于 0 的关节取其下限） |
+| 物理 | 与 LW-v0 相同：480 Hz、implicitfast 积分器、Newton 求解器、椭圆摩擦锥 |
+| 相机 | 与 LW-v0 相同 |
+
+O30 的驱动是建模得到的（见[灵巧手](#灵巧手)和[灵巧手电机](#灵巧手电机handshandmotoryaml)）：每个关节的力矩预算是
+手册给出的指尖力（四指 30 N，拇指 24 N）乘以该关节的力臂，速度限制是硬件团队 URDF 中的 velocity，传动按其力矩
+预算缩放。
+
 ## 机器人控制器
 
 真实的机械臂和灵巧手在指令与关节之间都有控制器。它们的行为不在 URDF 或 MJCF 中，这两种文件只描述机构和
 位置驱动。常数在数据文件中；`linker-sim-mujoco` 和 `linker-sim-isaac` 实现了这两个模型。**只加载 MJCF 的仿真器只有驱动、
 没有这些控制器：** 手指会以 60 N·m 驱动所允许的速度到达目标，比真实的手快得多、力量也大得多。
 
-### O6 灵巧手电机（`hands/o6/motor.yaml`，模型 `geared-shaft-v1`）
+### 灵巧手电机（`hands/<hand>/motor.yaml`）
 
-每个驱动关节由一根电机轴通过不可反驱的减速器带动。电机轴位置就是关节驱动的目标：MJCF 的 `<position>`
-驱动（刚度 `Kp`、阻尼 `kv`）把关节拉向它，耦合关节通过 `<equality>` 跟随。每条指令（周期 `dt`；我们的
-产品中为 1/60 s）对每根轴 `s`，目标 `t`（限制在关节范围内）、测得的关节位置 `q` 及其上一次的值 `q0`：
+O6 和 O30 运行 `geared-shaft-v2`。`geared-shaft-v1` 是本版本之前 O6 的模型；指定该模型的 `motor.yaml`
+保持原来的行为。
+
+灵巧手的每个驱动关节由一根电机轴通过不可反驱的减速器带动。电机轴位置就是关节驱动的目标。MJCF 的 `<position>`
+驱动（刚度 `Kp`、阻尼 `kv`，力矩上限为关节的 `actuatorfrcrange`）把关节拉向它，耦合关节通过 `<equality>` 跟随。
+电机的常数在 `motor.yaml` 中；`motor.yaml` 的 `model` 指定仿真器必须运行的算法。
+
+#### motor.yaml
+
+| 键 | 类型 | 含义 |
+|---|---|---|
+| `schema_version` | int | 两个模型都为 `1` |
+| `model` | string | `geared-shaft-v1` 或 `geared-shaft-v2` |
+| `shafts` | 关节名称列表 | 驱动关节，也是下面每个列表的顺序。`{S}` 表示左右：`l`（左手）或 `r`（右手）。 |
+| `motor_stiffness` | 标量 | N·m/rad：每弧度轴误差对应的电机力矩 |
+| `advancing_cap` | 列表，每根轴一个 | N·m：推动电机轴的力矩预算 |
+| `output_damping` | 列表 | N·m·s/rad：电机轴与关节之间的阻尼 |
+| `viscosity` | 列表 | N·m·s/rad：电机和减速器的粘性损耗 |
+| `speed_limit` | v1：标量。v2：标量或列表 | rad/s：电机轴的最大速度 |
+| `shaft_inertia` | 仅 v2，可选；标量或列表 | kg·m²：电机轴的加速惯量。缺省或为 0：不限制加速 |
+
+**派生常数**，对驱动关节 `j` 的每根轴 `i`：
+- `Kp`、`kv` 是驱动的增益。`cap` 是关节 `actuatorfrcrange` 的上界。
+- `passive` 是电机轴感受到的被动阻尼：
 
 ```
-v      = (q - q0) / dt                                         关节速度
-tau    = clamp(motor_stiffness * (t - s), ±advancing_cap)       电机力矩
-load   = (tau - Kp * (s - (q + dt*v)) + output_damping * v)
-         / (Kp + (output_damping + viscosity) / dt)               该力矩对抗手指负载所能前进的步长
-free   = min(dt * speed_limit, dt * |tau| / (viscosity + passive))  空载电机的步长
-step   = sign(tau) * min(max(sign(tau) * load, 0), |t - s|, free)  永不后退，永不越过 t
+passive_i = damping(j) + kv_i - output_damping_i + Σ_c damping(c) * r_c²
+```
+
+其中 `damping` 是 MJCF 中的关节阻尼。求和遍历通过线性关节等式约束 `q_c = r_c * q_j`（polycoef `0 r_c 0 0 0`）
+耦合到 `j` 的关节 `c`。例如 O6 拇指屈曲：4 + 40 − 40 + 0.4 × 1.86² = 5.38384。
+
+**定义域。** 每个模型都要求：
+- `Kp > 0` 且 `cap > 1` N·m（力矩保护的余量）；
+- `motor_stiffness, advancing_cap, output_damping, viscosity, speed_limit ≥ 0`；
+- `viscosity + passive ≥ 0`。
+
+v2 还要求 `shaft_inertia ≥ 0`。
+
+#### 指令（两个模型）
+
+每条指令（周期 `dt_c`，我们的产品中为 1/60 s）给每根轴一个目标 `t`：限制在关节范围内的指令。非有限的指令
+保留该轴之前的目标。全文中 `sign(0) = 0`。
+
+#### 力矩保护（两个模型）
+
+每个物理步之前，把驱动的位置目标保持在驱动的力矩上限减去 1 N·m 之内：
+
+```
+torque = Kp * (target - q) - kv * q̇
+if |torque| > cap - 1:
+    target = q + (kv * q̇ + clamp(torque, ±(cap - 1))) / Kp
+```
+
+`q` 和 `q̇` 是该步测得的关节位置和速度。这样驱动从不被要求超出其能力。没有这一步时，在 MuJoCo 4 中处于力矩
+上限的驱动会失去隐式阻尼并振荡，停转的手指可能一直卡住。
+
+#### geared-shaft-v1
+
+每条指令对每根轴 `s`，目标 `t`、测得的关节位置 `q` 及其在上一条指令时的值 `q0`：
+
+```
+v      = (q - q0) / dt_c                                          joint speed
+tau    = clamp(motor_stiffness * (t - s), ±advancing_cap)          motor torque
+load   = (tau - Kp * (s - (q + dt_c*v)) + output_damping * v)
+         / (Kp + (output_damping + viscosity) / dt_c)               step the torque can make against the finger
+free   = min(dt_c * speed_limit, dt_c * |tau| / (viscosity + passive))   step of the unloaded motor
+step   = sign(tau) * min(max(sign(tau) * load, 0), |t - s|, free)    never backwards, never past t
 s      = s + step
 ```
 
-`passive` 是电机轴感受到的被动阻尼：关节自身的阻尼，加上驱动 `kv` 中不属于电机 `output_damping` 的部分，
-再加上每个耦合关节的阻尼乘以其耦合比的平方（例如拇指屈曲：4 + 0.4 × 1.86² = 5.38384）。两条指令之间，
-驱动目标从旧的轴位置线性移动到新的轴位置，并加上速度前馈 `output_damping / Kp × step / dt`，使驱动不落后于电机轴。
+两条指令之间，驱动目标从旧的轴位置线性移动到新的轴位置。它还带有速度前馈 `output_damping / Kp × step / dt_c`，
+并最终停在 `s + output_damping/Kp × step/dt_c`。重置时，`s` 为测得的关节位置，限制在关节范围内。
 
-随后，每个物理步都把目标限制在驱动的力矩上限（关节的 `actuatorfrcrange`：拇指侧摆 10 N·m，其余 60 N·m）
-减去 1 N·m 之内：如果 `Kp * (target - q) - kv * qdot` 会超过它，就把目标改为恰好产生该力矩的值（`q` 和
-`qdot` 为该步测得的值）。这样驱动从不被要求超出其能力。没有这一步时，在 MuJoCo 4 中处于力矩上限的驱动会失去
-隐式阻尼并在上限处振荡；上面的电机模型会把这种振荡当作负载，使电机轴永久停住：手指再也张不开。（0.6.0 新增。）
+#### geared-shaft-v2
+
+**每根轴的状态：** 轴位置 `s`、其速度 `w` 和目标 `t`。
+
+**重置**（也按每个环境单独进行）：`s = clamp(q, joint range)`，`w = 0`，`t = s`。
+
+**每个物理步**（周期 `dt`，我们的产品中为 1/480 s），在力矩保护之前进行。`q` 和 `q̇` 是被驱动关节在该步开始时
+测得的位置和速度：
+
+```
+error   = t - s
+tau     = clamp(motor_stiffness * error, ±advancing_cap)
+d       = sign(tau);  T = |tau|
+spring  = d * Kp * (s - q)                                          transmission load against the motion
+credit  = min(d * q̇, max(d * w, 0))                                 joint speed counted, at most the shaft's own
+loaded  = (T - spring + (output_damping + Kp*dt) * credit)
+          / (viscosity + output_damping + Kp*dt)                    speed the torque can hold against the load
+free    = speed_limit                                   if viscosity + passive = 0
+        = min(speed_limit, T / (viscosity + passive))   otherwise   speed of the unloaded motor
+spin_up = max(d * w, 0) + dt * max(T - max(spring, 0), 0) / shaft_inertia   if shaft_inertia > 0, else ∞
+speed   = min(loaded, free, spin_up, |error| / dt)
+speed   = 0  if spring >= T  or  speed < 0                          budget spent, or no torque: self-locked
+s_new   = s + d * speed * dt, clamped into [min(s, t), max(s, t)]   never backwards, never past t
+w       = (s_new - s) / dt;   s = s_new
+target  = s + output_damping / Kp * w                               the drive's position target for this step
+```
+
+**性质。**
+- **自锁。** 无论负载如何，电机轴都不会背离其目标运动。传动已经承受全部电机力矩（`spring ≥ T`）的电机轴
+  不再前进。
+- **自由运动。** 空载时，电机轴以 `min(speed_limit, advancing_cap / (viscosity + passive))` 运行，与 v1 中的
+  速度相同。
+- **关节速度。** 跑在电机轴前面的关节（例如惯性滑行，或被外部负载拉动）绝不会把电机轴拉得比它自身的速度更快。
+
+**`shaft_inertia` 只限制加速。**
+- 电机轴的加速度至多为其净力矩（电机力矩减去传动的负载，不计粘性阻力）除以该惯量。
+- 减速不受限制，因为不可反驱的蜗杆在负载下会停住。转子的动能不会带入停止过程。
+- 步进本身已经相当于约 `(viscosity + output_damping + Kp*dt) * dt` 的加速惯量。
+  - 它与物理步长成正比。
+  - 在 O30 上为 0.002–0.01 kg·m²，在 O6 上为 0.09–0.14 kg·m²。
+  - 小于它的 `shaft_inertia` 作用不大。
+  - 在低阻尼的传动上，真实小电机的惯量（0.001–0.03 kg·m²）可能太小，无法防止电机轴启动时关节的速度
+    超调。
+- **如何设置。** 若已知转子惯量 × 减速比² 且大于步进本身的值，就使用它。否则使用
+  `advancing_cap × 0.03 s / speed_limit`，使空载电机轴在全部力矩预算下约 30 ms 达到速度限制。
+
+**精度。** 状态（`s`、`w`、`t`）为 float64。输入 `q`、`q̇` 和指令按引擎和动作层保存的精度使用：我们的产品中为
+float32。驱动目标以引擎的精度（float32）写入。
 
 ### AR5_08 机械臂控制器（`arms/ar5_08/controller.yaml`）
 
@@ -148,9 +268,27 @@ xCore 控制器让关节沿时间最优、限制加加速度的轨迹运动，�
 
 ## 灵巧手
 
-每个灵巧手目录包含 `<hand>_left.urdf`、`<hand>_left.xml`，右手同理，以及 `sdk_channels.yaml` 和 `meshes/`。
+每个灵巧手目录包含 `<hand>_left.urdf`、`<hand>_left.xml`，右手同理，以及 `sdk_channels.yaml` 和 `meshes/`；有电机模型的灵巧手
+还有 `motor.yaml`。
 
-- **O6**：LW-v0 中的灵巧手，单独使用：驱动、接触参数、碰撞凸包、耦合和求解器选项都与 LW-v0 中相同。
+- **O6**：LW-v0 中的灵巧手，单独使用：驱动、接触参数、碰撞凸包、耦合和求解器选项都与 LW-v0 中相同；电机模型
+  `geared-shaft-v2`。
+- **O30**（V3.4）：[LW-v0 配 O30 灵巧手](#lw-v0-配-o30-灵巧手)中的灵巧手，单独使用，带有其求解器选项。20 个关节，
+  全部驱动，每个由一个电机通过不可反驱的减速器带动（`motor.yaml`，`geared-shaft-v2`）。刚体、惯性参数、关节及其
+  范围与硬件团队的交付完全一致（`calibrated.urdf`，V3.4）；右手是左手的镜像，(x, y, z) → (x, −y, z)，且与交付的
+  右手相同（`tests/test_assets.py` 检查两只手的运动相同）。它的驱动是建模得到的：
+  - 力矩预算（`advancing_cap`）：手册给出的指尖力（四指 30 N，拇指 24 N）乘以手指伸直时各关节到其指尖垫的力臂：
+    手指 MCP 2.8、PIP 1.6、DIP 0.45 N·m；拇指 CMC 和 MCP 1.8、IP 0.7 N·m；侧摆关节取其手指 MCP 的值；
+  - 速度限制：交付的 URDF 中各关节的 velocity（侧摆 0.5–0.6 rad/s，其他关节 1.05–3.0 rad/s）；
+  - 每个关节的传动：驱动的力矩上限为力矩预算的 12 倍（与 O6 的手指相同），`kp` = 力矩上限 / 0.048 rad（O6 的
+    柔度），`kv` = `output_damping` = 关节惯量临界阻尼的 0.7 倍；粘性与关节阻尼之和为
+    `budget / (1.25 × speed limit)`，使空载手指达到其速度限制；`shaft_inertia` 按上面的备用规则；
+  - 关节 armature 0.001，关节限位 `solimplimit` 0.95，接触参数与 LW-v0 中 O6 的相同。
+
+  颜色依据产品渲染图：哑光白色和浅灰色外壳，指节、关节和腕环处为缎面和抛光金属，手背上有蓝色灯光。每只手 61 个
+  凸碰撞块，每块最多 128 个顶点。单独做一根手指的侧摆时，几度后就会碰到相邻手指（CAD 中也如此）；各手指一起
+  张开时可以走完整个范围。SDK 通道顺序（`sdk_channels.yaml`）是 SDK 声明的 O30 配置；其中两个拇指根部通道仍待
+  在真手上确认。
 - **L30 左手**：[L30 左手台架](#l30-左手台架)中的灵巧手，单独使用：物理参数和求解器选项与台架中相同。颜色依据硬件
   团队的材质，并调亮以便在查看器中看清手的形状：手上黑色的部分为哑光深灰（`l30_dark`），银色的部分（前臂面板、
   掌缘、手背）为有光泽的金属灰（`l30_grey`）。
@@ -234,8 +372,9 @@ L30 左手台架（`assemblies/l30_left_bench/`，冻结在 `tests/verified/l30_
 uv run --group test python tools/assemble.py
 ```
 
-它会重写每个装配体的单元和 URDF，装配体用到的每个部件的 URDF，以及 L30 右手的 URDF（尚未验证的灵巧手保留各自的 URDF）。L30 左右手的
-MJCF 和网格本身由生成左手训练模型的脚本生成（右手用 `--side right`），因此只整体替换，不在这里编辑。
+它会重写每个装配体的单元和 URDF，装配体用到的每个部件的 URDF，以及 L30 右手和 O30 的 URDF（尚未验证的灵巧手保留各自的 URDF）。L30 左右手的
+MJCF 和网格本身由生成左手训练模型的脚本生成（右手用 `--side right`），因此只整体替换，不在这里编辑。O30 的 MJCF、`motor.yaml`、
+`sdk_channels.yaml` 和网格同样由硬件团队的交付生成，并整体替换。
 不要编辑生成的文件：每个生成的文件开头都有一条注释说明这一点；如果它们与工具生成的结果不同，CI 会失败。
 `tests/test_assets.py` 检查：每个 MJCF 都能编译；每个 URDF 与其 MJCF 一致（关节、耦合、质量、惯量、初始
 姿态下的连杆位姿、网格文件）；每个被引用的文件都存在，且每个网格都被使用；网格格式；SDK 通道和控制器文件；
@@ -254,7 +393,7 @@ CI 在 MuJoCo 3.17.0 和 4.0.1 上运行测试，并构建、安装 `linker-lw-v
 
 网格：每个连杆一个 `.obj`，即 `meshes/visual/<link>_vis.obj`，配一个 `.mtl`；每个部件或机器人一张
 `<folder>_palette.png`。使用两种材质的连杆另有一个 `meshes/visual/<link>_<material>_vis.obj`（L30 左右手的底座和
-手掌：`_grey`）。颜色是指向调色板的纹理坐标，因此 URDF 工具和 MuJoCo 显示相同的颜色。调色板以其所在
+手掌：`_grey`；O30：`_satin`、`_metal`，以及拇指波纹护套的 `_bellows`）。颜色是指向调色板的纹理坐标，因此 URDF 工具和 MuJoCo 显示相同的颜色。调色板以其所在
 目录命名，这样把纹理收集到同一目录的工具（如 USD 转换器）不会让不同的调色板互相覆盖。碰撞网格为
 `meshes/collision/<link>_col.obj`。不使用 STL、glTF 或其他格式。
 
