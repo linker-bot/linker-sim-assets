@@ -213,7 +213,7 @@ if |torque| > cap - 1:
 
 `q` and `q̇` are the joint's measured position and velocity at that step. A drive is then never asked for
 more than it can give. Without this, a drive held at its limit loses its implicit damping on MuJoCo 4 and
-oscillates, and a stalled finger can stay locked.
+oscillates, and a stalled finger may no longer open.
 
 #### geared-shaft-v1
 
