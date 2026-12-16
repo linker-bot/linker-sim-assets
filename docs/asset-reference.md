@@ -145,7 +145,7 @@ each joint's torque budget is the manual's fingertip force (fingers 30 N, thumb 
 its speed limit the hardware team's URDF velocity, and its transmission scaled to its budget.
 
 Verified with a grasp policy trained on it in Isaac Lab, with the same recipe as the O6's: with objects
-at the O6 policy's spot, the policy grasps 96.84 % of 3,200 training objects and 80.27 % of 93 YCB objects (the
+at one spot on the table (x 0.429, y 0.321 m, ± 15 mm), the policy grasps 96.84 % of 3,200 training objects and 80.27 % of 93 YCB objects (the
 release bar: 93.3 % and 77.7 %); over the whole placement region, 95.32 % and 80.81 %. Frozen in
 `tests/verified/lw_v0_o30.json`.
 

@@ -25,8 +25,8 @@ LW-v0 is 1.1.0's: paths, names, geometry, the arms, cameras, contact settings an
 
 **Verified, and covered by the 2.x promise:** the O30 left and right, the AR5_08 → O30 adapter, and
 LW-v0 with O30 hands (frozen in `tests/verified/lw_v0_o30.json`). A grasp policy trained on it in
-Isaac Lab, with the same recipe as the O6's, passes the release bar: with objects at the O6 policy's
-spot, 96.84 % of 3,200 training objects and 80.27 % of 93 YCB objects (bars 93.3 % and 77.7 %); over
+Isaac Lab, with the same recipe as the O6's, passes the release bar: with objects at one spot on the
+table (x 0.429, y 0.321 m, ± 15 mm), 96.84 % of 3,200 training objects and 80.27 % of 93 YCB objects (bars 93.3 % and 77.7 %); over
 the whole placement region, 95.32 % and 80.81 %.
 
 - **New hand `hands/o30/`** (V3.4), left and right: the hardware team's delivery (`calibrated.urdf`),
