@@ -20,7 +20,11 @@ convention: linear-fit-v0
 #    limit is toward the thumb;
 #  - root1, root2 and tip (0 flexed, 100 extended) are mcp_pitch/thumb_mcp, pip, dip/thumb_ip,
 #    lower limit extended.
-# The SDK's labels are not yet confirmed on the hand.
+# Confirmed on a right O30 V3.4 (Dec 2026): through the SDK's percent API, from an open pose, each
+# of channels 0-5 stepped alone from 30 to 70 moved as labelled (the thumb toward the index finger,
+# the thumb out of the palm plane, each finger away from the thumb), its feedback within about 1
+# point. The flexion channels were not stepped one by one; in the open pose they all read 100.
+# The left hand is the right mirrored and uses the same map.
 channels:
   - "{S}h_thumb_cmc_roll"    # 0   thumb_rotation
   - "{S}h_thumb_cmc_yaw"     # 1   thumb_roll

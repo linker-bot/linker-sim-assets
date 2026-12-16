@@ -332,7 +332,9 @@ Each hand folder has `<hand>_left.urdf`, `<hand>_left.xml`, the same for the rig
   mean, checked against the model's kinematics on both hands: thumb rotation (toward the index finger)
   is `cmc_roll`, thumb roll (from parallel to perpendicular to the palm) is `cmc_yaw`; these two and the
   four side-swings run the other way from the rest, SDK 100 at the joint's upper limit
-  ([SDK channels](#sdk-channels)). The SDK's labels are not yet confirmed on the hand.
+  ([SDK channels](#sdk-channels)). Confirmed on a right O30 V3.4: each of those six channels, stepped
+  alone from 30 to 70 through the SDK, moved as its label says. The left is the right mirrored and uses
+  the same map.
 - **L30 left**: the hand of the [L30 left bench](#l30-left-bench), standalone, with the same
   physics and solver options. Coloured after the hardware team's materials, lightened so the
   hand's shape shows in the viewers: what is black on the hand is a matte dark grey
@@ -418,9 +420,7 @@ What is kept:
   CI checks on every change: bodies, masses and inertias, joints and their limits, drives and their gains,
   couplings, contact settings and exclusions, collision shapes, solver options. The hand motor model
   (`geared-shaft-v2` for the O6 and the O30) and its constants, the SDK channel maps of the O6, the
-  O30 and the L30, and the arm controller's limits stay as they are (also in that file). One exception:
-  the O30's SDK channel map follows the SDK's labels, which are not yet confirmed on the hand
-  ([Hands](#hands)); a minor version may correct the map where the hand disagrees.
+  O30 and the L30, and the arm controller's limits stay as they are (also in that file).
 - **Geometry:** the assembly's visual meshes keep their shape and place (also in that file).
 
 **1.x** (1.0.0 to 1.1.0) kept the same for LW-v0, and from 1.1.0 on for the L30 left bench and

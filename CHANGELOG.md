@@ -37,8 +37,9 @@ the whole placement region, 95.32 % and 80.81 %.
   61 convex collision pieces per hand. `sdk_channels.yaml` from the SDK's O30 profile (`linkerbot-hand`
   1.0.1), checked against the hand's kinematics: thumb rotation is `cmc_roll`, thumb roll `cmc_yaw`, and
   these two and the four side-swings run from the joint's lower limit at SDK 0 to its upper at 100, the
-  reverse of the other channels (`clip_overrides` listed upper limit first). The SDK's labels are not
-  yet confirmed on the hand, and a minor version may correct the map where the hand disagrees.
+  reverse of the other channels (`clip_overrides` listed upper limit first). Confirmed on a right O30
+  V3.4: each of those six channels, stepped alone through the SDK, moved as its label says; the left
+  is the right mirrored and uses the same map.
 - **New assembly `assemblies/lw_v0_o30/`**: LW-v0 with the O30 on both arms, on a new part
   `flanges/ar5_08_o30` (a modelled AR5_08 → O30 adapter that holds the O30 where LW-v0's O6 sits).
 - **Hand motor model `geared-shaft-v2`** (docs, "Hand motor"): the shaft is updated every physics step
