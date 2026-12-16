@@ -2,10 +2,32 @@
 
 The version is the git tag; the `linker-lw-v0` package carries the same version.
 
-## Unreleased
+## 2.0.0
 
-**The LinkerHand O30, LW-v0 with O30 hands, and the hand motor model `geared-shaft-v2` (the O6 too).**
-The version is not decided: the O6's change alters LW-v0's verified physics (its 1.x promise).
+**LW-v0's O6 hands get a new motor model and softer joint limits, which changes LW-v0's verified
+physics (the 1.x promise); and the LinkerHand O30 is verified, in a new assembly, LW-v0 with O30
+hands.**
+
+**Breaking: LW-v0's physics.** LW-v0's O6 hands (and the standalone O6) change in two ways: the
+hand motor model is `geared-shaft-v2` (`hands/o6/motor.yaml`, `shaft_inertia` 0.15 / 0.09 kg·m²; was
+`geared-shaft-v1`), and the joint limits are softer (`solimplimit` 0.95, was 0.9999). Why: under v1, a
+fast finger that hit an object jammed at several times its torque budget, and the stiff limits
+oscillated at the stops. A stalled O6 finger now holds 1.0-1.3 × its budget from rest (v1: up to
+2.9 ×) and 1.6-3 × after a fast approach (v1: 5-6 ×); free speeds are unchanged. Everything else in
+LW-v0 is 1.1.0's: paths, names, geometry, the arms, cameras, contact settings and solver options.
+`tests/verified/lw_v0.json` is re-frozen with these changes. If you use 1.x:
+
+- a simulator that runs the hand motor must implement `geared-shaft-v2` (docs, "Hand motor") to load
+  2.0.0's O6; `geared-shaft-v1` stays documented, and a 1.x tag keeps it;
+- the O6 squeezes less hard when it stalls, so a policy trained on 1.x's O6 may grasp differently:
+  evaluate it again before you rely on it;
+- pin a 1.x tag (`v1.1.0`) to keep 1.x's O6.
+
+**Verified, and covered by the 2.x promise:** the O30 left and right, the AR5_08 → O30 adapter, and
+LW-v0 with O30 hands (frozen in `tests/verified/lw_v0_o30.json`). A grasp policy trained on it in
+Isaac Lab, with the same recipe as the O6's, passes the release bar: with objects at the O6 policy's
+spot, 96.84 % of 3,200 training objects and 80.27 % of 93 YCB objects (bars 93.3 % and 77.7 %); over
+the whole placement region, 95.32 % and 80.81 %.
 
 - **New hand `hands/o30/`** (V3.4), left and right: the hardware team's delivery (`calibrated.urdf`),
   bodies, inertials, joints and ranges as delivered; the right is the left mirrored and equals the
@@ -21,12 +43,10 @@ The version is not decided: the O6's change alters LW-v0's verified physics (its
   spin-up; `speed_limit` may be one value per shaft. Under v1, a fast finger hitting an object jammed at
   6-9 × its torque budget and coasted through loads twice its budget; under v2, 2-3 × and 1-11 mrad.
   `geared-shaft-v1` stays documented and is what a v1 `motor.yaml` means.
-- **O6: `geared-shaft-v2`** (`shaft_inertia` 0.15 / 0.09 kg·m²) and joint limits `solimplimit`
-  0.95 (was 0.9999, which oscillated at the stops): stalls hold 1.0-1.3 × the budget from rest (v1:
-  up to 2.9 ×), 1.6-3 × after a fast approach (v1: 5-6 ×); free speeds unchanged.
 - Tools and tests: `tools/urdf.py` reads one speed limit per shaft; the mirror tests run for every
-  mirrored hand (L30, O30), the motor test for every hand with a `motor.yaml`. The package
-  `linker-lw-v0` also carries LW-v0 with O30 hands.
+  mirrored hand (L30, O30), the motor test for every hand with a `motor.yaml`.
+- **Package `linker-lw-v0` 2.0.0** carries LW-v0 and LW-v0 with O30 hands (`assemblies/lw_v0_o30/`,
+  the O30's meshes, `sdk_channels.yaml` and `motor.yaml`, the adapter's meshes).
 
 ## 1.1.0
 

@@ -8,7 +8,7 @@
 | --- | --- |
 | MuJoCo | `assemblies/lw_v0/lw_v0.xml` (the whole station), `assemblies/lw_v0_o30/lw_v0_o30.xml` (the station with O30 hands) or `assemblies/l30_left_bench/l30_left_bench.xml`, or one unit: `left.xml`, `right.xml`, `top_camera.xml`. One part alone: its folder's `.xml`, e.g. `arms/ar5_08/ar5_08_left.xml`, `hands/<hand>/<hand>_<side>.xml` |
 | ROS, Isaac Sim, PyBullet, Drake, viser and other URDF tools | `assemblies/lw_v0/lw_v0.urdf`, `assemblies/lw_v0_o30/lw_v0_o30.urdf` or `assemblies/l30_left_bench/l30_left_bench.urdf`, or a part's `.urdf`, e.g. `hands/<hand>/<hand>_<side>.urdf` |
-| Python (`linker-sim-mujoco`, `linker-sim-isaac`) | The package `linker-lw-v0` from this repository at a tag, e.g. in `pyproject.toml`: `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v1.0.1"`; then `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
+| Python (`linker-sim-mujoco`, `linker-sim-isaac`) | The package `linker-lw-v0` from this repository at a tag, e.g. in `pyproject.toml`: `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v2.0.0"`; then `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
 
 The package `linker-lw-v0` holds LW-v0's files at the same paths as this repository, the O6's
 meshes it uses, `hands/o6/sdk_channels.yaml` and `motor.yaml`, and `arms/ar5_08/controller.yaml`; and the
@@ -144,6 +144,11 @@ The O30's drives are modelled (see [Hands](#hands) and [Hand motor](#hand-motor-
 each joint's torque budget is the manual's fingertip force (fingers 30 N, thumb 24 N) at the joint's lever,
 its speed limit the hardware team's URDF velocity, and its transmission scaled to its budget.
 
+Verified with a grasp policy trained on it in Isaac Lab, with the same recipe as the O6's: with objects
+at the O6 policy's spot, the policy grasps 96.84 % of 3,200 training objects and 80.27 % of 93 YCB objects (the
+release bar: 93.3 % and 77.7 %); over the whole placement region, 95.32 % and 80.81 %. Frozen in
+`tests/verified/lw_v0_o30.json`.
+
 ## Robot controllers
 
 The real arm and hand have controllers between a command and the joints. Their behaviour is
@@ -154,8 +159,8 @@ targets as fast as their 60 N·m drives allow, much faster and harder than the r
 
 ### Hand motor (`hands/<hand>/motor.yaml`)
 
-The O6 and the O30 run `geared-shaft-v2`. `geared-shaft-v1` is the model of the O6 up to this
-release; a `motor.yaml` that names it keeps that behaviour.
+The O6 and the O30 run `geared-shaft-v2`. `geared-shaft-v1` is the model of the O6 up to 1.1.0;
+a `motor.yaml` that names it keeps that behaviour.
 
 Each driven joint of a hand is moved by a motor shaft through a self-locking gear. The shaft is the
 joint drive's target. The MJCF `<position>` drive (stiffness `Kp`, damping `kv`, force limit the joint's
@@ -381,39 +386,55 @@ workstation (LW-v1), because fixing them changes the physics or the camera views
 Each release is a git tag `v<major>.<minor>.<patch>`; the package `linker-lw-v0` has the same
 version. Pin a tag (or its commit) and you get exactly those files.
 
-**What 1.x keeps** (from 1.0.0 on, until 2.0.0), for LW-v0 and the parts it is built from; and
-from 1.1.0 on, the same for the L30 left bench (`assemblies/l30_left_bench/`, frozen in
-`tests/verified/l30_left_bench.json`) and its parts (the L30 left, the support, the ZED 2i and its
-bracket), and for the L30 right, which the tests keep the left mirrored:
+**What 2.x keeps** (from 2.0.0 on, until 3.0.0), for the verified assemblies, each frozen in
+`tests/verified/<assembly>.json`, and the parts they are built from:
+
+- LW-v0 (`assemblies/lw_v0/`);
+- LW-v0 with O30 hands (`assemblies/lw_v0_o30/`) and its parts: the O30 left and right and the
+  AR5_08 → O30 adapter (`flanges/ar5_08_o30`);
+- the L30 left bench (`assemblies/l30_left_bench/`) and its parts (the L30 left, the support, the
+  ZED 2i and its bracket);
+- the L30 right, which the tests keep the left mirrored.
+
+What is kept:
 
 - **Paths:** `assemblies/lw_v0/lw_v0.xml`, `left.xml`, `right.xml`, `top_camera.xml`,
-  `lw_v0.urdf`; `assemblies/l30_left_bench/l30_left_bench.xml`, `left.xml`, `top_camera.xml`,
-  `l30_left_bench.urdf`; and each part's MJCF and URDF where they are today. The wheel preserves the repository paths of the assembled station files, meshes and support MJCF
-  under `linker_lw_v0/`, alongside `hands/o6/sdk_channels.yaml`, `hands/o6/motor.yaml` and
-  `arms/ar5_08/controller.yaml`.
+  `lw_v0.urdf`; `assemblies/lw_v0_o30/lw_v0_o30.xml`, `left.xml`, `right.xml`, `top_camera.xml`,
+  `lw_v0_o30.urdf`; `assemblies/l30_left_bench/l30_left_bench.xml`, `left.xml`, `top_camera.xml`,
+  `l30_left_bench.urdf`; and each part's MJCF and URDF where they are today. The wheel preserves the
+  repository paths of both stations' assembled files, meshes and support MJCF under `linker_lw_v0/`,
+  alongside `hands/o6/sdk_channels.yaml`, `hands/o6/motor.yaml`, `hands/o30/sdk_channels.yaml`,
+  `hands/o30/motor.yaml` and `arms/ar5_08/controller.yaml`.
 - **Names:** every body, joint, site, camera, drive (`<actuator>`) and coupling (`<equality>`)
   name, in the assembly (`left/hand_lh_index_mcp_pitch`) and in each part's own files
   (`lh_index_mcp_pitch`); the keyframe `home` and its pose.
 - **Physics:** the assembly's compiled model, frozen in `tests/verified/<assembly>.json`, which
   CI checks on every change: bodies, masses and inertias, joints and their limits, drives and their gains,
-  couplings, contact settings and exclusions, collision shapes, solver options. The O6's SDK
-  channel map, its motor model (`geared-shaft-v1`) and constants, and the arm controller's limits
-  stay as they are (also in that file), and so does the L30's SDK channel map.
+  couplings, contact settings and exclusions, collision shapes, solver options. The hand motor model
+  (`geared-shaft-v2` for the O6 and the O30) and its constants, the SDK channel maps of the O6, the
+  O30 and the L30, and the arm controller's limits stay as they are (also in that file). One exception:
+  the O30's two thumb-base SDK channels are still to be confirmed on the hand ([Hands](#hands)), and a
+  minor version may correct them.
 - **Geometry:** the assembly's visual meshes keep their shape and place (also in that file).
 
-**What may change in 1.x:**
+**1.x** (1.0.0 to 1.1.0) kept the same for LW-v0, and from 1.1.0 on for the L30 left bench and
+the L30 right. 2.0.0 changed LW-v0's physics in one place, the O6 (the motor model
+`geared-shaft-v2` and joint limits `solimplimit` 0.95; see the [changelog](../CHANGELOG.md#200)). Pin
+a 1.x tag to keep 1.x's O6.
 
-- A **minor** version (1.1.0) adds: new robots, parts and assemblies, new files, new names. It
+**What may change in 2.x:**
+
+- A **minor** version (2.1.0) adds: new robots, parts and assemblies, new files, new names. It
   may correct a colour (a material of a visual mesh).
-- A **patch** version (1.0.1) fixes what the promise doesn't cover: documentation, tests, tools,
+- A **patch** version (2.0.1) fixes what the promise doesn't cover: documentation, tests, tools,
   file formatting and comments, and the names of meshes, materials, textures and default classes
   inside a file.
 - **Not covered:** the L6, L20 Lite and L25 hands, which we haven't verified in simulation
-  ([Not yet verified](#not-yet-verified)). Any 1.x version may change them; once verified, each
+  ([Not yet verified](#not-yet-verified)). Any 2.x version may change them; once verified, each
   joins the promise. Also `tools/` and `tests/`, which are for contributors.
 
 Anything else, such as a change to a verified assembly's physics or geometry or a renamed joint,
-is either a new assembly next to it (LW-v1, for example with the issues above fixed), or 2.0.0. The changelog
+is either a new assembly next to it (LW-v1, for example with the issues above fixed), or 3.0.0. The changelog
 lists every change.
 
 ## For contributors

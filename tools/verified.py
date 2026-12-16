@@ -5,7 +5,7 @@
 `tests/test_assets.py` compares each assembly with its file on every push, so a component change
 that alters a verified assembly fails until it is accepted: rewrite the file with this tool, in
 a change that is a new major version (or make a new assembly; README "Versions"). Materials and
-the names of meshes, materials and classes are left out: a colour may be corrected in 1.x.
+the names of meshes, materials and classes are left out: a colour may be corrected in a minor version.
 
 The summary, at the home keyframe, by name: bodies (pose, mass, centre of mass, inertia tensor,
 gravity compensation), joints (anchor, axis, limits, armature, damping, friction, stiffness),
