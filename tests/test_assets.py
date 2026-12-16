@@ -506,6 +506,26 @@ def package_files():
     return {Path(f).resolve().relative_to(ROOT) for f in files}
 
 
+def test_home_is_inside_the_hand_joint_limits():
+    """In every assembly's home, a hand joint at its lower or upper limit sits exactly on it only where
+    that limit is 0: a limit that is not 0 may round to just past the angle in a USD file's float32
+    degrees, which Isaac Lab refuses as a start position (LW-v0 with O30 hands keeps 1e-4 rad inside)."""
+    for xml in sorted((ROOT / "assemblies").glob("*/*.xml")):
+        if xml.stem != xml.parent.name:
+            continue
+        model = mujoco.MjModel.from_xml_path(str(xml))
+        if not model.nkey or mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_KEY, "home") < 0:
+            continue
+        home = model.key("home").qpos
+        for j in range(model.njnt):
+            if model.jnt_type[j] != mujoco.mjtJoint.mjJNT_HINGE or not model.jnt_limited[j]:
+                continue
+            q = home[model.jnt_qposadr[j]]
+            for limit in model.jnt_range[j]:
+                assert q != limit or limit == 0, (xml.name, model.joint(j).name, q)
+            assert model.jnt_range[j][0] <= q <= model.jnt_range[j][1], (xml.name, model.joint(j).name, q)
+
+
 def test_installed_package():
     """The installed package holds exactly LW-v0's files, byte for byte, and MuJoCo loads it."""
     import importlib.resources
