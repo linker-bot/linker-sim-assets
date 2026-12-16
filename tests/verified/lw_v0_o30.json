@@ -23905,7 +23905,32 @@
     "{S}h_ring_dip",
     "{S}h_pinky_dip"
    ],
-   "clip_overrides": {}
+   "clip_overrides": {
+    "{S}h_thumb_cmc_roll": [
+     0.79445039,
+     0.00126888
+    ],
+    "{S}h_thumb_cmc_yaw": [
+     1.96448434,
+     0.0018952
+    ],
+    "{S}h_index_mcp_roll": [
+     0.18488354,
+     -0.40818714
+    ],
+    "{S}h_middle_mcp_roll": [
+     0.28804494,
+     -0.33351456
+    ],
+    "{S}h_ring_mcp_roll": [
+     0.35386603,
+     -0.25270709
+    ],
+    "{S}h_pinky_mcp_roll": [
+     0.46049943,
+     -0.14827737
+    ]
+   }
   }
  },
  "sites": {

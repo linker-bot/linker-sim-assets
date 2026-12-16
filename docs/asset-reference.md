@@ -327,8 +327,12 @@ Each hand folder has `<hand>_left.urdf`, `<hand>_left.xml`, the same for the rig
   Coloured after the product renders: matte white and light grey shells, satin and polished metal at the
   knuckles, joints and wrist ring, the blue light on the back. 61 convex collision pieces per hand, at most
   128 vertices each. A finger's side-swing alone meets its neighbour after a few degrees (so does the
-  CAD); the fingers spread their full range together. The SDK channel order (`sdk_channels.yaml`) is
-  the SDK's declared O30 profile; its two thumb-base channels are still to be confirmed on the hand.
+  CAD); the fingers spread their full range together. The SDK channel map (`sdk_channels.yaml`)
+  follows the SDK's O30 profile (`linkerbot-hand` 1.0.1), which says what each channel's 0 and 100
+  mean, checked against the model's kinematics on both hands: thumb rotation (toward the index finger)
+  is `cmc_roll`, thumb roll (from parallel to perpendicular to the palm) is `cmc_yaw`; these two and the
+  four side-swings run the other way from the rest, SDK 100 at the joint's upper limit
+  ([SDK channels](#sdk-channels)). The SDK's labels are not yet confirmed on the hand.
 - **L30 left**: the hand of the [L30 left bench](#l30-left-bench), standalone, with the same
   physics and solver options. Coloured after the hardware team's materials, lightened so the
   hand's shape shows in the viewers: what is black on the hand is a matte dark grey
@@ -358,7 +362,9 @@ The hand SDK sends and receives one value per driven joint, 0 to 100, in its own
   value = 100 - 100 * (angle - lower) / (upper - lower)
   ```
 
-  with `lower` and `upper` the joint's limits in the URDF, or `clip_overrides` where listed.
+  with `lower` and `upper` the joint's limits in the URDF, or `clip_overrides` where listed. A
+  `clip_overrides` pair listed upper limit first reverses the channel: SDK 100 is then the joint's
+  upper limit and 0 its lower (the O30's two thumb-base channels and four side-swings).
 
 ### Not yet verified
 
@@ -413,8 +419,8 @@ What is kept:
   couplings, contact settings and exclusions, collision shapes, solver options. The hand motor model
   (`geared-shaft-v2` for the O6 and the O30) and its constants, the SDK channel maps of the O6, the
   O30 and the L30, and the arm controller's limits stay as they are (also in that file). One exception:
-  the O30's two thumb-base SDK channels are still to be confirmed on the hand ([Hands](#hands)), and a
-  minor version may correct them.
+  the O30's SDK channel map follows the SDK's labels, which are not yet confirmed on the hand
+  ([Hands](#hands)); a minor version may correct the map where the hand disagrees.
 - **Geometry:** the assembly's visual meshes keep their shape and place (also in that file).
 
 **1.x** (1.0.0 to 1.1.0) kept the same for LW-v0, and from 1.1.0 on for the L30 left bench and

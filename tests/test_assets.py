@@ -5,7 +5,8 @@
   the MJCF limits force), couplings, masses, inertias, link poses at the home pose, mesh files
 - every referenced file exists, and every file in a `meshes/` folder is referenced
 - the mesh rule: `.obj` + `.mtl` + one palette PNG per robot, named after it, nothing else
-- each hand's `sdk_channels.yaml` names every actuated joint exactly once
+- each hand's `sdk_channels.yaml` names every actuated joint exactly once; the O30's moves each joint
+  the way the SDK's profile says
 - the controller data (`hands/o6/motor.yaml`, `arms/ar5_08/controller.yaml`) fits the robot files
 - the files `tools/assemble.py` writes are current, and its units compile to exactly what MuJoCo's
   own composition (`MjSpec` attach) gives
@@ -316,6 +317,66 @@ def test_sdk_channels_name_each_actuated_joint_once(hand, side):
     for key in lists:
         names = [c.replace("{S}", s) for c in spec[key] if c != "reserved"]
         assert sorted(names) == driven, f"{key}: {sorted(set(names) ^ set(driven))}"
+    for name, bounds in (spec.get("clip_overrides") or {}).items():  # a range inside the joint's limits
+        limit = joints[name.replace("{S}", s)].find("limit")
+        lower, upper = float(limit.get("lower")), float(limit.get("upper"))
+        assert len(bounds) == 2 and all(lower <= b <= upper for b in bounds) and bounds[0] != bounds[1], name
+
+
+def sdk_angle(spec, urdf_joints, s, channel, value):
+    """The joint and angle an SDK value on one channel means: linear-fit-v0, with clip_overrides."""
+    assert spec["convention"] == "linear-fit-v0"
+    name = spec["channels"][channel].replace("{S}", s)
+    limit = urdf_joints[name].find("limit")
+    overrides = {k.replace("{S}", s): v for k, v in (spec.get("clip_overrides") or {}).items()}
+    lower, upper = overrides.get(name, (float(limit.get("lower")), float(limit.get("upper"))))
+    return name, lower + (100 - value) / 100 * (upper - lower)
+
+
+# The O30 SDK profile (linkerbot-hand 1.0.1, capabilities/models/o30.py): each channel's finger and
+# what its value 100 means (its 0 the opposite).
+O30_SDK = [("thumb", "toward_index_finger"), ("thumb", "perpendicular_to_palm"),
+           *[(f, "away_from_thumb") for f in ("index", "middle", "ring", "pinky")],
+           *[(f, "extended") for f in ("thumb", "index", "middle", "ring", "pinky")],
+           *[(f, "extended") for f in ("index", "middle", "ring", "pinky")],
+           *[(f, "extended") for f in ("thumb", "index", "middle", "ring", "pinky")]]
+
+
+@pytest.mark.parametrize("side", ["left", "right"])
+def test_o30_sdk_channels_move_as_the_sdk_says(side):
+    """Each O30 channel, from SDK 0 to 100, moves its finger's tip the way the SDK's profile says. In
+    the hand base's frame, x is the palm side (where a finger flexes); the thumb sits towards -y on the
+    left hand and +y on the right."""
+    hand, s = ROOT / "hands/o30", side[0]
+    spec = yaml.safe_load((hand / "sdk_channels.yaml").read_text())
+    _, joints = read_urdf(hand / f"o30_{side}.urdf")
+    model = mujoco.MjModel.from_xml_path(str(hand / f"o30_{side}.xml"))
+    data = mujoco.MjData(model)
+    base = model.body(f"{s}h_hand_base_link").id
+    toward_thumb = np.array([0.0, -1.0 if s == "l" else 1.0, 0.0])
+    palm_side = np.array([1.0, 0.0, 0.0])
+    assert len(spec["channels"]) == len(O30_SDK)
+
+    def at(channel, value, finger):
+        """Its tip (the distal link's centre of mass) and the index MCP in the base frame, with one
+        channel at `value` and every other joint at 0."""
+        name, angle = sdk_angle(spec, joints, s, channel, value)
+        data.qpos[:] = 0
+        data.qpos[model.jnt_qposadr[model.joint(name).id]] = angle
+        mujoco.mj_kinematics(model, data)
+        r = data.xmat[base].reshape(3, 3)
+        return [r.T @ (data.xipos[model.body(f"{s}h_{b}").id] - data.xpos[base])
+                for b in (f"{finger}_distal", "index_proximal")]
+
+    for channel, (finger, at_100) in enumerate(O30_SDK):
+        (tip0, _), (tip100, index_mcp) = at(channel, 0, finger), at(channel, 100, finger)
+        closer_to_index = np.linalg.norm(tip0 - index_mcp) - np.linalg.norm(tip100 - index_mcp)
+        moved = {"toward_index_finger": closer_to_index,
+                 "perpendicular_to_palm": (tip100 - tip0) @ palm_side,
+                 "away_from_thumb": (tip0 - tip100) @ toward_thumb,
+                 # the thumb lies in the palm plane at 0 and flexes in it, towards the index finger
+                 "extended": -closer_to_index if finger == "thumb" else (tip0 - tip100) @ palm_side}[at_100]
+        assert moved > 0.005, f"channel {channel} ({spec['channels'][channel]}): {moved * 1000:.1f} mm"
 
 
 # ---------------------------------------------------------------- right hand = left hand, mirrored

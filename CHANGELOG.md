@@ -34,7 +34,11 @@ the whole placement region, 95.32 % and 80.81 %.
   delivered right. 20 joints, all driven through self-locking gears (`motor.yaml`, `geared-shaft-v2`):
   torque budgets from the manual's fingertip forces, speed limits from the delivery's URDF, the
   transmission scaled per joint. Coloured after the product renders, the thumb's bellows included;
-  61 convex collision pieces per hand. `sdk_channels.yaml` from the SDK's declared profile.
+  61 convex collision pieces per hand. `sdk_channels.yaml` from the SDK's O30 profile (`linkerbot-hand`
+  1.0.1), checked against the hand's kinematics: thumb rotation is `cmc_roll`, thumb roll `cmc_yaw`, and
+  these two and the four side-swings run from the joint's lower limit at SDK 0 to its upper at 100, the
+  reverse of the other channels (`clip_overrides` listed upper limit first). The SDK's labels are not
+  yet confirmed on the hand, and a minor version may correct the map where the hand disagrees.
 - **New assembly `assemblies/lw_v0_o30/`**: LW-v0 with the O30 on both arms, on a new part
   `flanges/ar5_08_o30` (a modelled AR5_08 → O30 adapter that holds the O30 where LW-v0's O6 sits).
 - **Hand motor model `geared-shaft-v2`** (docs, "Hand motor"): the shaft is updated every physics step
@@ -44,7 +48,8 @@ the whole placement region, 95.32 % and 80.81 %.
   6-9 × its torque budget and coasted through loads twice its budget; under v2, 2-3 × and 1-11 mrad.
   `geared-shaft-v1` stays documented and is what a v1 `motor.yaml` means.
 - Tools and tests: `tools/urdf.py` reads one speed limit per shaft; the mirror tests run for every
-  mirrored hand (L30, O30), the motor test for every hand with a `motor.yaml`.
+  mirrored hand (L30, O30), the motor test for every hand with a `motor.yaml`; a test moves each O30
+  channel from SDK 0 to 100 and checks the joint moves the way the SDK's profile says.
 - **Package `linker-lw-v0` 2.0.0** carries LW-v0 and LW-v0 with O30 hands (`assemblies/lw_v0_o30/`,
   the O30's meshes, `sdk_channels.yaml` and `motor.yaml`, the adapter's meshes).
 
