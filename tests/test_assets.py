@@ -554,13 +554,14 @@ def test_arm_controller_fits_the_arm(side):
 
 
 def package_files():
-    """What `linker-lw-v0` must hold: the files LW-v0's MJCF and URDF load, the O6's SDK map and
-    motor constants, and the arm's controller limits."""
-    folder = LW_V0.parent
-    loaded = [LW_V0, folder / "lw_v0.urdf"]
-    files = {*loaded, ROOT / "hands/o6/sdk_channels.yaml", ROOT / "hands/o6/motor.yaml",
-             ROOT / "arms/ar5_08/controller.yaml", *mjcf_references(LW_V0)}
-    files |= {(folder / m.get("filename")).resolve() for m in ET.parse(folder / "lw_v0.urdf").iter("mesh")}
+    """What `linker-lw-v0` must hold: the files the MJCF and URDF of LW-v0 and of LW-v0 with O30 hands
+    load, each hand's SDK map and motor constants, and the arm's controller limits."""
+    files = {ROOT / "arms/ar5_08/controller.yaml"}
+    for scene, hand in ((LW_V0, "o6"), (ROOT / "assemblies/lw_v0_o30/lw_v0_o30.xml", "o30")):
+        folder, urdf = scene.parent, scene.with_suffix(".urdf")
+        files |= {scene, urdf, ROOT / f"hands/{hand}/sdk_channels.yaml", ROOT / f"hands/{hand}/motor.yaml",
+                  *mjcf_references(scene)}
+        files |= {(folder / m.get("filename")).resolve() for m in ET.parse(urdf).iter("mesh")}
     for f in list(files):
         if f.suffix == ".obj":
             files |= obj_references(f)
@@ -588,7 +589,8 @@ def test_home_is_inside_the_hand_joint_limits():
 
 
 def test_installed_package():
-    """The installed package holds exactly LW-v0's files, byte for byte, and MuJoCo loads it."""
+    """The installed package holds exactly the files of LW-v0 and of LW-v0 with O30 hands, byte for
+    byte, and MuJoCo loads both."""
     import importlib.resources
     import importlib.util
 
@@ -600,8 +602,9 @@ def test_installed_package():
     assert packaged == package_files(), sorted(packaged ^ package_files())
     for p in packaged:
         assert (installed / p).read_bytes() == (ROOT / p).read_bytes(), p
-    model = mujoco.MjModel.from_xml_path(str(installed / "assemblies/lw_v0/lw_v0.xml"))
-    assert model.nkey and model.key("home")
+    for scene in ("lw_v0/lw_v0.xml", "lw_v0_o30/lw_v0_o30.xml"):
+        model = mujoco.MjModel.from_xml_path(str(installed / "assemblies" / scene))
+        assert model.nkey and model.key("home")
 
 
 # ---------------------------------------------------------------- assemblies
