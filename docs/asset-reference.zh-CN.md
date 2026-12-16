@@ -8,7 +8,7 @@
 | --- | --- |
 | MuJoCo | `assemblies/lw_v0/lw_v0.xml`（整个工作站）、`assemblies/lw_v0_o30/lw_v0_o30.xml`（配 O30 灵巧手的工作站）或 `assemblies/l30_left_bench/l30_left_bench.xml`，或单个单元：`left.xml`、`right.xml`、`top_camera.xml`。单独加载一个部件：该部件目录中的 `.xml`，例如 `arms/ar5_08/ar5_08_left.xml`、`hands/<hand>/<hand>_<side>.xml` |
 | ROS、Isaac Sim、PyBullet、Drake、viser 等 URDF 工具 | `assemblies/lw_v0/lw_v0.urdf`、`assemblies/lw_v0_o30/lw_v0_o30.urdf` 或 `assemblies/l30_left_bench/l30_left_bench.urdf`，或某个部件的 `.urdf`，例如 `hands/<hand>/<hand>_<side>.urdf` |
-| Python（`linker-sim-mujoco`、`linker-sim-isaac`） | 从本仓库的某个标签安装 `linker-lw-v0`，例如在 `pyproject.toml` 中写 `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v1.0.1"`；然后 `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
+| Python（`linker-sim-mujoco`、`linker-sim-isaac`） | 从本仓库的某个标签安装 `linker-lw-v0`，例如在 `pyproject.toml` 中写 `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v2.0.0"`；然后 `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
 
 `linker-lw-v0` 包含 LW-v0 的文件（路径与本仓库相同）、它用到的 O6 网格，以及
 `hands/o6/sdk_channels.yaml`、`motor.yaml` 以及 `arms/ar5_08/controller.yaml`；配 O30 灵巧手的 LW-v0 也一样
@@ -129,6 +129,10 @@ O30 的驱动是建模得到的（见[灵巧手](#灵巧手)和[灵巧手电机]
 手册给出的指尖力（四指 30 N，拇指 24 N）乘以该关节的力臂，速度限制是硬件团队 URDF 中的 velocity，传动按其力矩
 预算缩放。
 
+已验证：在 Isaac Lab 中用它训练抓取策略，训练方法与 O6 的相同。物体放在 O6 策略的位置时，3,200 个训练物体的
+抓取成功率为 96.84 %，93 个 YCB 物体为 80.27 %（发布标准：93.3 % 和 77.7 %）；在整个摆放区域上为 95.32 % 和
+80.81 %。冻结在 `tests/verified/lw_v0_o30.json` 中。
+
 ## 机器人控制器
 
 真实的机械臂和灵巧手在指令与关节之间都有控制器。它们的行为不在 URDF 或 MJCF 中，这两种文件只描述机构和
@@ -137,7 +141,7 @@ O30 的驱动是建模得到的（见[灵巧手](#灵巧手)和[灵巧手电机]
 
 ### 灵巧手电机（`hands/<hand>/motor.yaml`）
 
-O6 和 O30 运行 `geared-shaft-v2`。`geared-shaft-v1` 是本版本之前 O6 的模型；指定该模型的 `motor.yaml`
+O6 和 O30 运行 `geared-shaft-v2`。`geared-shaft-v1` 是 1.1.0 及之前 O6 的模型；指定该模型的 `motor.yaml`
 保持原来的行为。
 
 灵巧手的每个驱动关节由一根电机轴通过自锁减速器带动。电机轴位置就是关节驱动的目标。MJCF 的 `<position>`
@@ -336,33 +340,46 @@ LW-v0 保留了两个产品验证时的几何。以下问题推迟到后续工�
 每个版本是一个 git 标签 `v<主版本>.<次版本>.<修订号>`；`linker-lw-v0` 包的版本号与之相同。固定（pin）一个
 标签（或它的提交），得到的就是那一版的文件。
 
-**1.x 保持不变的内容**（从 1.0.0 起，直到 2.0.0），针对 LW-v0 及组成它的部件；从 1.1.0 起，同样适用于
-L30 左手台架（`assemblies/l30_left_bench/`，冻结在 `tests/verified/l30_left_bench.json`）及其部件（L30 左手、
-支撑件、ZED 2i 及其支架），以及由测试保证为左手镜像的 L30 右手：
+**2.x 保持不变的内容**（从 2.0.0 起，直到 3.0.0），针对已验证的装配体（各自冻结在
+`tests/verified/<装配体>.json` 中）及组成它们的部件：
+
+- LW-v0（`assemblies/lw_v0/`）；
+- LW-v0 配 O30 灵巧手（`assemblies/lw_v0_o30/`）及其部件：O30 左右手和 AR5_08 → O30 转接件（`flanges/ar5_08_o30`）；
+- L30 左手台架（`assemblies/l30_left_bench/`）及其部件（L30 左手、支撑件、ZED 2i 及其支架）；
+- 由测试保证为左手镜像的 L30 右手。
+
+保持不变的是：
 
 - **路径：** `assemblies/lw_v0/lw_v0.xml`、`left.xml`、`right.xml`、`top_camera.xml`、`lw_v0.urdf`；
+  `assemblies/lw_v0_o30/lw_v0_o30.xml`、`left.xml`、`right.xml`、`top_camera.xml`、`lw_v0_o30.urdf`；
   `assemblies/l30_left_bench/l30_left_bench.xml`、`left.xml`、`top_camera.xml`、`l30_left_bench.urdf`；以及每个
-  部件的 MJCF 和 URDF 的当前位置。wheel 中的整站文件、网格与支撑件 MJCF 保留源码相对路径，位于 `linker_lw_v0/` 下，另有
-  `hands/o6/sdk_channels.yaml`、`hands/o6/motor.yaml` 和 `arms/ar5_08/controller.yaml`。
+  部件的 MJCF 和 URDF 的当前位置。wheel 中两个工作站的整站文件、网格与支撑件 MJCF 保留源码相对路径，位于
+  `linker_lw_v0/` 下，另有 `hands/o6/sdk_channels.yaml`、`hands/o6/motor.yaml`、`hands/o30/sdk_channels.yaml`、
+  `hands/o30/motor.yaml` 和 `arms/ar5_08/controller.yaml`。
 - **名称：** 每个刚体、关节、站点（site）、相机、驱动（`<actuator>`）和耦合（`<equality>`）的名称，包括
   装配体中的名称（`left/hand_lh_index_mcp_pitch`）和各部件自身文件中的名称（`lh_index_mcp_pitch`）；关键帧
   `home` 及其姿态。
 - **物理：** 装配体编译后的模型，即 CI 在每次修改时检查的 `tests/verified/<装配体>.json`：刚体、质量和惯量、
-  关节及其限位、驱动及其增益、耦合、接触设置和排除、碰撞形状、求解器选项。O6 的 SDK 通道映射、其电机模型
-  （`geared-shaft-v1`）和常数，以及机械臂控制器的限值都保持不变（同样记录在该文件中），L30 的 SDK 通道映射也一样。
+  关节及其限位、驱动及其增益、耦合、接触设置和排除、碰撞形状、求解器选项。灵巧手电机模型（O6 和 O30 均为
+  `geared-shaft-v2`）及其常数、O6、O30 和 L30 的 SDK 通道映射，以及机械臂控制器的限值都保持不变（同样记录在该
+  文件中）。唯一的例外：O30 的两个拇指根部 SDK 通道仍待在真手上确认（见[灵巧手](#灵巧手)），次版本可能修正它们。
 - **几何：** 装配体的可视网格保持其形状和位置（同样记录在该文件中）。
 
-**1.x 中可能变化的内容：**
+**1.x**（1.0.0 到 1.1.0）对 LW-v0 作出同样的承诺，从 1.1.0 起也包括 L30 左手台架和 L30 右手。2.0.0 只在一处
+改变了 LW-v0 的物理参数，即 O6（电机模型 `geared-shaft-v2`，关节限位 `solimplimit` 0.95；见
+[更新日志](../CHANGELOG.md#200)）。如需保留 1.x 的 O6，请固定一个 1.x 标签。
 
-- **次版本**（1.1.0）新增：新的机器人、部件和装配体，新文件，新名称。也可以修正颜色（可视网格的材质）。
-- **修订版本**（1.0.1）修复上述承诺不涵盖的内容：文档、测试、工具、文件格式和注释，以及文件内部网格、材质、
+**2.x 中可能变化的内容：**
+
+- **次版本**（2.1.0）新增：新的机器人、部件和装配体，新文件，新名称。也可以修正颜色（可视网格的材质）。
+- **修订版本**（2.0.1）修复上述承诺不涵盖的内容：文档、测试、工具、文件格式和注释，以及文件内部网格、材质、
   纹理和默认类（default class）的名称。
 - **不在承诺范围内：** L6、L20 Lite、L25 灵巧手，我们尚未在仿真中验证它们（见[尚未验证](#尚未验证)）。
-  任何 1.x 版本都可能修改它们；验证之后，它们各自加入承诺。另外，`tools/` 和 `tests/` 面向贡献者，也不在
+  任何 2.x 版本都可能修改它们；验证之后，它们各自加入承诺。另外，`tools/` 和 `tests/` 面向贡献者，也不在
   承诺范围内。
 
 其他任何改变，例如修改已验证装配体的物理或几何、重命名关节，要么作为与它并列的新装配体（LW-v1，例如修复
-上面的已知问题），要么作为 2.0.0。每项改变都会列在更新日志（CHANGELOG）中。
+上面的已知问题），要么作为 3.0.0。每项改变都会列在更新日志（CHANGELOG）中。
 
 ## 贡献者须知
 
