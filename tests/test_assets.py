@@ -7,7 +7,7 @@
 - the mesh rule: `.obj` + `.mtl` + one palette PNG per robot, named after it, nothing else
 - each hand's `sdk_channels.yaml` names every actuated joint exactly once; the O30's moves each joint
   the way the SDK's profile says
-- the controller data (`hands/o6/motor.yaml`, `arms/ar5_08/controller.yaml`) fits the robot files
+- the controller data (each hand's `motor.yaml`, `arms/ar5_08/controller.yaml`) fits the robot files
 - the files `tools/assemble.py` writes are current, and its units compile to exactly what MuJoCo's
   own composition (`MjSpec` attach) gives
 - each verified assembly still has the physics frozen in `tests/verified/<name>.json`
@@ -568,26 +568,6 @@ def package_files():
     return {Path(f).resolve().relative_to(ROOT) for f in files}
 
 
-def test_home_is_inside_the_hand_joint_limits():
-    """In every assembly's home, a hand joint at its lower or upper limit sits exactly on it only where
-    that limit is 0: a limit that is not 0 may round to just past the angle in a USD file's float32
-    degrees, which Isaac Lab refuses as a start position (LW-v0 with O30 hands keeps 1e-4 rad inside)."""
-    for xml in sorted((ROOT / "assemblies").glob("*/*.xml")):
-        if xml.stem != xml.parent.name:
-            continue
-        model = mujoco.MjModel.from_xml_path(str(xml))
-        if not model.nkey or mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_KEY, "home") < 0:
-            continue
-        home = model.key("home").qpos
-        for j in range(model.njnt):
-            if model.jnt_type[j] != mujoco.mjtJoint.mjJNT_HINGE or not model.jnt_limited[j]:
-                continue
-            q = home[model.jnt_qposadr[j]]
-            for limit in model.jnt_range[j]:
-                assert q != limit or limit == 0, (xml.name, model.joint(j).name, q)
-            assert model.jnt_range[j][0] <= q <= model.jnt_range[j][1], (xml.name, model.joint(j).name, q)
-
-
 def test_installed_package():
     """The installed package holds exactly the files of LW-v0 and of LW-v0 with O30 hands, byte for
     byte, and MuJoCo loads both."""
@@ -608,6 +588,27 @@ def test_installed_package():
 
 
 # ---------------------------------------------------------------- assemblies
+
+
+def test_home_is_inside_the_hand_joint_limits():
+    """In every assembly's home, each limited hinge lies within its limits, and at least 1e-6 rad from
+    any limit that is not 0. A USD file stores limits in float32 degrees, which back in radians are off
+    by up to ~3e-7 rad within +-pi; an angle on (or that close to) such a limit can fall outside it,
+    and Isaac Lab refuses it as a start position. LW-v0 with O30 hands keeps 1e-4 rad inside."""
+    for xml in sorted((ROOT / "assemblies").glob("*/*.xml")):
+        if xml.stem != xml.parent.name:
+            continue
+        model = mujoco.MjModel.from_xml_path(str(xml))
+        if not model.nkey or mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_KEY, "home") < 0:
+            continue
+        home = model.key("home").qpos
+        for j in range(model.njnt):
+            if model.jnt_type[j] != mujoco.mjtJoint.mjJNT_HINGE or not model.jnt_limited[j]:
+                continue
+            q, (lower, upper), name = home[model.jnt_qposadr[j]], model.jnt_range[j], model.joint(j).name
+            assert lower <= q <= upper, (xml.name, name, q)
+            for limit in (lower, upper):
+                assert limit == 0 or abs(q - limit) >= 1e-6, (xml.name, name, q, limit)
 
 
 def test_written_files_are_current():

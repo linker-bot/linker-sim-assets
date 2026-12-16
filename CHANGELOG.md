@@ -45,8 +45,9 @@ the whole placement region, 95.32 % and 80.81 %.
 - **Hand motor model `geared-shaft-v2`** (docs, "Hand motor"): the shaft is updated every physics step
   instead of once per command; joint speed counts as progress only up to the shaft's own speed; a shaft
   whose transmission carries the full budget does not advance; an optional `shaft_inertia` limits its
-  spin-up; `speed_limit` may be one value per shaft. Under v1, a fast finger hitting an object jammed at
-  6-9 × its torque budget and coasted through loads twice its budget; under v2, 2-3 × and 1-11 mrad.
+  spin-up; `speed_limit` may be one value per shaft. Under v1, a fast O30 finger hitting an object jammed
+  at up to 9 × its torque budget and coasted through loads twice its budget; under v2, under 3 × and at
+  most 20 mrad (the O6's numbers are above).
   `geared-shaft-v1` stays documented and is what a v1 `motor.yaml` means.
 - Tools and tests: `tools/urdf.py` reads one speed limit per shaft; the mirror tests run for every
   mirrored hand (L30, O30), the motor test for every hand with a `motor.yaml`; a test moves each O30

@@ -365,8 +365,10 @@ The hand SDK sends and receives one value per driven joint, 0 to 100, in its own
   ```
 
   with `lower` and `upper` the joint's limits in the URDF, or `clip_overrides` where listed. A
-  `clip_overrides` pair listed upper limit first reverses the channel: SDK 100 is then the joint's
-  upper limit and 0 its lower (the O30's two thumb-base channels and four side-swings).
+  `clip_overrides` pair is the angle at SDK 100, then the angle at SDK 0; listed upper limit first, it
+  reverses the channel: SDK 100 is then the joint's upper limit and 0 its lower (the O30's two
+  thumb-base channels and four side-swings). Such a pair is not ordered, so clamp the SDK value to
+  0-100 before converting, not an angle to the pair (or use the pair's minimum and maximum).
 
 ### Not yet verified
 

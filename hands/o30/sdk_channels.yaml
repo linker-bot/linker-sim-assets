@@ -47,10 +47,11 @@ channels:
   - "{S}h_ring_dip"          # 18  ring_tip
   - "{S}h_pinky_dip"         # 19  pinky_tip
 
-# Per-joint [lower, upper] range to use instead of the URDF limit. Listed upper limit first, a
-# joint's channel runs the other way: SDK 100 is its URDF upper limit and 0 its lower. The two
-# thumb-base channels and the four side-swings run that way (100 toward the index finger,
-# perpendicular to the palm, away from the thumb); the same limits on both hands.
+# Per joint, [angle at SDK 100, angle at SDK 0] to use instead of the URDF's [lower, upper]. Listed
+# upper limit first, a joint's channel runs the other way: SDK 100 is its URDF upper limit and 0 its
+# lower. The two thumb-base channels and the four side-swings run that way (100 toward the index
+# finger, perpendicular to the palm, away from the thumb); the same limits on both hands. Such a
+# pair is not ordered: clamp the SDK value to 0-100 before converting, never an angle to the pair.
 clip_overrides:
   "{S}h_thumb_cmc_roll": [0.79445039, 0.00126888]
   "{S}h_thumb_cmc_yaw": [1.96448434, 0.0018952]
