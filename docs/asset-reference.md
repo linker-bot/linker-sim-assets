@@ -481,7 +481,7 @@ assembly ([Versions](#versions)).
 
 Meshes: one `.obj` per link, `meshes/visual/<link>_vis.obj`, with an `.mtl` and one
 `<folder>_palette.png` per part or robot. A link in two materials has a second one,
-`meshes/visual/<link>_<material>_vis.obj` (the L30 hands' bases and palms: `_grey`; the O30: `_satin`,
+`meshes/visual/<link>_<material>_vis.obj` (the L30 hands' bases and palms: `_grey`; the O30: `_shell`, `_satin`,
 `_metal`, and `_bellows` for the thumb's bellows). Colours are texture coordinates into the palette, so URDF tools and
 MuJoCo show the same colours. The palette is named after its folder so that tools which gather
 textures into one folder (USD converters) keep the palettes apart. Collision meshes are

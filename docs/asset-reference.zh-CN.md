@@ -416,7 +416,7 @@ CI 在 MuJoCo 3.17.0 和 4.0.1 上运行测试，并构建、安装 `linker-lw-v
 
 网格：每个连杆一个 `.obj`，即 `meshes/visual/<link>_vis.obj`，配一个 `.mtl`；每个部件或机器人一张
 `<folder>_palette.png`。使用两种材质的连杆另有一个 `meshes/visual/<link>_<material>_vis.obj`（L30 左右手的底座和
-手掌：`_grey`；O30：`_satin`、`_metal`，以及拇指波纹护套的 `_bellows`）。颜色是指向调色板的纹理坐标，因此 URDF 工具和 MuJoCo 显示相同的颜色。调色板以其所在
+手掌：`_grey`；O30：`_shell`、`_satin`、`_metal`，以及拇指波纹护套的 `_bellows`）。颜色是指向调色板的纹理坐标，因此 URDF 工具和 MuJoCo 显示相同的颜色。调色板以其所在
 目录命名，这样把纹理收集到同一目录的工具（如 USD 转换器）不会让不同的调色板互相覆盖。碰撞网格为
 `meshes/collision/<link>_col.obj`。不使用 STL、glTF 或其他格式。
 

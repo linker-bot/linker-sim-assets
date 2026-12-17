@@ -28,6 +28,7 @@
     <mesh name="rh_hand_base_link_metal_vis" file="meshes/visual/rh_hand_base_link_metal_vis.obj" />
     <mesh name="rh_hand_base_link_satin_vis" file="meshes/visual/rh_hand_base_link_satin_vis.obj" />
     <mesh name="rh_hand_base_link_vis" file="meshes/visual/rh_hand_base_link_vis.obj" />
+    <mesh name="rh_hand_base_link_shell_vis" file="meshes/visual/rh_hand_base_link_shell_vis.obj" />
     <mesh name="rh_thumb_metacarpals_base1_0_col" file="meshes/collision/rh_thumb_metacarpals_base1_0_col.obj" />
     <mesh name="rh_thumb_metacarpals_base1_1_col" file="meshes/collision/rh_thumb_metacarpals_base1_1_col.obj" />
     <mesh name="rh_thumb_metacarpals_base1_metal_vis" file="meshes/visual/rh_thumb_metacarpals_base1_metal_vis.obj" />
@@ -45,6 +46,7 @@
     <mesh name="rh_thumb_distal_1_col" file="meshes/collision/rh_thumb_distal_1_col.obj" />
     <mesh name="rh_thumb_distal_metal_vis" file="meshes/visual/rh_thumb_distal_metal_vis.obj" />
     <mesh name="rh_thumb_distal_vis" file="meshes/visual/rh_thumb_distal_vis.obj" />
+    <mesh name="rh_thumb_distal_shell_vis" file="meshes/visual/rh_thumb_distal_shell_vis.obj" />
     <mesh name="rh_index_metacarpals_0_col" file="meshes/collision/rh_index_metacarpals_0_col.obj" />
     <mesh name="rh_index_metacarpals_1_col" file="meshes/collision/rh_index_metacarpals_1_col.obj" />
     <mesh name="rh_index_metacarpals_metal_vis" file="meshes/visual/rh_index_metacarpals_metal_vis.obj" />
@@ -53,16 +55,19 @@
     <mesh name="rh_index_proximal_2_col" file="meshes/collision/rh_index_proximal_2_col.obj" />
     <mesh name="rh_index_proximal_metal_vis" file="meshes/visual/rh_index_proximal_metal_vis.obj" />
     <mesh name="rh_index_proximal_vis" file="meshes/visual/rh_index_proximal_vis.obj" />
+    <mesh name="rh_index_proximal_shell_vis" file="meshes/visual/rh_index_proximal_shell_vis.obj" />
     <mesh name="rh_index_middle_0_col" file="meshes/collision/rh_index_middle_0_col.obj" />
     <mesh name="rh_index_middle_1_col" file="meshes/collision/rh_index_middle_1_col.obj" />
     <mesh name="rh_index_middle_2_col" file="meshes/collision/rh_index_middle_2_col.obj" />
     <mesh name="rh_index_middle_metal_vis" file="meshes/visual/rh_index_middle_metal_vis.obj" />
     <mesh name="rh_index_middle_vis" file="meshes/visual/rh_index_middle_vis.obj" />
+    <mesh name="rh_index_middle_shell_vis" file="meshes/visual/rh_index_middle_shell_vis.obj" />
     <mesh name="rh_index_distal_0_col" file="meshes/collision/rh_index_distal_0_col.obj" />
     <mesh name="rh_index_distal_1_col" file="meshes/collision/rh_index_distal_1_col.obj" />
     <mesh name="rh_index_distal_2_col" file="meshes/collision/rh_index_distal_2_col.obj" />
     <mesh name="rh_index_distal_metal_vis" file="meshes/visual/rh_index_distal_metal_vis.obj" />
     <mesh name="rh_index_distal_vis" file="meshes/visual/rh_index_distal_vis.obj" />
+    <mesh name="rh_index_distal_shell_vis" file="meshes/visual/rh_index_distal_shell_vis.obj" />
     <mesh name="rh_middle_metacarpals_0_col" file="meshes/collision/rh_middle_metacarpals_0_col.obj" />
     <mesh name="rh_middle_metacarpals_1_col" file="meshes/collision/rh_middle_metacarpals_1_col.obj" />
     <mesh name="rh_middle_metacarpals_metal_vis" file="meshes/visual/rh_middle_metacarpals_metal_vis.obj" />
@@ -71,16 +76,19 @@
     <mesh name="rh_middle_proximal_2_col" file="meshes/collision/rh_middle_proximal_2_col.obj" />
     <mesh name="rh_middle_proximal_metal_vis" file="meshes/visual/rh_middle_proximal_metal_vis.obj" />
     <mesh name="rh_middle_proximal_vis" file="meshes/visual/rh_middle_proximal_vis.obj" />
+    <mesh name="rh_middle_proximal_shell_vis" file="meshes/visual/rh_middle_proximal_shell_vis.obj" />
     <mesh name="rh_middle_middle_0_col" file="meshes/collision/rh_middle_middle_0_col.obj" />
     <mesh name="rh_middle_middle_1_col" file="meshes/collision/rh_middle_middle_1_col.obj" />
     <mesh name="rh_middle_middle_2_col" file="meshes/collision/rh_middle_middle_2_col.obj" />
     <mesh name="rh_middle_middle_metal_vis" file="meshes/visual/rh_middle_middle_metal_vis.obj" />
     <mesh name="rh_middle_middle_vis" file="meshes/visual/rh_middle_middle_vis.obj" />
+    <mesh name="rh_middle_middle_shell_vis" file="meshes/visual/rh_middle_middle_shell_vis.obj" />
     <mesh name="rh_middle_distal_0_col" file="meshes/collision/rh_middle_distal_0_col.obj" />
     <mesh name="rh_middle_distal_1_col" file="meshes/collision/rh_middle_distal_1_col.obj" />
     <mesh name="rh_middle_distal_2_col" file="meshes/collision/rh_middle_distal_2_col.obj" />
     <mesh name="rh_middle_distal_metal_vis" file="meshes/visual/rh_middle_distal_metal_vis.obj" />
     <mesh name="rh_middle_distal_vis" file="meshes/visual/rh_middle_distal_vis.obj" />
+    <mesh name="rh_middle_distal_shell_vis" file="meshes/visual/rh_middle_distal_shell_vis.obj" />
     <mesh name="rh_ring_metacarpals_0_col" file="meshes/collision/rh_ring_metacarpals_0_col.obj" />
     <mesh name="rh_ring_metacarpals_1_col" file="meshes/collision/rh_ring_metacarpals_1_col.obj" />
     <mesh name="rh_ring_metacarpals_metal_vis" file="meshes/visual/rh_ring_metacarpals_metal_vis.obj" />
@@ -89,16 +97,19 @@
     <mesh name="rh_ring_proximal_2_col" file="meshes/collision/rh_ring_proximal_2_col.obj" />
     <mesh name="rh_ring_proximal_metal_vis" file="meshes/visual/rh_ring_proximal_metal_vis.obj" />
     <mesh name="rh_ring_proximal_vis" file="meshes/visual/rh_ring_proximal_vis.obj" />
+    <mesh name="rh_ring_proximal_shell_vis" file="meshes/visual/rh_ring_proximal_shell_vis.obj" />
     <mesh name="rh_ring_middle_0_col" file="meshes/collision/rh_ring_middle_0_col.obj" />
     <mesh name="rh_ring_middle_1_col" file="meshes/collision/rh_ring_middle_1_col.obj" />
     <mesh name="rh_ring_middle_2_col" file="meshes/collision/rh_ring_middle_2_col.obj" />
     <mesh name="rh_ring_middle_metal_vis" file="meshes/visual/rh_ring_middle_metal_vis.obj" />
     <mesh name="rh_ring_middle_vis" file="meshes/visual/rh_ring_middle_vis.obj" />
+    <mesh name="rh_ring_middle_shell_vis" file="meshes/visual/rh_ring_middle_shell_vis.obj" />
     <mesh name="rh_ring_distal_0_col" file="meshes/collision/rh_ring_distal_0_col.obj" />
     <mesh name="rh_ring_distal_1_col" file="meshes/collision/rh_ring_distal_1_col.obj" />
     <mesh name="rh_ring_distal_2_col" file="meshes/collision/rh_ring_distal_2_col.obj" />
     <mesh name="rh_ring_distal_metal_vis" file="meshes/visual/rh_ring_distal_metal_vis.obj" />
     <mesh name="rh_ring_distal_vis" file="meshes/visual/rh_ring_distal_vis.obj" />
+    <mesh name="rh_ring_distal_shell_vis" file="meshes/visual/rh_ring_distal_shell_vis.obj" />
     <mesh name="rh_pinky_metacarpals_0_col" file="meshes/collision/rh_pinky_metacarpals_0_col.obj" />
     <mesh name="rh_pinky_metacarpals_1_col" file="meshes/collision/rh_pinky_metacarpals_1_col.obj" />
     <mesh name="rh_pinky_metacarpals_metal_vis" file="meshes/visual/rh_pinky_metacarpals_metal_vis.obj" />
@@ -107,21 +118,25 @@
     <mesh name="rh_pinky_proximal_2_col" file="meshes/collision/rh_pinky_proximal_2_col.obj" />
     <mesh name="rh_pinky_proximal_metal_vis" file="meshes/visual/rh_pinky_proximal_metal_vis.obj" />
     <mesh name="rh_pinky_proximal_vis" file="meshes/visual/rh_pinky_proximal_vis.obj" />
+    <mesh name="rh_pinky_proximal_shell_vis" file="meshes/visual/rh_pinky_proximal_shell_vis.obj" />
     <mesh name="rh_pinky_middle_0_col" file="meshes/collision/rh_pinky_middle_0_col.obj" />
     <mesh name="rh_pinky_middle_1_col" file="meshes/collision/rh_pinky_middle_1_col.obj" />
     <mesh name="rh_pinky_middle_2_col" file="meshes/collision/rh_pinky_middle_2_col.obj" />
     <mesh name="rh_pinky_middle_metal_vis" file="meshes/visual/rh_pinky_middle_metal_vis.obj" />
     <mesh name="rh_pinky_middle_vis" file="meshes/visual/rh_pinky_middle_vis.obj" />
+    <mesh name="rh_pinky_middle_shell_vis" file="meshes/visual/rh_pinky_middle_shell_vis.obj" />
     <mesh name="rh_pinky_distal_0_col" file="meshes/collision/rh_pinky_distal_0_col.obj" />
     <mesh name="rh_pinky_distal_1_col" file="meshes/collision/rh_pinky_distal_1_col.obj" />
     <mesh name="rh_pinky_distal_2_col" file="meshes/collision/rh_pinky_distal_2_col.obj" />
     <mesh name="rh_pinky_distal_metal_vis" file="meshes/visual/rh_pinky_distal_metal_vis.obj" />
     <mesh name="rh_pinky_distal_vis" file="meshes/visual/rh_pinky_distal_vis.obj" />
+    <mesh name="rh_pinky_distal_shell_vis" file="meshes/visual/rh_pinky_distal_shell_vis.obj" />
     <texture name="o30_palette" type="2d" file="meshes/visual/o30_palette.png" />
     <material name="rh_hand_base_link_bellows" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
     <material name="rh_hand_base_link_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_hand_base_link_satin" texture="o30_palette" specular="0.46" shininess="0.39" metallic="0.6" roughness="0.43" />
     <material name="rh_hand_base_link" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="rh_hand_base_link_shell" texture="o30_palette" metallic="0.68" roughness="0.52" specular="0.4" shininess="0.48" />
     <material name="rh_thumb_metacarpals_base1_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_thumb_metacarpals_base2_bellows" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
     <material name="rh_thumb_metacarpals_base2_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
@@ -130,34 +145,47 @@
     <material name="rh_thumb_proximal" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
     <material name="rh_thumb_distal_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_thumb_distal" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="rh_thumb_distal_shell" texture="o30_palette" metallic="0.68" roughness="0.52" specular="0.4" shininess="0.48" />
     <material name="rh_index_metacarpals_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_index_proximal_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_index_proximal" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="rh_index_proximal_shell" texture="o30_palette" metallic="0.68" roughness="0.52" specular="0.4" shininess="0.48" />
     <material name="rh_index_middle_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_index_middle" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="rh_index_middle_shell" texture="o30_palette" metallic="0.68" roughness="0.52" specular="0.4" shininess="0.48" />
     <material name="rh_index_distal_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_index_distal" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="rh_index_distal_shell" texture="o30_palette" metallic="0.68" roughness="0.52" specular="0.4" shininess="0.48" />
     <material name="rh_middle_metacarpals_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_middle_proximal_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_middle_proximal" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="rh_middle_proximal_shell" texture="o30_palette" metallic="0.68" roughness="0.52" specular="0.4" shininess="0.48" />
     <material name="rh_middle_middle_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_middle_middle" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="rh_middle_middle_shell" texture="o30_palette" metallic="0.68" roughness="0.52" specular="0.4" shininess="0.48" />
     <material name="rh_middle_distal_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_middle_distal" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="rh_middle_distal_shell" texture="o30_palette" metallic="0.68" roughness="0.52" specular="0.4" shininess="0.48" />
     <material name="rh_ring_metacarpals_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_ring_proximal_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_ring_proximal" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="rh_ring_proximal_shell" texture="o30_palette" metallic="0.68" roughness="0.52" specular="0.4" shininess="0.48" />
     <material name="rh_ring_middle_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_ring_middle" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="rh_ring_middle_shell" texture="o30_palette" metallic="0.68" roughness="0.52" specular="0.4" shininess="0.48" />
     <material name="rh_ring_distal_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_ring_distal" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="rh_ring_distal_shell" texture="o30_palette" metallic="0.68" roughness="0.52" specular="0.4" shininess="0.48" />
     <material name="rh_pinky_metacarpals_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_pinky_proximal_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_pinky_proximal" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="rh_pinky_proximal_shell" texture="o30_palette" metallic="0.68" roughness="0.52" specular="0.4" shininess="0.48" />
     <material name="rh_pinky_middle_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_pinky_middle" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="rh_pinky_middle_shell" texture="o30_palette" metallic="0.68" roughness="0.52" specular="0.4" shininess="0.48" />
     <material name="rh_pinky_distal_metal" texture="o30_palette" specular="0.78" shininess="0.68" metallic="0.82" roughness="0.24" />
     <material name="rh_pinky_distal" texture="o30_palette" specular="0.08" shininess="0.16" metallic="0" roughness="0.85" />
+    <material name="rh_pinky_distal_shell" texture="o30_palette" metallic="0.68" roughness="0.52" specular="0.4" shininess="0.48" />
   </asset>
   <worldbody>
     <body name="rh_hand_base_link" gravcomp="1">
@@ -174,6 +202,7 @@
       <geom class="hand_linkerhand_o30_visual" mesh="rh_hand_base_link_metal_vis" material="rh_hand_base_link_metal" />
       <geom class="hand_linkerhand_o30_visual" mesh="rh_hand_base_link_satin_vis" material="rh_hand_base_link_satin" />
       <geom class="hand_linkerhand_o30_visual" mesh="rh_hand_base_link_vis" material="rh_hand_base_link" />
+      <geom class="hand_linkerhand_o30_visual" mesh="rh_hand_base_link_shell_vis" material="rh_hand_base_link_shell" />
       <site name="wrist_mount" pos="0 0 0" />
       <body name="rh_thumb_metacarpals_base1" pos="0.018257 0.012998 0.024272" quat="0.9983202868095177 -0.057936214447980916 0 0" gravcomp="1">
         <inertial pos="-0.010272 0.0067045 -0.0024297" mass="0.0192" fullinertia="1.244251e-06 1.326554e-06 1.800356e-06 -2.106703e-07 -1.332636e-07 -2.082528e-07" />
@@ -204,6 +233,7 @@
               <geom class="hand_linkerhand_o30_collision" mesh="rh_thumb_distal_1_col" />
               <geom class="hand_linkerhand_o30_visual" mesh="rh_thumb_distal_metal_vis" material="rh_thumb_distal_metal" />
               <geom class="hand_linkerhand_o30_visual" mesh="rh_thumb_distal_vis" material="rh_thumb_distal" />
+              <geom class="hand_linkerhand_o30_visual" mesh="rh_thumb_distal_shell_vis" material="rh_thumb_distal_shell" />
             </body>
           </body>
         </body>
@@ -222,6 +252,7 @@
           <geom class="hand_linkerhand_o30_collision" mesh="rh_index_proximal_2_col" />
           <geom class="hand_linkerhand_o30_visual" mesh="rh_index_proximal_metal_vis" material="rh_index_proximal_metal" />
           <geom class="hand_linkerhand_o30_visual" mesh="rh_index_proximal_vis" material="rh_index_proximal" />
+          <geom class="hand_linkerhand_o30_visual" mesh="rh_index_proximal_shell_vis" material="rh_index_proximal_shell" />
           <body name="rh_index_middle" pos="0 0 0.039699" quat="0.9999807447986345 0 0.006205645169377441 0" gravcomp="1">
             <inertial pos="-0.002766 3.0161e-07 0.014373" mass="0.0121" fullinertia="1.302656e-06 1.431171e-06 7.567562e-07 3.53146e-11 4.449369e-08 5.348588e-11" />
             <joint name="rh_index_pip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.253789" range="0.00167878 1.58533255" actuatorfrcrange="-19.2 19.2" />
@@ -230,6 +261,7 @@
             <geom class="hand_linkerhand_o30_collision" mesh="rh_index_middle_2_col" />
             <geom class="hand_linkerhand_o30_visual" mesh="rh_index_middle_metal_vis" material="rh_index_middle_metal" />
             <geom class="hand_linkerhand_o30_visual" mesh="rh_index_middle_vis" material="rh_index_middle" />
+            <geom class="hand_linkerhand_o30_visual" mesh="rh_index_middle_shell_vis" material="rh_index_middle_shell" />
             <body name="rh_index_distal" pos="0 0 0.0375" quat="0.9999910949691967 0 -0.004220187472988899 0" gravcomp="1">
               <inertial pos="-0.0035378 3.3618e-06 0.012017" mass="0.0073" fullinertia="4.914002e-07 4.175109e-07 2.008997e-07 -1.90659e-11 3.020275e-08 -4.123189e-11" />
               <joint name="rh_index_dip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.070806" range="-0.00072447 1.62792954" actuatorfrcrange="-5.4 5.4" />
@@ -238,6 +270,7 @@
               <geom class="hand_linkerhand_o30_collision" mesh="rh_index_distal_2_col" />
               <geom class="hand_linkerhand_o30_visual" mesh="rh_index_distal_metal_vis" material="rh_index_distal_metal" />
               <geom class="hand_linkerhand_o30_visual" mesh="rh_index_distal_vis" material="rh_index_distal" />
+              <geom class="hand_linkerhand_o30_visual" mesh="rh_index_distal_shell_vis" material="rh_index_distal_shell" />
             </body>
           </body>
         </body>
@@ -256,6 +289,7 @@
           <geom class="hand_linkerhand_o30_collision" mesh="rh_middle_proximal_2_col" />
           <geom class="hand_linkerhand_o30_visual" mesh="rh_middle_proximal_metal_vis" material="rh_middle_proximal_metal" />
           <geom class="hand_linkerhand_o30_visual" mesh="rh_middle_proximal_vis" material="rh_middle_proximal" />
+          <geom class="hand_linkerhand_o30_visual" mesh="rh_middle_proximal_shell_vis" material="rh_middle_proximal_shell" />
           <body name="rh_middle_middle" pos="0 0 0.039699" quat="0.999951700486117 0 0.009828361761911078 0" gravcomp="1">
             <inertial pos="-0.002766 3.0161e-07 0.014373" mass="0.0121" fullinertia="1.302656e-06 1.431171e-06 7.567562e-07 3.53146e-11 4.449369e-08 5.348588e-11" />
             <joint name="rh_middle_pip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.253504" range="0 1.58389258" actuatorfrcrange="-19.2 19.2" />
@@ -264,6 +298,7 @@
             <geom class="hand_linkerhand_o30_collision" mesh="rh_middle_middle_2_col" />
             <geom class="hand_linkerhand_o30_visual" mesh="rh_middle_middle_metal_vis" material="rh_middle_middle_metal" />
             <geom class="hand_linkerhand_o30_visual" mesh="rh_middle_middle_vis" material="rh_middle_middle" />
+            <geom class="hand_linkerhand_o30_visual" mesh="rh_middle_middle_shell_vis" material="rh_middle_middle_shell" />
             <body name="rh_middle_distal" pos="0 0 0.0375" quat="0.9999996469605802 0 -0.0008402849011154214 0" gravcomp="1">
               <inertial pos="-0.0035378 3.3618e-06 0.012017" mass="0.0073" fullinertia="4.914002e-07 4.175109e-07 2.008997e-07 -1.90659e-11 3.020275e-08 -4.123189e-11" />
               <joint name="rh_middle_dip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.069512" range="0 1.63906115" actuatorfrcrange="-5.4 5.4" />
@@ -272,6 +307,7 @@
               <geom class="hand_linkerhand_o30_collision" mesh="rh_middle_distal_2_col" />
               <geom class="hand_linkerhand_o30_visual" mesh="rh_middle_distal_metal_vis" material="rh_middle_distal_metal" />
               <geom class="hand_linkerhand_o30_visual" mesh="rh_middle_distal_vis" material="rh_middle_distal" />
+              <geom class="hand_linkerhand_o30_visual" mesh="rh_middle_distal_shell_vis" material="rh_middle_distal_shell" />
             </body>
           </body>
         </body>
@@ -290,6 +326,7 @@
           <geom class="hand_linkerhand_o30_collision" mesh="rh_ring_proximal_2_col" />
           <geom class="hand_linkerhand_o30_visual" mesh="rh_ring_proximal_metal_vis" material="rh_ring_proximal_metal" />
           <geom class="hand_linkerhand_o30_visual" mesh="rh_ring_proximal_vis" material="rh_ring_proximal" />
+          <geom class="hand_linkerhand_o30_visual" mesh="rh_ring_proximal_shell_vis" material="rh_ring_proximal_shell" />
           <body name="rh_ring_middle" pos="0 0 0.039699" quat="0.9998896850837585 0 0.014853203799253945 0" gravcomp="1">
             <inertial pos="-0.002766 3.0161e-07 0.014373" mass="0.0121" fullinertia="1.302656e-06 1.431171e-06 7.567562e-07 3.53146e-11 4.449369e-08 5.348588e-11" />
             <joint name="rh_ring_pip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.253984" range="0 1.57732871" actuatorfrcrange="-19.2 19.2" />
@@ -298,6 +335,7 @@
             <geom class="hand_linkerhand_o30_collision" mesh="rh_ring_middle_2_col" />
             <geom class="hand_linkerhand_o30_visual" mesh="rh_ring_middle_metal_vis" material="rh_ring_middle_metal" />
             <geom class="hand_linkerhand_o30_visual" mesh="rh_ring_middle_vis" material="rh_ring_middle" />
+            <geom class="hand_linkerhand_o30_visual" mesh="rh_ring_middle_shell_vis" material="rh_ring_middle_shell" />
             <body name="rh_ring_distal" pos="0 0 0.0375" quat="0.9999994604161642 0 0.0010388298131547014 0" gravcomp="1">
               <inertial pos="-0.0035378 3.3618e-06 0.012017" mass="0.0073" fullinertia="4.914002e-07 4.175109e-07 2.008997e-07 -1.90659e-11 3.020275e-08 -4.123189e-11" />
               <joint name="rh_ring_dip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.068768" range="0.00132728 1.60837673" actuatorfrcrange="-5.4 5.4" />
@@ -306,6 +344,7 @@
               <geom class="hand_linkerhand_o30_collision" mesh="rh_ring_distal_2_col" />
               <geom class="hand_linkerhand_o30_visual" mesh="rh_ring_distal_metal_vis" material="rh_ring_distal_metal" />
               <geom class="hand_linkerhand_o30_visual" mesh="rh_ring_distal_vis" material="rh_ring_distal" />
+              <geom class="hand_linkerhand_o30_visual" mesh="rh_ring_distal_shell_vis" material="rh_ring_distal_shell" />
             </body>
           </body>
         </body>
@@ -324,6 +363,7 @@
           <geom class="hand_linkerhand_o30_collision" mesh="rh_pinky_proximal_2_col" />
           <geom class="hand_linkerhand_o30_visual" mesh="rh_pinky_proximal_metal_vis" material="rh_pinky_proximal_metal" />
           <geom class="hand_linkerhand_o30_visual" mesh="rh_pinky_proximal_vis" material="rh_pinky_proximal" />
+          <geom class="hand_linkerhand_o30_visual" mesh="rh_pinky_proximal_shell_vis" material="rh_pinky_proximal_shell" />
           <body name="rh_pinky_middle" pos="0 0 0.039699" quat="0.9999503096818014 0 0.009968859878111538 0" gravcomp="1">
             <inertial pos="-0.002766 3.0161e-07 0.014373" mass="0.0121" fullinertia="1.302656e-06 1.431171e-06 7.567562e-07 3.53146e-11 4.449369e-08 5.348588e-11" />
             <joint name="rh_pinky_pip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.251696" range="0.00326422 1.54286376" actuatorfrcrange="-19.2 19.2" />
@@ -332,6 +372,7 @@
             <geom class="hand_linkerhand_o30_collision" mesh="rh_pinky_middle_2_col" />
             <geom class="hand_linkerhand_o30_visual" mesh="rh_pinky_middle_metal_vis" material="rh_pinky_middle_metal" />
             <geom class="hand_linkerhand_o30_visual" mesh="rh_pinky_middle_vis" material="rh_pinky_middle" />
+            <geom class="hand_linkerhand_o30_visual" mesh="rh_pinky_middle_shell_vis" material="rh_pinky_middle_shell" />
             <body name="rh_pinky_distal" pos="0 0 0.0375" quat="0.9999871606800838 0 -0.005067393312593992 0" gravcomp="1">
               <inertial pos="-0.0035378 3.3618e-06 0.012017" mass="0.0073" fullinertia="4.914002e-07 4.175109e-07 2.008997e-07 -1.90659e-11 3.020275e-08 -4.123189e-11" />
               <joint name="rh_pinky_dip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.06826" range="-0.0042744 1.59803728" actuatorfrcrange="-5.4 5.4" />
@@ -340,6 +381,7 @@
               <geom class="hand_linkerhand_o30_collision" mesh="rh_pinky_distal_2_col" />
               <geom class="hand_linkerhand_o30_visual" mesh="rh_pinky_distal_metal_vis" material="rh_pinky_distal_metal" />
               <geom class="hand_linkerhand_o30_visual" mesh="rh_pinky_distal_vis" material="rh_pinky_distal" />
+              <geom class="hand_linkerhand_o30_visual" mesh="rh_pinky_distal_shell_vis" material="rh_pinky_distal_shell" />
             </body>
           </body>
         </body>

@@ -33,7 +33,8 @@ the whole placement region, 95.32 % and 80.81 %.
   bodies, inertials, joints and ranges as delivered; the right is the left mirrored and equals the
   delivered right. 20 joints, all driven through self-locking gears (`motor.yaml`, `geared-shaft-v2`):
   torque budgets from the manual's fingertip forces, speed limits from the delivery's URDF, the
-  transmission scaled per joint. Coloured after the product renders, the thumb's bellows included;
+  transmission scaled per joint. Coloured as the real hand looks: brushed-silver shells (their own
+  metallic material, `_shell`), matte grey pads, silver joints, the thumb's bellows included;
   61 convex collision pieces per hand. `sdk_channels.yaml` from the SDK's O30 profile (`linkerbot-hand`
   1.0.1), checked against the hand's kinematics: thumb rotation is `cmc_roll`, thumb roll `cmc_yaw`, and
   these two and the four side-swings run from the joint's lower limit at SDK 0 to its upper at 100, the

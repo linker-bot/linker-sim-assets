@@ -1,0 +1,6 @@
+newmtl rh_thumb_distal_shell
+Kd 1 1 1
+Ks 0 0 0
+map_Kd o30_palette.png
+Pm 0.68
+Pr 0.52

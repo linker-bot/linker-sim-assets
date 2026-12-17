@@ -75,6 +75,7 @@
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_hand_base_link_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_hand_base_link_satin_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_hand_base_link_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_hand_base_link_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_hand_base_link_fixed" type="fixed"><parent link="left/flange_flange_link"/><child link="left/hand_lh_hand_base_link"/><origin xyz="0 0 0.0205" rpy="0 0 3.141592654"/></joint>
   <link name="left/hand_lh_thumb_metacarpals_base1">
@@ -108,6 +109,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_thumb_distal_1_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_thumb_distal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_thumb_distal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_thumb_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_thumb_ip" type="revolute"><parent link="left/hand_lh_thumb_proximal"/><child link="left/hand_lh_thumb_distal"/><origin xyz="-5.4165e-05 0.0014839 0.046548" rpy="-0.04450244 0 0"/><axis xyz="-1 0 0"/><limit lower="0.00031067" upper="1.66227241" effort="8.4" velocity="2.739731"/><dynamics damping="0.1022" friction="0"/></joint>
   <link name="left/hand_lh_index_metacarpals">
@@ -124,6 +126,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_index_proximal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_index_proximal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_index_proximal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_index_proximal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_index_mcp_pitch" type="revolute"><parent link="left/hand_lh_index_metacarpals"/><child link="left/hand_lh_index_proximal"/><origin xyz="-0.0047541 -0.00059586 0.016251" rpy="0 0.02824244 0"/><axis xyz="0 1 0"/><limit lower="0.00039626" upper="1.56008906" effort="33.6" velocity="2.530481"/><dynamics damping="0.442604" friction="0"/></joint>
   <link name="left/hand_lh_index_middle">
@@ -133,6 +136,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_index_middle_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_index_middle_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_index_middle_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_index_middle_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_index_pip" type="revolute"><parent link="left/hand_lh_index_proximal"/><child link="left/hand_lh_index_middle"/><origin xyz="0 0 0.039699" rpy="0 0.01241137 0"/><axis xyz="0 1 0"/><limit lower="0.00167878" upper="1.58533255" effort="19.2" velocity="2.521783"/><dynamics damping="0.253789" friction="0"/></joint>
   <link name="left/hand_lh_index_distal">
@@ -142,6 +146,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_index_distal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_index_distal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_index_distal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_index_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_index_dip" type="revolute"><parent link="left/hand_lh_index_middle"/><child link="left/hand_lh_index_distal"/><origin xyz="0 0 0.0375" rpy="0 -0.0084404 0"/><axis xyz="0 1 0"/><limit lower="-0.00072447" upper="1.62792954" effort="5.4" velocity="2.542153"/><dynamics damping="0.070806" friction="0"/></joint>
   <link name="left/hand_lh_middle_metacarpals">
@@ -158,6 +163,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_middle_proximal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_middle_proximal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_middle_proximal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_middle_proximal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_middle_mcp_pitch" type="revolute"><parent link="left/hand_lh_middle_metacarpals"/><child link="left/hand_lh_middle_proximal"/><origin xyz="-0.0047541 -0.00059586 0.016251" rpy="0 0.03292578 0"/><axis xyz="0 1 0"/><limit lower="-0.00248678" upper="1.54050545" effort="33.6" velocity="2.513847"/><dynamics damping="0.445532" friction="0"/></joint>
   <link name="left/hand_lh_middle_middle">
@@ -167,6 +173,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_middle_middle_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_middle_middle_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_middle_middle_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_middle_middle_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_middle_pip" type="revolute"><parent link="left/hand_lh_middle_proximal"/><child link="left/hand_lh_middle_middle"/><origin xyz="0 0 0.039699" rpy="0 0.01965704 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.58389258" effort="19.2" velocity="2.524619"/><dynamics damping="0.253504" friction="0"/></joint>
   <link name="left/hand_lh_middle_distal">
@@ -176,6 +183,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_middle_distal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_middle_distal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_middle_distal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_middle_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_middle_dip" type="revolute"><parent link="left/hand_lh_middle_middle"/><child link="left/hand_lh_middle_distal"/><origin xyz="0 0 0.0375" rpy="0 -0.00168057 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.63906115" effort="5.4" velocity="2.589495"/><dynamics damping="0.069512" friction="0"/></joint>
   <link name="left/hand_lh_ring_metacarpals">
@@ -192,6 +200,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_ring_proximal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_ring_proximal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_ring_proximal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_ring_proximal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_ring_mcp_pitch" type="revolute"><parent link="left/hand_lh_ring_metacarpals"/><child link="left/hand_lh_ring_proximal"/><origin xyz="-0.0047541 -0.00059586 0.016251" rpy="0 0.01772679 0"/><axis xyz="0 1 0"/><limit lower="0.00041927" upper="1.57489012" effort="33.6" velocity="2.503947"/><dynamics damping="0.447294" friction="0"/></joint>
   <link name="left/hand_lh_ring_middle">
@@ -201,6 +210,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_ring_middle_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_ring_middle_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_ring_middle_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_ring_middle_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_ring_pip" type="revolute"><parent link="left/hand_lh_ring_proximal"/><child link="left/hand_lh_ring_middle"/><origin xyz="0 0 0.039699" rpy="0 0.0297075 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.57732871" effort="19.2" velocity="2.519847"/><dynamics damping="0.253984" friction="0"/></joint>
   <link name="left/hand_lh_ring_distal">
@@ -210,6 +220,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_ring_distal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_ring_distal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_ring_distal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_ring_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_ring_dip" type="revolute"><parent link="left/hand_lh_ring_middle"/><child link="left/hand_lh_ring_distal"/><origin xyz="0 0 0.0375" rpy="0 0.00207766 0"/><axis xyz="0 1 0"/><limit lower="0.00132728" upper="1.60837673" effort="5.4" velocity="2.617503"/><dynamics damping="0.068768" friction="0"/></joint>
   <link name="left/hand_lh_pinky_metacarpals">
@@ -226,6 +237,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_pinky_proximal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_pinky_proximal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_pinky_proximal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_pinky_proximal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_pinky_mcp_pitch" type="revolute"><parent link="left/hand_lh_pinky_metacarpals"/><child link="left/hand_lh_pinky_proximal"/><origin xyz="-0.0047541 -0.00059586 0.016251" rpy="0 0.01883944 0"/><axis xyz="0 1 0"/><limit lower="0.00319559" upper="1.57534534" effort="33.6" velocity="2.540655"/><dynamics damping="0.440831" friction="0"/></joint>
   <link name="left/hand_lh_pinky_middle">
@@ -235,6 +247,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_pinky_middle_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_pinky_middle_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_pinky_middle_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_pinky_middle_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_pinky_pip" type="revolute"><parent link="left/hand_lh_pinky_proximal"/><child link="left/hand_lh_pinky_middle"/><origin xyz="0 0 0.039699" rpy="0 0.01993805 0"/><axis xyz="0 1 0"/><limit lower="0.00326422" upper="1.54286376" effort="19.2" velocity="2.542753"/><dynamics damping="0.251696" friction="0"/></joint>
   <link name="left/hand_lh_pinky_distal">
@@ -244,6 +257,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_pinky_distal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_pinky_distal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_pinky_distal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_pinky_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_pinky_dip" type="revolute"><parent link="left/hand_lh_pinky_middle"/><child link="left/hand_lh_pinky_distal"/><origin xyz="0 0 0.0375" rpy="0 -0.01013483 0"/><axis xyz="0 1 0"/><limit lower="-0.0042744" upper="1.59803728" effort="5.4" velocity="2.636975"/><dynamics damping="0.06826" friction="0"/></joint>
   <link name="left/bracket_bracket_link">
@@ -354,6 +368,7 @@
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_hand_base_link_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_hand_base_link_satin_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_hand_base_link_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_hand_base_link_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_hand_base_link_fixed" type="fixed"><parent link="right/flange_flange_link"/><child link="right/hand_rh_hand_base_link"/><origin xyz="0 0 0.0205" rpy="0 0 3.141592654"/></joint>
   <link name="right/hand_rh_thumb_metacarpals_base1">
@@ -387,6 +402,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_thumb_distal_1_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_thumb_distal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_thumb_distal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_thumb_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_thumb_ip" type="revolute"><parent link="right/hand_rh_thumb_proximal"/><child link="right/hand_rh_thumb_distal"/><origin xyz="-5.4165e-05 -0.0014839 0.046548" rpy="0.04450244 0 0"/><axis xyz="1 0 0"/><limit lower="0.00031067" upper="1.66227241" effort="8.4" velocity="2.739731"/><dynamics damping="0.1022" friction="0"/></joint>
   <link name="right/hand_rh_index_metacarpals">
@@ -403,6 +419,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_index_proximal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_index_proximal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_index_proximal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_index_proximal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_index_mcp_pitch" type="revolute"><parent link="right/hand_rh_index_metacarpals"/><child link="right/hand_rh_index_proximal"/><origin xyz="-0.0047541 0.00059586 0.016251" rpy="0 0.02824244 0"/><axis xyz="0 1 0"/><limit lower="0.00039626" upper="1.56008906" effort="33.6" velocity="2.530481"/><dynamics damping="0.442604" friction="0"/></joint>
   <link name="right/hand_rh_index_middle">
@@ -412,6 +429,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_index_middle_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_index_middle_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_index_middle_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_index_middle_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_index_pip" type="revolute"><parent link="right/hand_rh_index_proximal"/><child link="right/hand_rh_index_middle"/><origin xyz="0 0 0.039699" rpy="0 0.01241137 0"/><axis xyz="0 1 0"/><limit lower="0.00167878" upper="1.58533255" effort="19.2" velocity="2.521783"/><dynamics damping="0.253789" friction="0"/></joint>
   <link name="right/hand_rh_index_distal">
@@ -421,6 +439,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_index_distal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_index_distal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_index_distal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_index_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_index_dip" type="revolute"><parent link="right/hand_rh_index_middle"/><child link="right/hand_rh_index_distal"/><origin xyz="0 0 0.0375" rpy="0 -0.0084404 0"/><axis xyz="0 1 0"/><limit lower="-0.00072447" upper="1.62792954" effort="5.4" velocity="2.542153"/><dynamics damping="0.070806" friction="0"/></joint>
   <link name="right/hand_rh_middle_metacarpals">
@@ -437,6 +456,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_middle_proximal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_middle_proximal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_middle_proximal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_middle_proximal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_middle_mcp_pitch" type="revolute"><parent link="right/hand_rh_middle_metacarpals"/><child link="right/hand_rh_middle_proximal"/><origin xyz="-0.0047541 0.00059586 0.016251" rpy="0 0.03292578 0"/><axis xyz="0 1 0"/><limit lower="-0.00248678" upper="1.54050545" effort="33.6" velocity="2.513847"/><dynamics damping="0.445532" friction="0"/></joint>
   <link name="right/hand_rh_middle_middle">
@@ -446,6 +466,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_middle_middle_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_middle_middle_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_middle_middle_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_middle_middle_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_middle_pip" type="revolute"><parent link="right/hand_rh_middle_proximal"/><child link="right/hand_rh_middle_middle"/><origin xyz="0 0 0.039699" rpy="0 0.01965704 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.58389258" effort="19.2" velocity="2.524619"/><dynamics damping="0.253504" friction="0"/></joint>
   <link name="right/hand_rh_middle_distal">
@@ -455,6 +476,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_middle_distal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_middle_distal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_middle_distal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_middle_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_middle_dip" type="revolute"><parent link="right/hand_rh_middle_middle"/><child link="right/hand_rh_middle_distal"/><origin xyz="0 0 0.0375" rpy="0 -0.00168057 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.63906115" effort="5.4" velocity="2.589495"/><dynamics damping="0.069512" friction="0"/></joint>
   <link name="right/hand_rh_ring_metacarpals">
@@ -471,6 +493,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_ring_proximal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_ring_proximal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_ring_proximal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_ring_proximal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_ring_mcp_pitch" type="revolute"><parent link="right/hand_rh_ring_metacarpals"/><child link="right/hand_rh_ring_proximal"/><origin xyz="-0.0047541 0.00059586 0.016251" rpy="0 0.01772679 0"/><axis xyz="0 1 0"/><limit lower="0.00041927" upper="1.57489012" effort="33.6" velocity="2.503947"/><dynamics damping="0.447294" friction="0"/></joint>
   <link name="right/hand_rh_ring_middle">
@@ -480,6 +503,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_ring_middle_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_ring_middle_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_ring_middle_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_ring_middle_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_ring_pip" type="revolute"><parent link="right/hand_rh_ring_proximal"/><child link="right/hand_rh_ring_middle"/><origin xyz="0 0 0.039699" rpy="0 0.0297075 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.57732871" effort="19.2" velocity="2.519847"/><dynamics damping="0.253984" friction="0"/></joint>
   <link name="right/hand_rh_ring_distal">
@@ -489,6 +513,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_ring_distal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_ring_distal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_ring_distal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_ring_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_ring_dip" type="revolute"><parent link="right/hand_rh_ring_middle"/><child link="right/hand_rh_ring_distal"/><origin xyz="0 0 0.0375" rpy="0 0.00207766 0"/><axis xyz="0 1 0"/><limit lower="0.00132728" upper="1.60837673" effort="5.4" velocity="2.617503"/><dynamics damping="0.068768" friction="0"/></joint>
   <link name="right/hand_rh_pinky_metacarpals">
@@ -505,6 +530,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_pinky_proximal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_pinky_proximal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_pinky_proximal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_pinky_proximal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_pinky_mcp_pitch" type="revolute"><parent link="right/hand_rh_pinky_metacarpals"/><child link="right/hand_rh_pinky_proximal"/><origin xyz="-0.0047541 0.00059586 0.016251" rpy="0 0.01883944 0"/><axis xyz="0 1 0"/><limit lower="0.00319559" upper="1.57534534" effort="33.6" velocity="2.540655"/><dynamics damping="0.440831" friction="0"/></joint>
   <link name="right/hand_rh_pinky_middle">
@@ -514,6 +540,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_pinky_middle_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_pinky_middle_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_pinky_middle_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_pinky_middle_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_pinky_pip" type="revolute"><parent link="right/hand_rh_pinky_proximal"/><child link="right/hand_rh_pinky_middle"/><origin xyz="0 0 0.039699" rpy="0 0.01993805 0"/><axis xyz="0 1 0"/><limit lower="0.00326422" upper="1.54286376" effort="19.2" velocity="2.542753"/><dynamics damping="0.251696" friction="0"/></joint>
   <link name="right/hand_rh_pinky_distal">
@@ -523,6 +550,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_pinky_distal_2_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_pinky_distal_metal_vis.obj"/></geometry></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_pinky_distal_vis.obj"/></geometry></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_pinky_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_pinky_dip" type="revolute"><parent link="right/hand_rh_pinky_middle"/><child link="right/hand_rh_pinky_distal"/><origin xyz="0 0 0.0375" rpy="0 -0.01013483 0"/><axis xyz="0 1 0"/><limit lower="-0.0042744" upper="1.59803728" effort="5.4" velocity="2.636975"/><dynamics damping="0.06826" friction="0"/></joint>
   <link name="right/bracket_bracket_link">
