@@ -1,0 +1,61 @@
+# LinkerHand O30: the hand SDK's joint vector, mapped to this hand's URDF/MJCF joints.
+#
+# convention linear-fit-v0: an SDK value of 100 is the joint's lower limit and 0 its
+# upper limit, linear in between. Limits are the joint limits in o30_left/right.urdf, or
+# clip_overrides where listed. "{S}" in a joint name is `l` for the left hand and `r` for
+# the right hand.
+schema_version: 1
+convention: linear-fit-v0
+
+# SDK channel index -> joint. From the SDK's O30 profile (linkerbot-hand 1.0.1, commit 5c95ed0,
+# capabilities/models/o30.py), which names each channel and what its values 0 and 100 mean; each
+# channel's joint and direction checked against this model's kinematics, both hands:
+#  - thumb_rotation (0 away from, 100 toward the index finger) is cmc_roll: it swings the thumb
+#    about the palm normal, within 4 deg of the palm plane, its tip from 139.6 mm (lower limit)
+#    to 86.4 mm (upper) from the index MCP;
+#  - thumb_roll (0 parallel, 100 perpendicular to the palm) is cmc_yaw: it lifts the thumb out
+#    of the palm plane, 4 deg at its lower limit, 86 deg at 1.52 rad, 63 deg (across the palm)
+#    at its upper;
+#  - the side-swings (0 toward, 100 away from the thumb) are the mcp_roll joints, whose lower
+#    limit is toward the thumb;
+#  - root1, root2 and tip (0 flexed, 100 extended) are mcp_pitch/thumb_mcp, pip, dip/thumb_ip,
+#    lower limit extended.
+# Confirmed on a right O30 V3.4 (Dec 2026): through the SDK's percent API, from an open pose, each
+# of channels 0-5 stepped alone from 30 to 70 moved as labelled (the thumb toward the index finger,
+# the thumb out of the palm plane, each finger away from the thumb), its feedback within about 1
+# point. The flexion channels were not stepped one by one; in the open pose they all read 100.
+# The left hand is the right mirrored and uses the same map.
+channels:
+  - "{S}h_thumb_cmc_roll"    # 0   thumb_rotation
+  - "{S}h_thumb_cmc_yaw"     # 1   thumb_roll
+  - "{S}h_index_mcp_roll"    # 2   index_abd
+  - "{S}h_middle_mcp_roll"   # 3   middle_abd
+  - "{S}h_ring_mcp_roll"     # 4   ring_abd
+  - "{S}h_pinky_mcp_roll"    # 5   pinky_abd
+  - "{S}h_thumb_mcp"         # 6   thumb_root1
+  - "{S}h_index_mcp_pitch"   # 7   index_root1
+  - "{S}h_middle_mcp_pitch"  # 8   middle_root1
+  - "{S}h_ring_mcp_pitch"    # 9   ring_root1
+  - "{S}h_pinky_mcp_pitch"   # 10  pinky_root1
+  - "{S}h_index_pip"         # 11  index_root2
+  - "{S}h_middle_pip"        # 12  middle_root2
+  - "{S}h_ring_pip"          # 13  ring_root2
+  - "{S}h_pinky_pip"         # 14  pinky_root2
+  - "{S}h_thumb_ip"          # 15  thumb_tip
+  - "{S}h_index_dip"         # 16  index_tip
+  - "{S}h_middle_dip"        # 17  middle_tip
+  - "{S}h_ring_dip"          # 18  ring_tip
+  - "{S}h_pinky_dip"         # 19  pinky_tip
+
+# Per joint, [angle at SDK 100, angle at SDK 0] to use instead of the URDF's [lower, upper]. Listed
+# upper limit first, a joint's channel runs the other way: SDK 100 is its URDF upper limit and 0 its
+# lower. The two thumb-base channels and the four side-swings run that way (100 toward the index
+# finger, perpendicular to the palm, away from the thumb); the same limits on both hands. Such a
+# pair is not ordered: clamp the SDK value to 0-100 before converting, never an angle to the pair.
+clip_overrides:
+  "{S}h_thumb_cmc_roll": [0.79445039, 0.00126888]
+  "{S}h_thumb_cmc_yaw": [1.96448434, 0.0018952]
+  "{S}h_index_mcp_roll": [0.18488354, -0.40818714]
+  "{S}h_middle_mcp_roll": [0.28804494, -0.33351456]
+  "{S}h_ring_mcp_roll": [0.35386603, -0.25270709]
+  "{S}h_pinky_mcp_roll": [0.46049943, -0.14827737]

@@ -42,7 +42,7 @@ SECTIONS = ("default", "asset", "worldbody", "actuator", "tendon", "equality", "
 DROPPED = ("option", "size")  # solver settings: the assembly's scene owns them
 
 
-STANDALONE = ("hands/l30/l30_right.xml",)
+STANDALONE = ("hands/l30/l30_right.xml", "hands/o30/o30_left.xml", "hands/o30/o30_right.xml")
 """Components no assembly uses whose URDF the tool writes from their MJCF."""
 
 

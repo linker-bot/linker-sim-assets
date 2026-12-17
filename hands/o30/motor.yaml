@@ -1,0 +1,45 @@
+# LinkerHand O30: the motor behind each driven joint, which URDF and MJCF cannot describe.
+# Written by linker-lab-dev acceptance/o30/build_mjcf.py; the model is geared-shaft-v2
+# (docs/asset-reference.md), with a speed limit and a shaft inertia per shaft.
+#
+# All 20 joints are driven, each by a motor through a self-locking gear.
+# advancing_cap: the manual's fingertip force (fingers 30 N, thumb 24 N) at each joint's lever to its
+#   fingertip pad, finger straight; the side and thumb-base joints take their finger's MCP value.
+# speed_limit: the hardware team's URDF (V3.4) velocity limits.
+# shaft_inertia: no rotor data; advancing_cap x 0.03 s / speed_limit (the unloaded shaft reaches its
+#   speed limit in about 30 ms under its full budget).
+# motor_stiffness: the O6's (not measured on the O30). output_damping: the drive's kv, scaled per
+#   joint with its kp (the O6's compliance at the drive's force limit) and the joint's inertia.
+# viscosity (and the joint's damping in the MJCF, the same value): each shaft's losses set so the
+#   unloaded finger reaches its speed limit using 80 % of its budget (1.25 x what it needs).
+# "{S}" in a joint name is l for the left hand and r for the right hand.
+schema_version: 1
+model: geared-shaft-v2
+
+shafts:            # the driven joints, the order of every list below
+  - "{S}h_thumb_cmc_roll"
+  - "{S}h_thumb_cmc_yaw"
+  - "{S}h_thumb_mcp"
+  - "{S}h_thumb_ip"
+  - "{S}h_index_mcp_roll"
+  - "{S}h_index_mcp_pitch"
+  - "{S}h_index_pip"
+  - "{S}h_index_dip"
+  - "{S}h_middle_mcp_roll"
+  - "{S}h_middle_mcp_pitch"
+  - "{S}h_middle_pip"
+  - "{S}h_middle_dip"
+  - "{S}h_ring_mcp_roll"
+  - "{S}h_ring_mcp_pitch"
+  - "{S}h_ring_pip"
+  - "{S}h_ring_dip"
+  - "{S}h_pinky_mcp_roll"
+  - "{S}h_pinky_mcp_pitch"
+  - "{S}h_pinky_pip"
+  - "{S}h_pinky_dip"
+motor_stiffness: 600
+advancing_cap: [1.8, 1.8, 1.8, 0.7, 2.8, 2.8, 1.6, 0.45, 2.8, 2.8, 1.6, 0.45, 2.8, 2.8, 1.6, 0.45, 2.8, 2.8, 1.6, 0.45]
+output_damping: [1.031814, 1.000669, 0.977681, 0.588413, 1.263724, 1.22988, 0.895306, 0.469941, 1.263774, 1.229912, 0.895312, 0.469941, 1.263773, 1.22994, 0.895315, 0.469941, 1.263714, 1.229894, 0.895305, 0.469941]
+viscosity: [0.687603, 0.236546, 0.289225, 0.1022, 1.995318, 0.442604, 0.253789, 0.070806, 2.2567, 0.445532, 0.253504, 0.069512, 2.250632, 0.447294, 0.253984, 0.068768, 1.825317, 0.440831, 0.251696, 0.06826]
+speed_limit: [1.047116, 3.0438, 2.489412, 2.739731, 0.561314, 2.530481, 2.521783, 2.542153, 0.4963, 2.513847, 2.524619, 2.589495, 0.497638, 2.503947, 2.519847, 2.617503, 0.613592, 2.540655, 2.542753, 2.636975]
+shaft_inertia: [0.05157, 0.017741, 0.021692, 0.007665, 0.149649, 0.033195, 0.019034, 0.00531, 0.169252, 0.033415, 0.019013, 0.005213, 0.168797, 0.033547, 0.019049, 0.005158, 0.136899, 0.033062, 0.018877, 0.00512]

@@ -5,8 +5,9 @@
   the MJCF limits force), couplings, masses, inertias, link poses at the home pose, mesh files
 - every referenced file exists, and every file in a `meshes/` folder is referenced
 - the mesh rule: `.obj` + `.mtl` + one palette PNG per robot, named after it, nothing else
-- each hand's `sdk_channels.yaml` names every actuated joint exactly once
-- the controller data (`hands/o6/motor.yaml`, `arms/ar5_08/controller.yaml`) fits the robot files
+- each hand's `sdk_channels.yaml` names every actuated joint exactly once; the O30's moves each joint
+  the way the SDK's profile says
+- the controller data (each hand's `motor.yaml`, `arms/ar5_08/controller.yaml`) fits the robot files
 - the files `tools/assemble.py` writes are current, and its units compile to exactly what MuJoCo's
   own composition (`MjSpec` attach) gives
 - each verified assembly still has the physics frozen in `tests/verified/<name>.json`
@@ -316,17 +317,78 @@ def test_sdk_channels_name_each_actuated_joint_once(hand, side):
     for key in lists:
         names = [c.replace("{S}", s) for c in spec[key] if c != "reserved"]
         assert sorted(names) == driven, f"{key}: {sorted(set(names) ^ set(driven))}"
+    for name, bounds in (spec.get("clip_overrides") or {}).items():  # a range inside the joint's limits
+        limit = joints[name.replace("{S}", s)].find("limit")
+        lower, upper = float(limit.get("lower")), float(limit.get("upper"))
+        assert len(bounds) == 2 and all(lower <= b <= upper for b in bounds) and bounds[0] != bounds[1], name
 
 
-# ---------------------------------------------------------------- L30 right = verified left, mirrored
+def sdk_angle(spec, urdf_joints, s, channel, value):
+    """The joint and angle an SDK value on one channel means: linear-fit-v0, with clip_overrides."""
+    assert spec["convention"] == "linear-fit-v0"
+    name = spec["channels"][channel].replace("{S}", s)
+    limit = urdf_joints[name].find("limit")
+    overrides = {k.replace("{S}", s): v for k, v in (spec.get("clip_overrides") or {}).items()}
+    lower, upper = overrides.get(name, (float(limit.get("lower")), float(limit.get("upper"))))
+    return name, lower + (100 - value) / 100 * (upper - lower)
+
+
+# The O30 SDK profile (linkerbot-hand 1.0.1, capabilities/models/o30.py): each channel's finger and
+# what its value 100 means (its 0 the opposite).
+O30_SDK = [("thumb", "toward_index_finger"), ("thumb", "perpendicular_to_palm"),
+           *[(f, "away_from_thumb") for f in ("index", "middle", "ring", "pinky")],
+           *[(f, "extended") for f in ("thumb", "index", "middle", "ring", "pinky")],
+           *[(f, "extended") for f in ("index", "middle", "ring", "pinky")],
+           *[(f, "extended") for f in ("thumb", "index", "middle", "ring", "pinky")]]
+
+
+@pytest.mark.parametrize("side", ["left", "right"])
+def test_o30_sdk_channels_move_as_the_sdk_says(side):
+    """Each O30 channel, from SDK 0 to 100, moves its finger's tip the way the SDK's profile says. In
+    the hand base's frame, x is the palm side (where a finger flexes); the thumb sits towards -y on the
+    left hand and +y on the right."""
+    hand, s = ROOT / "hands/o30", side[0]
+    spec = yaml.safe_load((hand / "sdk_channels.yaml").read_text())
+    _, joints = read_urdf(hand / f"o30_{side}.urdf")
+    model = mujoco.MjModel.from_xml_path(str(hand / f"o30_{side}.xml"))
+    data = mujoco.MjData(model)
+    base = model.body(f"{s}h_hand_base_link").id
+    toward_thumb = np.array([0.0, -1.0 if s == "l" else 1.0, 0.0])
+    palm_side = np.array([1.0, 0.0, 0.0])
+    assert len(spec["channels"]) == len(O30_SDK)
+
+    def at(channel, value, finger):
+        """Its tip (the distal link's centre of mass) and the index MCP in the base frame, with one
+        channel at `value` and every other joint at 0."""
+        name, angle = sdk_angle(spec, joints, s, channel, value)
+        data.qpos[:] = 0
+        data.qpos[model.jnt_qposadr[model.joint(name).id]] = angle
+        mujoco.mj_kinematics(model, data)
+        r = data.xmat[base].reshape(3, 3)
+        return [r.T @ (data.xipos[model.body(f"{s}h_{b}").id] - data.xpos[base])
+                for b in (f"{finger}_distal", "index_proximal")]
+
+    for channel, (finger, at_100) in enumerate(O30_SDK):
+        (tip0, _), (tip100, index_mcp) = at(channel, 0, finger), at(channel, 100, finger)
+        closer_to_index = np.linalg.norm(tip0 - index_mcp) - np.linalg.norm(tip100 - index_mcp)
+        moved = {"toward_index_finger": closer_to_index,
+                 "perpendicular_to_palm": (tip100 - tip0) @ palm_side,
+                 "away_from_thumb": (tip0 - tip100) @ toward_thumb,
+                 # the thumb lies in the palm plane at 0 and flexes in it, towards the index finger
+                 "extended": -closer_to_index if finger == "thumb" else (tip0 - tip100) @ palm_side}[at_100]
+        assert moved > 0.005, f"channel {channel} ({spec['channels'][channel]}): {moved * 1000:.1f} mm"
+
+
+# ---------------------------------------------------------------- right hand = left hand, mirrored
 
 MIRROR = np.diag([1.0, -1.0, 1.0])  # (x, y, z) -> (x, -y, z), how the left was made from the right
+MIRRORED = ("l30", "o30")  # hands whose right is the left mirrored, physics included
 
 
-def _l30_pair():
-    """The verified L30 left and the L30 right, and index maps left -> right by name."""
-    left = mujoco.MjModel.from_xml_path(str(ROOT / "hands/l30/l30_left.xml"))
-    right = mujoco.MjModel.from_xml_path(str(ROOT / "hands/l30/l30_right.xml"))
+def _pair(hand):
+    """A hand's left and right, and index maps left -> right by name."""
+    left = mujoco.MjModel.from_xml_path(str(ROOT / f"hands/{hand}/{hand}_left.xml"))
+    right = mujoco.MjModel.from_xml_path(str(ROOT / f"hands/{hand}/{hand}_right.xml"))
 
     def index(kind, n):
         names = [mujoco.mj_id2name(right, kind, i) for i in range(getattr(right, n))]
@@ -340,11 +402,13 @@ def _l30_pair():
     return left, right, maps
 
 
-def test_l30_right_is_the_verified_left_mirrored():
+@pytest.mark.parametrize("hand", MIRRORED)
+def test_right_is_the_left_mirrored(hand):
     """The L30 right has no assembly of its own: it is the verified left mirrored, with the
-    left's physics. Geometry: frames, inertias, joint axes (equal angles give mirror poses) and
-    every mesh mirrored; physics: every drive, joint and contact parameter equal."""
-    left, right, m = _l30_pair()
+    left's physics; the O30's right is its left mirrored, as delivered. Geometry: frames,
+    inertias, joint axes (equal angles give mirror poses) and every mesh mirrored; physics:
+    every drive, joint and contact parameter equal."""
+    left, right, m = _pair(hand)
     np.testing.assert_array_equal(right.body_mass[m["body"]], left.body_mass)
     for b in range(left.nbody):
         r = m["body"][b]
@@ -359,6 +423,7 @@ def test_l30_right_is_the_verified_left_mirrored():
     dofs = [right.jnt_dofadr[m["joint"][j]] for j in range(left.njnt)]
     for key in ("dof_armature", "dof_damping", "dof_frictionloss"):
         np.testing.assert_array_equal(getattr(right, key)[dofs], getattr(left, key)[[left.jnt_dofadr[j] for j in range(left.njnt)]], err_msg=key)
+    np.testing.assert_array_equal(right.jnt_actfrcrange[m["joint"]], left.jnt_actfrcrange)
     for key in ("actuator_gainprm", "actuator_biasprm", "actuator_ctrlrange"):
         np.testing.assert_array_equal(getattr(right, key)[m["actuator"]], getattr(left, key), err_msg=key)
     for key in ("geom_friction", "geom_solimp", "geom_solref", "geom_contype", "geom_conaffinity", "geom_group"):
@@ -392,12 +457,21 @@ def test_l30_right_is_the_verified_left_mirrored():
         np.testing.assert_allclose(dr.xpos[m["body"]], dl.xpos @ MIRROR, atol=1e-12)
 
 
-def test_l30_right_moves_as_the_left_mirrored():
-    """Driven by the same commands for 1 s (self-contacts included), both hands take the same
-    joint angles, to rounding."""
-    left, right, m = _l30_pair()
+@pytest.mark.parametrize("hand", MIRRORED)
+def test_right_moves_as_the_left_mirrored(hand):
+    """Driven by the same commands for 1 s, both hands take the same joint angles, to rounding.
+    The L30 with its self-contacts. The O30 without: its stiff drives (up to 34 N·m) push the
+    fingers millimetres into each other under these random targets, and MuJoCo's contact frames
+    are not mirror-symmetric, so rounding grows there; its meshes are checked mirrored above."""
+    left, right, m = _pair(hand)
+    if hand == "o30":
+        for model in (left, right):
+            model.opt.disableflags |= mujoco.mjtDisableBit.mjDSBL_CONTACT
     dl, dr = mujoco.MjData(left), mujoco.MjData(right)
-    keys = np.random.default_rng(1).uniform(*left.actuator_ctrlrange.T, size=(3, left.nu))
+    # each drive's command range, or its joint's range where the drive has none
+    span = np.array([left.actuator_ctrlrange[u] if left.actuator_ctrllimited[u]
+                     else left.jnt_range[left.actuator_trnid[u, 0]] for u in range(left.nu)])
+    keys = np.random.default_rng(1).uniform(*span.T, size=(3, left.nu))
     steps = round(1 / left.opt.timestep)
     for k in range(steps):
         s = 2 * k / steps
@@ -420,15 +494,23 @@ def _quat_matrix(quat):
 # ---------------------------------------------------------------- controller data
 
 
+MOTOR_HANDS = sorted(p.parent.name for p in ROOT.glob("hands/*/motor.yaml"))
+
+
+@pytest.mark.parametrize("hand", MOTOR_HANDS)
 @pytest.mark.parametrize("side", ["left", "right"])
-def test_o6_motor_fits_the_hand(side):
-    """motor.yaml's shafts are the O6's driven joints; its torque budget fits each drive."""
-    spec = yaml.safe_load((ROOT / "hands/o6/motor.yaml").read_text())
+def test_motor_fits_the_hand(hand, side):
+    """motor.yaml's shafts are the hand's driven joints; its torque budget fits each drive.
+    (The O6 also in LW-v0, which uses it.)"""
+    spec = yaml.safe_load((ROOT / f"hands/{hand}/motor.yaml").read_text())
+    assert spec["model"] == "geared-shaft-v2"
     shafts = [j.replace("{S}", side[0]) for j in spec["shafts"]]
-    for path, prefix in ((ROOT / f"hands/o6/o6_{side}.xml", ""), (LW_V0, f"{side}/hand_")):
+    n = len(shafts)
+    places = [(ROOT / f"hands/{hand}/{hand}_{side}.xml", "")] + ([(LW_V0, f"{side}/hand_")] if hand == "o6" else [])
+    for path, prefix in places:
         model = mujoco.MjModel.from_xml_path(str(path))
         driven = {model.joint(model.actuator_trnid[u, 0]).name for u in range(model.nu)}
-        assert {prefix + s for s in shafts} <= driven and len(shafts) == len(set(shafts)) == 6
+        assert {prefix + s for s in shafts} <= driven and n == len(set(shafts))
         for i, shaft in enumerate(shafts):
             joint = model.joint(prefix + shaft).id
             actuator = next(u for u in range(model.nu) if model.actuator_trnid[u, 0] == joint)
@@ -437,8 +519,12 @@ def test_o6_motor_fits_the_hand(side):
             # The drive's damping includes the motor's output damping (any rest is passive).
             assert spec["output_damping"][i] <= -model.actuator_biasprm[actuator][2], shaft
     for key in ("advancing_cap", "output_damping", "viscosity"):
-        assert len(spec[key]) == 6 and min(spec[key]) > 0, key
-    assert spec["motor_stiffness"] > 0 and spec["speed_limit"] > 0
+        assert len(spec[key]) == n and min(spec[key]) > 0, key
+    speed = spec["speed_limit"]  # one for every shaft, or one each
+    assert spec["motor_stiffness"] > 0 and min(np.atleast_1d(speed)) > 0
+    assert np.ndim(speed) == 0 or len(speed) == n
+    inertia = spec.get("shaft_inertia", 0.0)  # optional; one for every shaft, or one each
+    assert min(np.atleast_1d(inertia)) >= 0 and (np.ndim(inertia) == 0 or len(inertia) == n)
 
 
 @pytest.mark.parametrize("side", ["left", "right"])
@@ -468,13 +554,14 @@ def test_arm_controller_fits_the_arm(side):
 
 
 def package_files():
-    """What `linker-lw-v0` must hold: the files LW-v0's MJCF and URDF load, the O6's SDK map and
-    motor constants, and the arm's controller limits."""
-    folder = LW_V0.parent
-    loaded = [LW_V0, folder / "lw_v0.urdf"]
-    files = {*loaded, ROOT / "hands/o6/sdk_channels.yaml", ROOT / "hands/o6/motor.yaml",
-             ROOT / "arms/ar5_08/controller.yaml", *mjcf_references(LW_V0)}
-    files |= {(folder / m.get("filename")).resolve() for m in ET.parse(folder / "lw_v0.urdf").iter("mesh")}
+    """What `linker-lw-v0` must hold: the files the MJCF and URDF of LW-v0 and of LW-v0 with O30 hands
+    load, each hand's SDK map and motor constants, and the arm's controller limits."""
+    files = {ROOT / "arms/ar5_08/controller.yaml"}
+    for scene, hand in ((LW_V0, "o6"), (ROOT / "assemblies/lw_v0_o30/lw_v0_o30.xml", "o30")):
+        folder, urdf = scene.parent, scene.with_suffix(".urdf")
+        files |= {scene, urdf, ROOT / f"hands/{hand}/sdk_channels.yaml", ROOT / f"hands/{hand}/motor.yaml",
+                  *mjcf_references(scene)}
+        files |= {(folder / m.get("filename")).resolve() for m in ET.parse(urdf).iter("mesh")}
     for f in list(files):
         if f.suffix == ".obj":
             files |= obj_references(f)
@@ -482,7 +569,8 @@ def package_files():
 
 
 def test_installed_package():
-    """The installed package holds exactly LW-v0's files, byte for byte, and MuJoCo loads it."""
+    """The installed package holds exactly the files of LW-v0 and of LW-v0 with O30 hands, byte for
+    byte, and MuJoCo loads both."""
     import importlib.resources
     import importlib.util
 
@@ -494,11 +582,33 @@ def test_installed_package():
     assert packaged == package_files(), sorted(packaged ^ package_files())
     for p in packaged:
         assert (installed / p).read_bytes() == (ROOT / p).read_bytes(), p
-    model = mujoco.MjModel.from_xml_path(str(installed / "assemblies/lw_v0/lw_v0.xml"))
-    assert model.nkey and model.key("home")
+    for scene in ("lw_v0/lw_v0.xml", "lw_v0_o30/lw_v0_o30.xml"):
+        model = mujoco.MjModel.from_xml_path(str(installed / "assemblies" / scene))
+        assert model.nkey and model.key("home")
 
 
 # ---------------------------------------------------------------- assemblies
+
+
+def test_home_is_inside_the_hand_joint_limits():
+    """In every assembly's home, each limited hinge lies within its limits, and at least 1e-6 rad from
+    any limit that is not 0. A USD file stores limits in float32 degrees, which back in radians are off
+    by up to ~3e-7 rad within +-pi; an angle on (or that close to) such a limit can fall outside it,
+    and Isaac Lab refuses it as a start position. LW-v0 with O30 hands keeps 1e-4 rad inside."""
+    for xml in sorted((ROOT / "assemblies").glob("*/*.xml")):
+        if xml.stem != xml.parent.name:
+            continue
+        model = mujoco.MjModel.from_xml_path(str(xml))
+        if not model.nkey or mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_KEY, "home") < 0:
+            continue
+        home = model.key("home").qpos
+        for j in range(model.njnt):
+            if model.jnt_type[j] != mujoco.mjtJoint.mjJNT_HINGE or not model.jnt_limited[j]:
+                continue
+            q, (lower, upper), name = home[model.jnt_qposadr[j]], model.jnt_range[j], model.joint(j).name
+            assert lower <= q <= upper, (xml.name, name, q)
+            for limit in (lower, upper):
+                assert limit == 0 or abs(q - limit) >= 1e-6, (xml.name, name, q, limit)
 
 
 def test_written_files_are_current():

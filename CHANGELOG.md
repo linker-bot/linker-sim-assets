@@ -2,6 +2,60 @@
 
 The version is the git tag; the `linker-lw-v0` package carries the same version.
 
+## 2.0.0
+
+**LW-v0's O6 hands get a new motor model and softer joint limits, which changes LW-v0's verified
+physics (the 1.x promise); and the LinkerHand O30 is verified, in a new assembly, LW-v0 with O30
+hands.**
+
+**Breaking: LW-v0's physics.** LW-v0's O6 hands (and the standalone O6) change in two ways: the
+hand motor model is `geared-shaft-v2` (`hands/o6/motor.yaml`, `shaft_inertia` 0.15 / 0.09 kg·m²; was
+`geared-shaft-v1`), and the joint limits are softer (`solimplimit` 0.95, was 0.9999). Why: under v1, a
+fast finger that hit an object jammed at several times its torque budget, and the stiff limits
+oscillated at the stops. A stalled O6 finger now holds 1.0-1.3 × its budget from rest (v1: up to
+2.9 ×) and 1.6-3 × after a fast approach (v1: 5-6 ×); free speeds are unchanged. Everything else in
+LW-v0 is 1.1.0's: paths, names, geometry, the arms, cameras, contact settings and solver options.
+`tests/verified/lw_v0.json` is re-frozen with these changes. If you use 1.x:
+
+- a simulator that runs the hand motor must implement `geared-shaft-v2` (docs, "Hand motor") to load
+  2.0.0's O6; `geared-shaft-v1` stays documented, and a 1.x tag keeps it;
+- the O6 squeezes less hard when it stalls, so a policy trained on 1.x's O6 may grasp differently:
+  evaluate it again before you rely on it;
+- pin a 1.x tag (`v1.1.0`) to keep 1.x's O6.
+
+**Verified, and covered by the 2.x promise:** the O30 left and right, the AR5_08 → O30 adapter, and
+LW-v0 with O30 hands (frozen in `tests/verified/lw_v0_o30.json`). A grasp policy trained on it in
+Isaac Lab, with the same recipe as the O6's, passes the release bar: with objects at one spot on the
+table (x 0.429, y 0.321 m, ± 15 mm), 96.84 % of 3,200 training objects and 80.27 % of 93 YCB objects (bars 93.3 % and 77.7 %); over
+the whole placement region, 95.32 % and 80.81 %.
+
+- **New hand `hands/o30/`** (V3.4), left and right: the hardware team's delivery (`calibrated.urdf`),
+  bodies, inertials, joints and ranges as delivered; the right is the left mirrored and equals the
+  delivered right. 20 joints, all driven through self-locking gears (`motor.yaml`, `geared-shaft-v2`):
+  torque budgets from the manual's fingertip forces, speed limits from the delivery's URDF, the
+  transmission scaled per joint. Coloured as the real hand looks: brushed-silver shells (their own
+  metallic material, `_shell`), matte grey pads, silver joints, the thumb's bellows included;
+  61 convex collision pieces per hand. `sdk_channels.yaml` from the SDK's O30 profile (`linkerbot-hand`
+  1.0.1), checked against the hand's kinematics: thumb rotation is `cmc_roll`, thumb roll `cmc_yaw`, and
+  these two and the four side-swings run from the joint's lower limit at SDK 0 to its upper at 100, the
+  reverse of the other channels (`clip_overrides` listed upper limit first). Confirmed on a right O30
+  V3.4: each of those six channels, stepped alone through the SDK, moved as its label says; the left
+  is the right mirrored and uses the same map.
+- **New assembly `assemblies/lw_v0_o30/`**: LW-v0 with the O30 on both arms, on a new part
+  `flanges/ar5_08_o30` (a modelled AR5_08 → O30 adapter that holds the O30 where LW-v0's O6 sits).
+- **Hand motor model `geared-shaft-v2`** (docs, "Hand motor"): the shaft is updated every physics step
+  instead of once per command; joint speed counts as progress only up to the shaft's own speed; a shaft
+  whose transmission carries the full budget does not advance; an optional `shaft_inertia` limits its
+  spin-up; `speed_limit` may be one value per shaft. Under v1, a fast O30 finger hitting an object jammed
+  at up to 9 × its torque budget and coasted through loads twice its budget; under v2, under 3 × and at
+  most 20 mrad (the O6's numbers are above).
+  `geared-shaft-v1` stays documented and is what a v1 `motor.yaml` means.
+- Tools and tests: `tools/urdf.py` reads one speed limit per shaft; the mirror tests run for every
+  mirrored hand (L30, O30), the motor test for every hand with a `motor.yaml`; a test moves each O30
+  channel from SDK 0 to 100 and checks the joint moves the way the SDK's profile says.
+- **Package `linker-lw-v0` 2.0.0** carries LW-v0 and LW-v0 with O30 hands (`assemblies/lw_v0_o30/`,
+  the O30's meshes, `sdk_channels.yaml` and `motor.yaml`, the adapter's meshes).
+
 ## 1.1.0
 
 **The L30 left is verified, in a new assembly, and the L30 right is its mirror; LW-v0 is

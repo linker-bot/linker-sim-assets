@@ -59,7 +59,9 @@ def velocity_limits(folder):
         out.update(zip(spec["joints"], spec["max_velocity"]))
     if motor.exists():
         spec = yaml.safe_load(motor.read_text())
-        out.update({shaft: spec["speed_limit"] for shaft in spec["shafts"]})
+        speed = spec["speed_limit"]  # one for every shaft, or one each
+        speeds = speed if isinstance(speed, list) else [speed] * len(spec["shafts"])
+        out.update(zip(spec["shafts"], speeds))
     return out
 
 

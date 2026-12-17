@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- LW-v0 with O30 hands, edited by hand: places its units (written by tools/assemble.py from assembly.yaml)
+     and the support as LW-v0 does, and holds the solver options and the home keyframe. -->
+<mujoco model="lw_v0_o30">
+  <compiler angle="radian" />
+  <option timestep="0.0020833333333333333" integrator="implicitfast" solver="Newton" iterations="30" ls_iterations="50" cone="elliptic" impratio="10" />
+  <size nconmax="256" njmax="512" />
+  <asset>
+    <model name="left" file="left.xml" />
+    <model name="right" file="right.xml" />
+    <model name="top_camera" file="top_camera.xml" />
+    <model name="support" file="../../supports/lw_v0/support.xml" />
+  </asset>
+  <worldbody>
+    <frame pos="0 0.09 0" quat="0.7071408370313327 -0.7070727237014777 0 0">
+      <attach model="left" body="arm_AR5_5_08L_W4C4A6_base" prefix="left/" />
+    </frame>
+    <frame pos="0 -0.09 0" quat="0.7071408370313327 0.7070727237014777 0 0">
+      <attach model="right" body="arm_AR5_5_08R_W4C4A6_base" prefix="right/" />
+    </frame>
+    <frame pos="-0.0302850177 0.0447000213 0.0301550226" quat="0.5000000000000001 -0.5 0.4999999999999999 -0.5">
+      <attach model="top_camera" body="sensor_camera_base_link" prefix="top_camera/" />
+    </frame>
+    <frame pos="0 0 0" quat="1 0 0 0">
+      <attach model="support" body="support" prefix="support/" />
+    </frame>
+  </worldbody>
+  <!-- home: the arms as in LW-v0, the hands open. A hand joint that would sit on a limit other than 0
+       sits 1e-4 rad inside it: a USD file stores limits in float32 degrees, and back in radians a limit can round to
+       just above an angle placed exactly on it, which Isaac Lab refuses as a start position. -->
+  <keyframe>
+    <key name="home" qpos="1.472 0.6071 -0.9598 2.2915 0.8602 -0.9074 -0.1299 0.00136888 0.0019952 0.00294505 0.00041067 0 0.00049626 0.00177878 0 0 0 0 0 0 0.00051927 0 0.00142728 0 0.00329559 0.00336422 0 -1.4715 0.5605 0.9511 2.2841 -0.7799 -0.907 0.0568 0.00136888 0.0019952 0.00294505 0.00041067 0 0.00049626 0.00177878 0 0 0 0 0 0 0.00051927 0 0.00142728 0 0.00329559 0.00336422 0" />
+  </keyframe>
+</mujoco>
