@@ -21,7 +21,7 @@
     <body name="flange_link" gravcomp="1">
       <inertial pos="0 0 0.01025" mass="0.0445" diaginertia="1.25972083e-05 1.25972083e-05 2.20775625e-05" />
       <geom class="ar5_08_o30_visual" mesh="flange_link_vis" material="flange_link" />
-      <geom class="ar5_08_o30_collision" mesh="flange_link_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+      <geom class="ar5_08_o30_collision" mesh="flange_link_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" />
       <frame name="mount_hand" pos="0 0 0.0205" quat="0 0 0 1" />
       <site name="arm_mount" pos="0 0 0" size="0.001" />
       <site name="bracket_mount" pos="0 0 0" size="0.001" />
