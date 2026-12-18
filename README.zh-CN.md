@@ -13,7 +13,7 @@
 ```bash
 git clone https://github.com/linker-bot/linker-sim-assets.git
 cd linker-sim-assets
-uv run --no-project --python 3.12 --with . --with "mujoco==4.0.1" python examples/load_lw_v0.py
+uv run --no-project --python 3.12 --with . --with "mujoco==4.2.0" python examples/load_lw_v0.py
 ```
 
 预期输出为 `LW-v0: 36 joints; keyframe: home`。 [查看 Python 示例](examples/load_lw_v0.py)

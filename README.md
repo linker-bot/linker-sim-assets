@@ -13,7 +13,7 @@ With Git and uv installed, run the following commands to install the `linker-lw-
 ```bash
 git clone https://github.com/linker-bot/linker-sim-assets.git
 cd linker-sim-assets
-uv run --no-project --python 3.12 --with . --with "mujoco==4.0.1" python examples/load_lw_v0.py
+uv run --no-project --python 3.12 --with . --with "mujoco==4.2.0" python examples/load_lw_v0.py
 ```
 
 Expected output — `LW-v0: 36 joints; keyframe: home`. [Read the Python example](examples/load_lw_v0.py)

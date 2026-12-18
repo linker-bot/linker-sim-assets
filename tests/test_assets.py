@@ -1,4 +1,4 @@
-"""Checks on the robot files. For us, not users; run on every push, on MuJoCo 3.17 and 4.0.1.
+"""Checks on the robot files. For us, not users; run on every push, on MuJoCo 3.17 and 4.2.
 
 - every MJCF compiles
 - each URDF describes the same robot as its MJCF: links, joints (type, axis, range, effort where
@@ -681,7 +681,8 @@ def test_unit_is_mujocos_own_composition(folder, name):
     cw, cc = ([g for g in range(m.ngeom) if m.geom_contype[g] or m.geom_conaffinity[g]] for m in (written, composed))
     assert len(cw) == len(cc)
     for key in ("geom_type", "geom_bodyid", "geom_pos", "geom_quat", "geom_size", "geom_friction", "geom_solref",
-                "geom_solimp", "geom_condim", "geom_margin", "geom_gap", "geom_priority", "geom_solmix"):
+                "geom_solimp", "geom_condim", "geom_margin", "geom_gap", "geom_priority",
+                *(("geom_solmix",) if hasattr(written, "geom_solmix") else ())):  # per geom before MuJoCo 4.1
         np.testing.assert_array_equal(getattr(written, key)[cw], getattr(composed, key)[cc], err_msg=key)
 
 
@@ -695,6 +696,21 @@ def test_verified_assembly_is_unchanged(folder):
     problems = verified.differences(json.loads(frozen.read_text()), now)
     assert not problems, "\n".join(problems[:20])
 
+
+def test_frozen_contact_mixing():
+    """The frozen summary records how a contact mixes its two geoms' settings as MuJoCo 4.1's options
+    `solmix` and `fricmix`; before 4.1 from the geoms' `solmix` weights, which must be equal."""
+    def model(option="", weight=""):
+        return mujoco.MjModel.from_xml_string(
+            f'<mujoco>{option}<worldbody><geom size="1"/><geom size="1"{weight}/></worldbody></mujoco>')
+
+    if hasattr(mujoco.MjOption(), "solmix"):
+        mixing = verified.contact_mixing(model('<option solmix="series" fricmix="min"/>'))
+        assert mixing == {"solmix": 1.0, "fricmix": 2.0}
+    else:
+        assert verified.contact_mixing(model()) == {"solmix": 0.0, "fricmix": 0.0}
+        with pytest.raises(ValueError):
+            verified.contact_mixing(model(weight=' solmix="2"'))
 
 def test_mounts_md_lists_every_mount():
     """MOUNTS.md names every mount frame of every component."""

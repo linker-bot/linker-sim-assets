@@ -471,7 +471,7 @@ verified:
 uv run --group test pytest
 ```
 
-CI runs it on MuJoCo 3.17.0 and 4.0.1, with the package `linker-lw-v0` built and installed.
+CI runs it on MuJoCo 3.17.0 and 4.2.0, with the package `linker-lw-v0` built and installed.
 
 **Verified assemblies are frozen.** `tests/verified/<assembly>.json` (`lw_v0.json`,
 `l30_left_bench.json`) is the assembly's compiled physics at the home pose, in the world frame (bodies, joints, drives, couplings, contacts, collision shapes,
