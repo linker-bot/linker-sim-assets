@@ -11,8 +11,8 @@ The summary, at the home keyframe, by name: bodies (pose, mass, centre of mass, 
 gravity compensation), joints (anchor, axis, limits, armature, damping, friction, stiffness),
 drives, couplings, contact exclusions, collision geoms (pose, shape, contact settings; a mesh by
 the centroid, second moments and extent of its vertices), visual geoms (their meshes the same
-way), sites, cameras, solver options; and the controller data next to the parts (each part
-folder's `.yaml` files, read).
+way), sites, cameras, solver options (with how a contact mixes its two geoms' settings); and the
+controller data next to the parts (each part folder's `.yaml` files, read).
 """
 
 import json
@@ -67,6 +67,17 @@ def controller_data(path):
     return data
 
 
+def contact_mixing(m):
+    """How a contact mixes its two geoms' settings, as MuJoCo 4.1's options `solmix` (solref and
+    solimp; 0 average) and `fricmix` (friction; 0 max). Before 4.1 each geom has a `solmix` weight
+    and the larger friction wins: equal weights are those options at 0, the only case recorded."""
+    if hasattr(m.opt, "solmix"):
+        return {"solmix": float(m.opt.solmix), "fricmix": float(m.opt.fricmix)}
+    if len(set(m.geom_solmix.tolist())) > 1:
+        raise ValueError("geoms with different solmix weights have no MuJoCo 4.1 equivalent")
+    return {"solmix": 0.0, "fricmix": 0.0}
+
+
 def summary(path):
     m = mujoco.MjModel.from_xml_path(str(path))
     d = mujoco.MjData(m)
@@ -75,7 +86,7 @@ def summary(path):
     mujoco.mj_comPos(m, d)
     B, J, G = mujoco.mjtObj.mjOBJ_BODY, mujoco.mjtObj.mjOBJ_JOINT, mujoco.mjtObj.mjOBJ_GEOM
 
-    out = {"options": {k: _l(getattr(m.opt, k)) for k in OPTIONS},
+    out = {"options": {k: _l(getattr(m.opt, k)) for k in OPTIONS} | contact_mixing(m),
            "sizes": {"nconmax": int(m.nconmax), "njmax": int(m.njmax)},
            "home_qpos": _l(d.qpos)}
 
@@ -127,7 +138,7 @@ def summary(path):
             entry = {"body": m.body(b).name, "type": int(m.geom_type[g]),
                      "contype": int(m.geom_contype[g]), "conaffinity": int(m.geom_conaffinity[g]),
                      "condim": int(m.geom_condim[g]), "priority": int(m.geom_priority[g]),
-                     "friction": _l(m.geom_friction[g]), "solmix": float(m.geom_solmix[g]),
+                     "friction": _l(m.geom_friction[g]),
                      "solref": _l(m.geom_solref[g]), "solimp": _l(m.geom_solimp[g]),
                      "margin": float(m.geom_margin[g]), "gap": float(m.geom_gap[g])}
             if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH:

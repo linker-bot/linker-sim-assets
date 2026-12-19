@@ -19,7 +19,7 @@
     <body name="camera_link" gravcomp="1">
       <inertial pos="-0.00833106297068 -0.0474999989383 -4.47034835815e-06" mass="0.132999995" fullinertia="0.00017981969092 1.87769051006e-05 0.0001799143384 -8.37768720529e-21 -6.43257477066e-22 -2.52803256488e-21" />
       <geom class="gemini335l_visual" mesh="gemini335l_camera_link_vis" material="gemini335l_camera_link" />
-      <geom class="gemini335l_collision" mesh="gemini335l_camera_link_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+      <geom class="gemini335l_collision" mesh="gemini335l_camera_link_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" />
       <body name="depth_optical" pos="0 0 0" euler="-1.57079632679 0 -1.57079632679" gravcomp="1">
         <inertial pos="0 0 0" mass="1e-09" diaginertia="1e-06 1e-06 1e-06" />
         <site name="depth_optical" pos="0 0 0" size="0.001" />

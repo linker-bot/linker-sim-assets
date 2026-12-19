@@ -8,7 +8,7 @@
 | --- | --- |
 | MuJoCo | `assemblies/lw_v0/lw_v0.xml`（整个工作站）、`assemblies/lw_v0_o30/lw_v0_o30.xml`（配 O30 灵巧手的工作站）或 `assemblies/l30_left_bench/l30_left_bench.xml`，或单个单元：`left.xml`、`right.xml`、`top_camera.xml`。单独加载一个部件：该部件目录中的 `.xml`，例如 `arms/ar5_08/ar5_08_left.xml`、`hands/<hand>/<hand>_<side>.xml` |
 | ROS、Isaac Sim、PyBullet、Drake、viser 等 URDF 工具 | `assemblies/lw_v0/lw_v0.urdf`、`assemblies/lw_v0_o30/lw_v0_o30.urdf` 或 `assemblies/l30_left_bench/l30_left_bench.urdf`，或某个部件的 `.urdf`，例如 `hands/<hand>/<hand>_<side>.urdf` |
-| Python（`linker-sim-mujoco`、`linker-sim-isaac`） | 从本仓库的某个标签安装 `linker-lw-v0`，例如在 `pyproject.toml` 中写 `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v2.0.0"`；然后 `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
+| Python（`linker-sim-mujoco`、`linker-sim-isaac`） | 从本仓库的某个标签安装 `linker-lw-v0`，例如在 `pyproject.toml` 中写 `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v2.3.0"`；然后 `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
 
 `linker-lw-v0` 包含 LW-v0 的文件（路径与本仓库相同）、它用到的 O6 网格，以及
 `hands/o6/sdk_channels.yaml`、`motor.yaml` 以及 `arms/ar5_08/controller.yaml`；配 O30 灵巧手的 LW-v0 也一样
@@ -51,7 +51,7 @@ MJCF 无法把一个部件放进另一个已连接的部件内部，因此由 `t
 | 关节 | 每侧：7 个机械臂关节、6 个驱动的手部关节、5 个与之耦合的手部关节；共 36 个 |
 | 驱动 | 每侧 7 个机械臂关节和 6 个手部关节上的位置驱动（`<actuator>`） |
 | 初始姿态 | `lw_v0.xml` 中的关键帧 `home` |
-| 物理 | 480 Hz（`timestep` 1/480 s）、implicitfast 积分器、Newton 求解器、椭圆摩擦锥；见 `lw_v0.xml` 的 `<option>` |
+| 物理 | 480 Hz（`timestep` 1/480 s）、离散时间积分器（`discrete`）、Newton 求解器、椭圆摩擦锥、`impratio` 1000；见 `lw_v0.xml` 的 `<option>` |
 
 相机（相机部件中的 `<camera>`；相机沿其光学坐标系的 +z 方向观察，图像 x 向右、y 向下，与 OpenCV 相同）：
 
@@ -122,7 +122,7 @@ armature 0.1）。碰撞形状是各连杆网格的凸包（`meshes/collision/`�
 | 关节 | 每侧：7 个机械臂关节和 20 个手部关节，全部驱动；共 54 个 |
 | 驱动 | 每侧 7 个机械臂关节和 20 个手部关节上的位置驱动，按关节顺序排列 |
 | 初始姿态 | `lw_v0_o30.xml` 中的关键帧 `home`：LW-v0 的机械臂姿态，每个手部关节为 0（下限略高于 0 的关节取其下限） |
-| 物理 | 与 LW-v0 相同：480 Hz、implicitfast 积分器、Newton 求解器、椭圆摩擦锥 |
+| 物理 | 与 LW-v0 相同：480 Hz、`discrete` 积分器、Newton 求解器、椭圆摩擦锥、`impratio` 1000 |
 | 相机 | 与 LW-v0 相同 |
 
 O30 的驱动是建模得到的（见[灵巧手](#灵巧手)和[灵巧手电机](#灵巧手电机handshandmotoryaml)）：每个关节的力矩预算是
@@ -130,8 +130,9 @@ O30 的驱动是建模得到的（见[灵巧手](#灵巧手)和[灵巧手电机]
 预算缩放。
 
 已验证：在 Isaac Lab 中用它训练抓取策略，训练方法与 O6 的相同。物体放在桌面上同一位置（x 0.429、y 0.321 m，± 15 mm）时，3,200 个训练物体的
-抓取成功率为 96.84 %，93 个 YCB 物体为 80.27 %（发布标准：93.3 % 和 77.7 %）；在整个摆放区域上为 95.32 % 和
-80.81 %。冻结在 `tests/verified/lw_v0_o30.json` 中。
+抓取成功率为 95.65 %，93 个 YCB 物体为 82.31 %（发布标准：93.3 % 和 77.7 %）；在整个摆放区域上为 93.75 % 和
+80.38 %。这是 2.3.0 的结果：2.0.0 的策略在 2.3.0 的物理参数下微调 300 次更新（2.0.0：96.84 % 和 80.27 %；
+整个区域 95.32 % 和 80.81 %）。冻结在 `tests/verified/lw_v0_o30.json` 中。
 
 ## 机器人控制器
 
@@ -284,10 +285,11 @@ xCore 控制器让关节沿时间最优、限制加加速度的轨迹运动，�
   - 力矩预算（`advancing_cap`）：手册给出的指尖力（四指 30 N，拇指 24 N）乘以手指伸直时各关节到其指尖垫的力臂：
     手指 MCP 2.8、PIP 1.6、DIP 0.45 N·m；拇指 CMC 和 MCP 1.8、IP 0.7 N·m；侧摆关节取其手指 MCP 的值；
   - 速度限制：交付的 URDF 中各关节的 velocity（侧摆 0.5–0.6 rad/s，其他关节 1.05–3.0 rad/s）；
-  - 每个关节的传动：驱动的力矩上限为力矩预算的 12 倍（与 O6 的手指相同），`kp` = 力矩上限 / 0.048 rad（O6 的
-    柔度），`kv` = `output_damping` = 关节惯量临界阻尼的 0.7 倍；粘性与关节阻尼之和为
+  - 每个关节的传动：`kp` = 12 × 力矩预算 / 0.048 rad（O6 手指的倍数和柔度），`kv` = `output_damping` =
+    关节惯量临界阻尼的 0.7 倍；驱动的力矩上限（自锁关节能保持的力矩）为 1.15 × 力矩预算 + 1 N·m（2.0.0：
+    12 倍预算），配合 1 N·m 的力矩保护，停转的关节最多保持其预算的 1.15 倍；粘性与关节阻尼之和为
     `budget / (1.25 × speed limit)`，使空载手指达到其速度限制；`shaft_inertia` 按上面的备用规则；
-  - 关节 armature 0.001，关节限位 `solimplimit` 0.95，接触参数与 LW-v0 中 O6 的相同。
+  - 关节 armature 0.001，关节限位 `solimplimit` 0.95，接触参数与 LW-v0 中 O6 的相同，摩擦除外：1.5（O6 为 4）。
 
   颜色依据产品渲染图：哑光白色和浅灰色外壳，指节、关节和腕环处为缎面和抛光金属，手背上有蓝色灯光。每只手 61 个
   凸碰撞块，每块最多 128 个顶点。单独做一根手指的侧摆时，几度后就会碰到相邻手指（CAD 中也如此）；各手指一起
@@ -375,6 +377,11 @@ LW-v0 保留了两个产品验证时的几何。以下问题推迟到后续工�
 改变了 LW-v0 的物理参数，即 O6（电机模型 `geared-shaft-v2`，关节限位 `solimplimit` 0.95；见
 [更新日志](../CHANGELOG.md#200)）。如需保留 1.x 的 O6，请固定一个 1.x 标签。
 
+**例外：2.3.0** 以次版本改变了 LW-v0 和 LW-v0 配 O30 灵巧手的物理参数：两个工作站的求解器选项（`discrete`
+积分器和 `impratio` 1000，部件自身的文件也一样），以及 O30 的驱动和接触（每个驱动的力矩上限为 1.15 × 力矩预算
++ 1 N·m，原为 12 倍预算；摩擦 1.5，原为 4）。路径、名称和几何形状与 2.0.0 相同。如需保留 2.0.0 的物理参数，
+请固定 `v2.0.0`（见[更新日志](../CHANGELOG.md#230)）。从 2.3.0 起，上述承诺针对 2.3.0 的物理参数。
+
 **2.x 中可能变化的内容：**
 
 - **次版本**（2.1.0）新增：新的机器人、部件和装配体，新文件，新名称。也可以修正颜色（可视网格的材质）。
@@ -407,7 +414,7 @@ MJCF 和网格本身由生成左手训练模型的脚本生成（右手用 `--si
 uv run --group test pytest
 ```
 
-CI 在 MuJoCo 3.17.0 和 4.0.1 上运行测试，并构建、安装 `linker-lw-v0` 包。
+CI 在 MuJoCo 3.17.0 和 4.2.0 上运行测试，并构建、安装 `linker-lw-v0` 包。
 
 **已验证的装配体是冻结的。** `tests/verified/<装配体>.json`（`lw_v0.json`、`l30_left_bench.json`）是装配体在初始姿态下、世界坐标系中编译后的物理
 （刚体、关节、驱动、耦合、接触、碰撞形状、选项、可视几何）及其部件的控制器数据。改变它的部件修改会使测试失败。如果这一改变是有意的，
