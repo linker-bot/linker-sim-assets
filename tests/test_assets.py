@@ -142,10 +142,15 @@ def test_urdf_matches_mjcf(urdf):
     links, joints = read_urdf(urdf)
     moving = {n: j for n, j in joints.items() if j.get("type") != "fixed"}
 
-    # The same links (bodies) and the same moving joints.
+    # The same links (bodies) and the same moving joints; a spring joint (stiffness, no actuator:
+    # a rubber pad's) is fixed in the URDF, which has no springs.
     bodies = {body_name(model, b) for b in range(model.nbody)}
     assert set(links) == bodies - ({"world"} - set(links))
-    assert set(moving) == {model.joint(j).name for j in range(model.njnt)}
+    actuated = {model.actuator_trnid[u][0] for u in range(model.nu)}
+    springs = {model.joint(j).name for j in range(model.njnt) if model.jnt_stiffness[j] > 0 and j not in actuated}
+    assert set(moving) == {model.joint(j).name for j in range(model.njnt)} - springs
+    fixed = {j.find("child").get("link") for j in joints.values() if j.get("type") == "fixed"}
+    assert {body_name(model, model.jnt_bodyid[model.joint(n).id]) for n in springs} <= fixed
 
     # Joint by joint: type, range, effort where the MJCF limits force.
     for name, j in moving.items():
@@ -418,7 +423,9 @@ def test_right_is_the_left_mirrored(hand):
         np.testing.assert_allclose(full(right, r), MIRROR @ full(left, b) @ MIRROR, atol=1e-15)
     for j in range(left.njnt):
         r = m["joint"][j]
-        np.testing.assert_allclose(right.jnt_axis[r], -MIRROR @ left.jnt_axis[j], atol=1e-12)
+        # a hinge's axis is a rotation, which a mirror reverses; a slide's is a direction
+        sign = 1 if left.jnt_type[j] == mujoco.mjtJoint.mjJNT_SLIDE else -1
+        np.testing.assert_allclose(right.jnt_axis[r], sign * MIRROR @ left.jnt_axis[j], atol=1e-12)
         np.testing.assert_array_equal(right.jnt_range[r], left.jnt_range[j])
     dofs = [right.jnt_dofadr[m["joint"][j]] for j in range(left.njnt)]
     for key in ("dof_armature", "dof_damping", "dof_frictionloss"):
@@ -696,6 +703,22 @@ def test_verified_assembly_is_unchanged(folder):
     now = json.loads(json.dumps(verified.summary(folder / f"{folder.name}.xml")))
     problems = verified.differences(json.loads(frozen.read_text()), now)
     assert not problems, "\n".join(problems[:20])
+
+
+@pytest.mark.parametrize("folder", ASSEMBLIES, ids=rel)
+def test_assembly_reaches_isaac_intact(folder):
+    """The assembly uses only what the MJCF -> USD -> Newton path of linker-sim-isaac carries
+    completely: mesh, box and sphere geoms, one joint per body (Newton merges stacked joints),
+    no tendons, and linear joint springs and dampers (the converter keeps a polynomial's first
+    coefficient only)."""
+    m = mujoco.MjModel.from_xml_path(str(folder / f"{folder.name}.xml"))
+    shapes = {int(t) for t in (mujoco.mjtGeom.mjGEOM_MESH, mujoco.mjtGeom.mjGEOM_BOX, mujoco.mjtGeom.mjGEOM_SPHERE)}
+    assert set(m.geom_type.tolist()) <= shapes, set(m.geom_type.tolist()) - shapes
+    bodies = m.jnt_bodyid.tolist()
+    assert len(bodies) == len(set(bodies)), "a body with more than one joint"
+    assert m.ntendon == 0
+    for poly in ("jnt_stiffnesspoly", "dof_dampingpoly"):  # MuJoCo 4.2 on
+        assert not np.any(getattr(m, poly, 0)), poly
 
 
 def test_frozen_contact_mixing():
