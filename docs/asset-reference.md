@@ -318,11 +318,13 @@ Each hand folder has `<hand>_left.urdf`, `<hand>_left.xml`, the same for the rig
     CMC and MCP 1.8, IP 0.7 N·m; the side-swing joints take their finger's MCP value;
   - speed limit: the delivery's URDF velocity of each joint (0.5–0.6 rad/s side-swings, 1.05–3.0 rad/s
     the others);
-  - the transmission per joint: the drive's force limit is 12 × the budget (as the O6's fingers),
-    `kp` = force limit / 0.048 rad (the O6's compliance), `kv` = `output_damping` = 0.7 × the critical
-    damping of the joint's inertia; viscosity and joint damping together `budget / (1.25 × speed limit)`,
+  - the transmission per joint: `kp` = 12 × the budget / 0.048 rad (the O6's finger ratio and
+    compliance), `kv` = `output_damping` = 0.7 × the critical damping of the joint's inertia; the
+    drive's force limit, what a self-locked joint holds, is 1.15 × the budget + 1 N·m (2.0.0: 12 × the
+    budget), so with the 1 N·m torque guard a stalled joint holds at most 1.15 × its budget; viscosity and joint damping together `budget / (1.25 × speed limit)`,
     so the unloaded finger reaches its speed limit; `shaft_inertia` by the fallback rule;
-  - joint armature 0.001, joint limits `solimplimit` 0.95, contact settings as the O6's in LW-v0.
+  - joint armature 0.001, joint limits `solimplimit` 0.95, contact settings as the O6's in LW-v0
+    except friction: 1.5 (the O6: 4).
 
   Coloured after the product renders: matte white and light grey shells, satin and polished metal at the
   knuckles, joints and wrist ring, the blue light on the back. 61 convex collision pieces per hand, at most
