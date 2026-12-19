@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="o6_right">
   <compiler discardvisual="false" autolimits="true" angle="radian" eulerseq="XYZ" />
-  <option timestep="0.0020833333333333333" integrator="implicitfast" solver="Newton" iterations="30" ls_iterations="50" cone="elliptic" impratio="10" />
+  <option timestep="0.0020833333333333333" integrator="discrete" solver="Newton" iterations="30" ls_iterations="50" cone="elliptic" impratio="1000" />
   <size nconmax="256" njmax="512" />
   <default>
     <default class="hand_linkerhand_o6_visual">

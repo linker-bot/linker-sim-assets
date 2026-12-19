@@ -58,7 +58,7 @@ files are committed, so you can load them without running anything.
 | Joints | Per side: 7 arm joints, 6 driven hand joints, 5 hand joints coupled to them; 36 in total |
 | Drives | Position drives on the 7 arm joints and 6 hand joints per side (`<actuator>`) |
 | Home pose | Keyframe `home` in `lw_v0.xml` |
-| Physics | 480 Hz (`timestep` 1/480 s), implicit-fast, Newton solver, elliptic friction cone; in `<option>` of `lw_v0.xml` |
+| Physics | 480 Hz (`timestep` 1/480 s), discrete-time integrator (`discrete`), Newton solver, elliptic friction cone, `impratio` 1000; in `<option>` of `lw_v0.xml` |
 
 Cameras (`<camera>` in the camera parts; the camera looks along its optical body's +z, image x right,
 y down, as in OpenCV):
@@ -137,7 +137,7 @@ disc from the tool point to the O30's mounting face ([MOUNTS.md](../MOUNTS.md)).
 | Joints | Per side: 7 arm joints and 20 hand joints, all driven; 54 in total |
 | Drives | Position drives on the 7 arm joints and the 20 hand joints per side, in joint order |
 | Home pose | Keyframe `home` in `lw_v0_o30.xml`: LW-v0's arm poses, every hand joint at 0 (or its lower limit where that is just above 0) |
-| Physics | LW-v0's: 480 Hz, implicit-fast, Newton solver, elliptic friction cone |
+| Physics | LW-v0's: 480 Hz, `discrete`, Newton solver, elliptic friction cone, `impratio` 1000 |
 | Cameras | LW-v0's |
 
 The O30's drives are modelled (see [Hands](#hands) and [Hand motor](#hand-motor-handshandmotoryaml)):
