@@ -104,7 +104,7 @@
   </link>
   <joint name="left/hand_lh_thumb_mcp" type="revolute"><parent link="left/hand_lh_thumb_metacarpals_base2"/><child link="left/hand_lh_thumb_proximal"/><origin xyz="0.0009 0.0029895 0.015526" rpy="0.08505903 0 0"/><axis xyz="-1 0 0"/><limit lower="0.00284505" upper="1.56492159" effort="3.07" velocity="2.489412"/><dynamics damping="0.289225" friction="0"/></joint>
   <link name="left/hand_lh_thumb_distal">
-    <inertial><origin xyz="-1.1572e-06 -0.0035103 0.023266" rpy="0.000196357961 0.0162349603 1.569216593"/><mass value="0.0138"/><inertia ixx="1.864742319e-06" ixy="0" ixz="0" iyy="1.775689836e-06" iyz="0" izz="6.008121449e-07"/></inertial>
+    <inertial><origin xyz="-1.227931775e-06 -0.003623403338 0.0232113533" rpy="0.0002036458781 0.01114958651 1.569349833"/><mass value="0.01361615781"/><inertia ixx="1.859860715e-06" ixy="0" ixz="0" iyy="1.757908111e-06" iyz="0" izz="5.862574191e-07"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_thumb_distal_0_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_thumb_distal_1_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_thumb_distal_metal_vis.obj"/></geometry></visual>
@@ -112,6 +112,42 @@
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_thumb_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_thumb_ip" type="revolute"><parent link="left/hand_lh_thumb_proximal"/><child link="left/hand_lh_thumb_distal"/><origin xyz="-5.4165e-05 0.0014839 0.046548" rpy="-0.04450244 0 0"/><axis xyz="-1 0 0"/><limit lower="0.00031067" upper="1.66227241" effort="1.805" velocity="2.739731"/><dynamics damping="0.1022" friction="0"/></joint>
+  <link name="left/hand_lh_thumb_distal_pad_x">
+    <inertial><origin xyz="0 0 0.000516" rpy="0 0 0"/><mass value="4.596054831e-05"/><inertia ixx="4.136449348e-10" ixy="0" ixz="0" iyy="4.136449348e-10" iyz="0" izz="4.136449348e-10"/></inertial>
+  </link>
+  <joint name="left/hand_lh_thumb_distal_pad_x_fixed" type="fixed"><parent link="left/hand_lh_thumb_distal"/><child link="left/hand_lh_thumb_distal_pad_x"/><origin xyz="4.06339857e-06 0.00435157225 0.0272821795" rpy="-1.51030448 0.001259809388 4.114709786e-05"/></joint>
+  <link name="left/hand_lh_thumb_distal_pad_y">
+    <inertial><origin xyz="0 0 0.000516" rpy="0 0 0"/><mass value="4.596054831e-05"/><inertia ixx="4.136449348e-10" ixy="0" ixz="0" iyy="4.136449348e-10" iyz="0" izz="4.136449348e-10"/></inertial>
+  </link>
+  <joint name="left/hand_lh_thumb_distal_pad_y_fixed" type="fixed"><parent link="left/hand_lh_thumb_distal_pad_x"/><child link="left/hand_lh_thumb_distal_pad_y"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="left/hand_lh_thumb_distal_pad_spin">
+    <inertial><origin xyz="0 0 0.000516" rpy="0 0 0"/><mass value="4.596054831e-05"/><inertia ixx="4.136449348e-10" ixy="0" ixz="0" iyy="4.136449348e-10" iyz="0" izz="4.136449348e-10"/></inertial>
+  </link>
+  <joint name="left/hand_lh_thumb_distal_pad_spin_fixed" type="fixed"><parent link="left/hand_lh_thumb_distal_pad_y"/><child link="left/hand_lh_thumb_distal_pad_spin"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="left/hand_lh_thumb_distal_pad">
+    <inertial><origin xyz="0 0 0.000516" rpy="0 0 0"/><mass value="4.596054831e-05"/><inertia ixx="4.136449348e-10" ixy="0" ixz="0" iyy="4.136449348e-10" iyz="0" izz="4.136449348e-10"/></inertial>
+    <collision><origin xyz="-0.00162961 0.00478222 -0.0044849434" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 0.00478222 -0.0044482695" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0.00162961 0.00478222 -0.0044849434" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="-0.00162961 0.00217402 -0.00445472537" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 0.00217402 -0.00441805147" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0.00162961 0.00217402 -0.00445472537" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="-0.00162961 0 -0.0044496739" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.004413" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0.00162961 0 -0.0044496739" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="-0.00162961 -0.00258577 -0.0044710082" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 -0.00258577 -0.0044343343" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0.00162961 -0.00258577 -0.0044710082" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="-0.00162961 -0.00475075 -0.0044946505" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 -0.00475075 -0.0044579766" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0.00162961 -0.00475075 -0.0044946505" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 0.009 -0.004573" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 0.013 -0.004673" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 0.0183 -0.004883" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 -0.008 -0.004663" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 -0.0122 -0.005053" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+  </link>
+  <joint name="left/hand_lh_thumb_distal_pad_fixed" type="fixed"><parent link="left/hand_lh_thumb_distal_pad_spin"/><child link="left/hand_lh_thumb_distal_pad"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
   <link name="left/hand_lh_index_metacarpals">
     <inertial><origin xyz="-0.010541 4.062e-05 -0.0013991" rpy="-0.03185127203 -0.006946593842 1.379295865"/><mass value="0.029"/><inertia ixx="2.576055686e-06" ixy="0" ixz="0" iyy="2.209470913e-06" iyz="0" izz="1.123301401e-06"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_index_metacarpals_0_col.obj"/></geometry></collision>
@@ -140,7 +176,7 @@
   </link>
   <joint name="left/hand_lh_index_pip" type="revolute"><parent link="left/hand_lh_index_proximal"/><child link="left/hand_lh_index_middle"/><origin xyz="0 0 0.039699" rpy="0 0.01241137 0"/><axis xyz="0 1 0"/><limit lower="0.00167878" upper="1.58533255" effort="2.84" velocity="2.521783"/><dynamics damping="0.253789" friction="0"/></joint>
   <link name="left/hand_lh_index_distal">
-    <inertial><origin xyz="-0.0035378 -3.3618e-06 0.012017" rpy="0.000146818223 -0.1025072921 0.0003027076132"/><mass value="0.0073"/><inertia ixx="4.945070978e-07" ixy="0" ixz="0" iyy="4.175109e-07" iyz="0" izz="1.977928022e-07"/></inertial>
+    <inertial><origin xyz="-0.003740579836 -3.465104618e-06 0.01189482181" rpy="0.0001490871447 -0.1187991072 0.0003326796523"/><mass value="0.007075606996"/><inertia ixx="4.902303178e-07" ixy="0" ixz="0" iyy="4.025901358e-07" iyz="0" izz="1.851292798e-07"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_index_distal_0_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_index_distal_1_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_index_distal_2_col.obj"/></geometry></collision>
@@ -149,6 +185,39 @@
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_index_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_index_dip" type="revolute"><parent link="left/hand_lh_index_middle"/><child link="left/hand_lh_index_distal"/><origin xyz="0 0 0.0375" rpy="0 -0.0084404 0"/><axis xyz="0 1 0"/><limit lower="-0.00072447" upper="1.62792954" effort="1.5175" velocity="2.542153"/><dynamics damping="0.070806" friction="0"/></joint>
+  <link name="left/hand_lh_index_distal_pad_x">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="left/hand_lh_index_distal_pad_x_fixed" type="fixed"><parent link="left/hand_lh_index_distal"/><child link="left/hand_lh_index_distal_pad_x"/><origin xyz="0.00128980961 -2.83323512e-06 0.0155971282" rpy="-1.398613375 0.0008516159335 -1.568906204"/></joint>
+  <link name="left/hand_lh_index_distal_pad_y">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="left/hand_lh_index_distal_pad_y_fixed" type="fixed"><parent link="left/hand_lh_index_distal_pad_x"/><child link="left/hand_lh_index_distal_pad_y"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="left/hand_lh_index_distal_pad_spin">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="left/hand_lh_index_distal_pad_spin_fixed" type="fixed"><parent link="left/hand_lh_index_distal_pad_y"/><child link="left/hand_lh_index_distal_pad_spin"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="left/hand_lh_index_distal_pad">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+    <collision><origin xyz="-0.00202203 0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00418993 -0.001589633" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00209496 -0.001494478" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.00146276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 -0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00215812 -0.001537368" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 -0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00431625 -0.001761194" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.0072 -0.00191276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.0065 -0.00222276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+  </link>
+  <joint name="left/hand_lh_index_distal_pad_fixed" type="fixed"><parent link="left/hand_lh_index_distal_pad_spin"/><child link="left/hand_lh_index_distal_pad"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
   <link name="left/hand_lh_middle_metacarpals">
     <inertial><origin xyz="-0.010541 4.062e-05 -0.0013991" rpy="-0.03185127203 -0.006946593842 1.379295865"/><mass value="0.029"/><inertia ixx="2.576055686e-06" ixy="0" ixz="0" iyy="2.209470913e-06" iyz="0" izz="1.123301401e-06"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_middle_metacarpals_0_col.obj"/></geometry></collision>
@@ -177,7 +246,7 @@
   </link>
   <joint name="left/hand_lh_middle_pip" type="revolute"><parent link="left/hand_lh_middle_proximal"/><child link="left/hand_lh_middle_middle"/><origin xyz="0 0 0.039699" rpy="0 0.01965704 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.58389258" effort="2.84" velocity="2.524619"/><dynamics damping="0.253504" friction="0"/></joint>
   <link name="left/hand_lh_middle_distal">
-    <inertial><origin xyz="-0.0035378 -3.3618e-06 0.012017" rpy="0.000146818223 -0.1025072921 0.0003027076132"/><mass value="0.0073"/><inertia ixx="4.945070978e-07" ixy="0" ixz="0" iyy="4.175109e-07" iyz="0" izz="1.977928022e-07"/></inertial>
+    <inertial><origin xyz="-0.003740579836 -3.465104618e-06 0.01189482181" rpy="0.0001490871447 -0.1187991072 0.0003326796523"/><mass value="0.007075606996"/><inertia ixx="4.902303178e-07" ixy="0" ixz="0" iyy="4.025901358e-07" iyz="0" izz="1.851292798e-07"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_middle_distal_0_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_middle_distal_1_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_middle_distal_2_col.obj"/></geometry></collision>
@@ -186,6 +255,39 @@
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_middle_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_middle_dip" type="revolute"><parent link="left/hand_lh_middle_middle"/><child link="left/hand_lh_middle_distal"/><origin xyz="0 0 0.0375" rpy="0 -0.00168057 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.63906115" effort="1.5175" velocity="2.589495"/><dynamics damping="0.069512" friction="0"/></joint>
+  <link name="left/hand_lh_middle_distal_pad_x">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="left/hand_lh_middle_distal_pad_x_fixed" type="fixed"><parent link="left/hand_lh_middle_distal"/><child link="left/hand_lh_middle_distal_pad_x"/><origin xyz="0.00128980961 -2.83323512e-06 0.0155971282" rpy="-1.398613375 0.0008516159335 -1.568906204"/></joint>
+  <link name="left/hand_lh_middle_distal_pad_y">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="left/hand_lh_middle_distal_pad_y_fixed" type="fixed"><parent link="left/hand_lh_middle_distal_pad_x"/><child link="left/hand_lh_middle_distal_pad_y"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="left/hand_lh_middle_distal_pad_spin">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="left/hand_lh_middle_distal_pad_spin_fixed" type="fixed"><parent link="left/hand_lh_middle_distal_pad_y"/><child link="left/hand_lh_middle_distal_pad_spin"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="left/hand_lh_middle_distal_pad">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+    <collision><origin xyz="-0.00202203 0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00418993 -0.001589633" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00209496 -0.001494478" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.00146276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 -0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00215812 -0.001537368" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 -0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00431625 -0.001761194" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.0072 -0.00191276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.0065 -0.00222276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+  </link>
+  <joint name="left/hand_lh_middle_distal_pad_fixed" type="fixed"><parent link="left/hand_lh_middle_distal_pad_spin"/><child link="left/hand_lh_middle_distal_pad"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
   <link name="left/hand_lh_ring_metacarpals">
     <inertial><origin xyz="-0.010541 4.062e-05 -0.0013991" rpy="-0.03185127203 -0.006946593842 1.379295865"/><mass value="0.029"/><inertia ixx="2.576055686e-06" ixy="0" ixz="0" iyy="2.209470913e-06" iyz="0" izz="1.123301401e-06"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_ring_metacarpals_0_col.obj"/></geometry></collision>
@@ -214,7 +316,7 @@
   </link>
   <joint name="left/hand_lh_ring_pip" type="revolute"><parent link="left/hand_lh_ring_proximal"/><child link="left/hand_lh_ring_middle"/><origin xyz="0 0 0.039699" rpy="0 0.0297075 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.57732871" effort="2.84" velocity="2.519847"/><dynamics damping="0.253984" friction="0"/></joint>
   <link name="left/hand_lh_ring_distal">
-    <inertial><origin xyz="-0.0035378 -3.3618e-06 0.012017" rpy="0.000146818223 -0.1025072921 0.0003027076132"/><mass value="0.0073"/><inertia ixx="4.945070978e-07" ixy="0" ixz="0" iyy="4.175109e-07" iyz="0" izz="1.977928022e-07"/></inertial>
+    <inertial><origin xyz="-0.003740579836 -3.465104618e-06 0.01189482181" rpy="0.0001490871447 -0.1187991072 0.0003326796523"/><mass value="0.007075606996"/><inertia ixx="4.902303178e-07" ixy="0" ixz="0" iyy="4.025901358e-07" iyz="0" izz="1.851292798e-07"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_ring_distal_0_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_ring_distal_1_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_ring_distal_2_col.obj"/></geometry></collision>
@@ -223,6 +325,39 @@
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_ring_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_ring_dip" type="revolute"><parent link="left/hand_lh_ring_middle"/><child link="left/hand_lh_ring_distal"/><origin xyz="0 0 0.0375" rpy="0 0.00207766 0"/><axis xyz="0 1 0"/><limit lower="0.00132728" upper="1.60837673" effort="1.5175" velocity="2.617503"/><dynamics damping="0.068768" friction="0"/></joint>
+  <link name="left/hand_lh_ring_distal_pad_x">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="left/hand_lh_ring_distal_pad_x_fixed" type="fixed"><parent link="left/hand_lh_ring_distal"/><child link="left/hand_lh_ring_distal_pad_x"/><origin xyz="0.00128980961 -2.83323512e-06 0.0155971282" rpy="-1.398613375 0.0008516159335 -1.568906204"/></joint>
+  <link name="left/hand_lh_ring_distal_pad_y">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="left/hand_lh_ring_distal_pad_y_fixed" type="fixed"><parent link="left/hand_lh_ring_distal_pad_x"/><child link="left/hand_lh_ring_distal_pad_y"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="left/hand_lh_ring_distal_pad_spin">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="left/hand_lh_ring_distal_pad_spin_fixed" type="fixed"><parent link="left/hand_lh_ring_distal_pad_y"/><child link="left/hand_lh_ring_distal_pad_spin"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="left/hand_lh_ring_distal_pad">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+    <collision><origin xyz="-0.00202203 0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00418993 -0.001589633" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00209496 -0.001494478" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.00146276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 -0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00215812 -0.001537368" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 -0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00431625 -0.001761194" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.0072 -0.00191276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.0065 -0.00222276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+  </link>
+  <joint name="left/hand_lh_ring_distal_pad_fixed" type="fixed"><parent link="left/hand_lh_ring_distal_pad_spin"/><child link="left/hand_lh_ring_distal_pad"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
   <link name="left/hand_lh_pinky_metacarpals">
     <inertial><origin xyz="-0.010541 4.062e-05 -0.0013991" rpy="-0.03185127203 -0.006946593842 1.379295865"/><mass value="0.029"/><inertia ixx="2.576055686e-06" ixy="0" ixz="0" iyy="2.209470913e-06" iyz="0" izz="1.123301401e-06"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_pinky_metacarpals_0_col.obj"/></geometry></collision>
@@ -251,7 +386,7 @@
   </link>
   <joint name="left/hand_lh_pinky_pip" type="revolute"><parent link="left/hand_lh_pinky_proximal"/><child link="left/hand_lh_pinky_middle"/><origin xyz="0 0 0.039699" rpy="0 0.01993805 0"/><axis xyz="0 1 0"/><limit lower="0.00326422" upper="1.54286376" effort="2.84" velocity="2.542753"/><dynamics damping="0.251696" friction="0"/></joint>
   <link name="left/hand_lh_pinky_distal">
-    <inertial><origin xyz="-0.0035378 -3.3618e-06 0.012017" rpy="0.000146818223 -0.1025072921 0.0003027076132"/><mass value="0.0073"/><inertia ixx="4.945070978e-07" ixy="0" ixz="0" iyy="4.175109e-07" iyz="0" izz="1.977928022e-07"/></inertial>
+    <inertial><origin xyz="-0.003740579836 -3.465104618e-06 0.01189482181" rpy="0.0001490871447 -0.1187991072 0.0003326796523"/><mass value="0.007075606996"/><inertia ixx="4.902303178e-07" ixy="0" ixz="0" iyy="4.025901358e-07" iyz="0" izz="1.851292798e-07"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_pinky_distal_0_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_pinky_distal_1_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/lh_pinky_distal_2_col.obj"/></geometry></collision>
@@ -260,6 +395,39 @@
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/lh_pinky_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="left/hand_lh_pinky_dip" type="revolute"><parent link="left/hand_lh_pinky_middle"/><child link="left/hand_lh_pinky_distal"/><origin xyz="0 0 0.0375" rpy="0 -0.01013483 0"/><axis xyz="0 1 0"/><limit lower="-0.0042744" upper="1.59803728" effort="1.5175" velocity="2.636975"/><dynamics damping="0.06826" friction="0"/></joint>
+  <link name="left/hand_lh_pinky_distal_pad_x">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="left/hand_lh_pinky_distal_pad_x_fixed" type="fixed"><parent link="left/hand_lh_pinky_distal"/><child link="left/hand_lh_pinky_distal_pad_x"/><origin xyz="0.00128980961 -2.83323512e-06 0.0155971282" rpy="-1.398613375 0.0008516159335 -1.568906204"/></joint>
+  <link name="left/hand_lh_pinky_distal_pad_y">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="left/hand_lh_pinky_distal_pad_y_fixed" type="fixed"><parent link="left/hand_lh_pinky_distal_pad_x"/><child link="left/hand_lh_pinky_distal_pad_y"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="left/hand_lh_pinky_distal_pad_spin">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="left/hand_lh_pinky_distal_pad_spin_fixed" type="fixed"><parent link="left/hand_lh_pinky_distal_pad_y"/><child link="left/hand_lh_pinky_distal_pad_spin"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="left/hand_lh_pinky_distal_pad">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+    <collision><origin xyz="-0.00202203 0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00418993 -0.001589633" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00209496 -0.001494478" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.00146276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 -0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00215812 -0.001537368" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 -0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00431625 -0.001761194" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.0072 -0.00191276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.0065 -0.00222276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+  </link>
+  <joint name="left/hand_lh_pinky_distal_pad_fixed" type="fixed"><parent link="left/hand_lh_pinky_distal_pad_spin"/><child link="left/hand_lh_pinky_distal_pad"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
   <link name="left/bracket_bracket_link">
     <inertial><origin xyz="-0.01704876602 0.01866011579 0.01138020965" rpy="-1.184728989 -1.522280791 3.021542869"/><mass value="0.028999999"/><inertia ixx="4.099697872e-05" ixy="0" ixz="0" iyy="2.966360178e-05" iyz="0" izz="1.263849606e-05"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../brackets/gemini335l_wrist/meshes/visual/left_bracket_link_vis.obj"/></geometry></visual>
@@ -397,7 +565,7 @@
   </link>
   <joint name="right/hand_rh_thumb_mcp" type="revolute"><parent link="right/hand_rh_thumb_metacarpals_base2"/><child link="right/hand_rh_thumb_proximal"/><origin xyz="0.0009 -0.0029895 0.015526" rpy="-0.08505903 0 0"/><axis xyz="1 0 0"/><limit lower="0.00284505" upper="1.56492159" effort="3.07" velocity="2.489412"/><dynamics damping="0.289225" friction="0"/></joint>
   <link name="right/hand_rh_thumb_distal">
-    <inertial><origin xyz="-1.1572e-06 0.0035103 0.023266" rpy="0.000196357961 -0.0162349603 1.572376061"/><mass value="0.0138"/><inertia ixx="1.864742319e-06" ixy="0" ixz="0" iyy="1.775689836e-06" iyz="0" izz="6.008121449e-07"/></inertial>
+    <inertial><origin xyz="-1.227931775e-06 0.003623403338 0.0232113533" rpy="0.0002036458781 -0.01114958651 1.57224282"/><mass value="0.01361615781"/><inertia ixx="1.859860715e-06" ixy="0" ixz="0" iyy="1.757908111e-06" iyz="0" izz="5.862574191e-07"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_thumb_distal_0_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_thumb_distal_1_col.obj"/></geometry></collision>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_thumb_distal_metal_vis.obj"/></geometry></visual>
@@ -405,6 +573,42 @@
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_thumb_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_thumb_ip" type="revolute"><parent link="right/hand_rh_thumb_proximal"/><child link="right/hand_rh_thumb_distal"/><origin xyz="-5.4165e-05 -0.0014839 0.046548" rpy="0.04450244 0 0"/><axis xyz="1 0 0"/><limit lower="0.00031067" upper="1.66227241" effort="1.805" velocity="2.739731"/><dynamics damping="0.1022" friction="0"/></joint>
+  <link name="right/hand_rh_thumb_distal_pad_x">
+    <inertial><origin xyz="0 0 0.000516" rpy="0 0 0"/><mass value="4.596054831e-05"/><inertia ixx="4.136449348e-10" ixy="0" ixz="0" iyy="4.136449348e-10" iyz="0" izz="4.136449348e-10"/></inertial>
+  </link>
+  <joint name="right/hand_rh_thumb_distal_pad_x_fixed" type="fixed"><parent link="right/hand_rh_thumb_distal"/><child link="right/hand_rh_thumb_distal_pad_x"/><origin xyz="4.06339857e-06 -0.00435157225 0.0272821795" rpy="1.51030448 0.001259809388 -4.114709786e-05"/></joint>
+  <link name="right/hand_rh_thumb_distal_pad_y">
+    <inertial><origin xyz="0 0 0.000516" rpy="0 0 0"/><mass value="4.596054831e-05"/><inertia ixx="4.136449348e-10" ixy="0" ixz="0" iyy="4.136449348e-10" iyz="0" izz="4.136449348e-10"/></inertial>
+  </link>
+  <joint name="right/hand_rh_thumb_distal_pad_y_fixed" type="fixed"><parent link="right/hand_rh_thumb_distal_pad_x"/><child link="right/hand_rh_thumb_distal_pad_y"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="right/hand_rh_thumb_distal_pad_spin">
+    <inertial><origin xyz="0 0 0.000516" rpy="0 0 0"/><mass value="4.596054831e-05"/><inertia ixx="4.136449348e-10" ixy="0" ixz="0" iyy="4.136449348e-10" iyz="0" izz="4.136449348e-10"/></inertial>
+  </link>
+  <joint name="right/hand_rh_thumb_distal_pad_spin_fixed" type="fixed"><parent link="right/hand_rh_thumb_distal_pad_y"/><child link="right/hand_rh_thumb_distal_pad_spin"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="right/hand_rh_thumb_distal_pad">
+    <inertial><origin xyz="0 0 0.000516" rpy="0 0 0"/><mass value="4.596054831e-05"/><inertia ixx="4.136449348e-10" ixy="0" ixz="0" iyy="4.136449348e-10" iyz="0" izz="4.136449348e-10"/></inertial>
+    <collision><origin xyz="-0.00162961 -0.00478222 -0.0044849434" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 -0.00478222 -0.0044482695" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0.00162961 -0.00478222 -0.0044849434" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="-0.00162961 -0.00217402 -0.00445472537" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 -0.00217402 -0.00441805147" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0.00162961 -0.00217402 -0.00445472537" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="-0.00162961 0 -0.0044496739" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.004413" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0.00162961 0 -0.0044496739" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="-0.00162961 0.00258577 -0.0044710082" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 0.00258577 -0.0044343343" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0.00162961 0.00258577 -0.0044710082" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="-0.00162961 0.00475075 -0.0044946505" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 0.00475075 -0.0044579766" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0.00162961 0.00475075 -0.0044946505" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 -0.009 -0.004573" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 -0.013 -0.004673" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 -0.0183 -0.004883" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 0.008 -0.004663" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+    <collision><origin xyz="0 0.0122 -0.005053" rpy="0 0 0"/><geometry><sphere radius="0.00545"/></geometry></collision>
+  </link>
+  <joint name="right/hand_rh_thumb_distal_pad_fixed" type="fixed"><parent link="right/hand_rh_thumb_distal_pad_spin"/><child link="right/hand_rh_thumb_distal_pad"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
   <link name="right/hand_rh_index_metacarpals">
     <inertial><origin xyz="-0.010541 -4.062e-05 -0.0013991" rpy="-0.03185127203 0.006946593842 1.762296789"/><mass value="0.029"/><inertia ixx="2.576055686e-06" ixy="0" ixz="0" iyy="2.209470913e-06" iyz="0" izz="1.123301401e-06"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_index_metacarpals_0_col.obj"/></geometry></collision>
@@ -433,7 +637,7 @@
   </link>
   <joint name="right/hand_rh_index_pip" type="revolute"><parent link="right/hand_rh_index_proximal"/><child link="right/hand_rh_index_middle"/><origin xyz="0 0 0.039699" rpy="0 0.01241137 0"/><axis xyz="0 1 0"/><limit lower="0.00167878" upper="1.58533255" effort="2.84" velocity="2.521783"/><dynamics damping="0.253789" friction="0"/></joint>
   <link name="right/hand_rh_index_distal">
-    <inertial><origin xyz="-0.0035378 3.3618e-06 0.012017" rpy="-0.000146818223 -0.1025072921 -0.0003027076132"/><mass value="0.0073"/><inertia ixx="4.945070978e-07" ixy="0" ixz="0" iyy="4.175109e-07" iyz="0" izz="1.977928022e-07"/></inertial>
+    <inertial><origin xyz="-0.003740579836 3.465104618e-06 0.01189482181" rpy="-0.0001490871447 -0.1187991072 -0.0003326796523"/><mass value="0.007075606996"/><inertia ixx="4.902303178e-07" ixy="0" ixz="0" iyy="4.025901358e-07" iyz="0" izz="1.851292798e-07"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_index_distal_0_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_index_distal_1_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_index_distal_2_col.obj"/></geometry></collision>
@@ -442,6 +646,39 @@
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_index_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_index_dip" type="revolute"><parent link="right/hand_rh_index_middle"/><child link="right/hand_rh_index_distal"/><origin xyz="0 0 0.0375" rpy="0 -0.0084404 0"/><axis xyz="0 1 0"/><limit lower="-0.00072447" upper="1.62792954" effort="1.5175" velocity="2.542153"/><dynamics damping="0.070806" friction="0"/></joint>
+  <link name="right/hand_rh_index_distal_pad_x">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="right/hand_rh_index_distal_pad_x_fixed" type="fixed"><parent link="right/hand_rh_index_distal"/><child link="right/hand_rh_index_distal_pad_x"/><origin xyz="0.00128980961 2.83323512e-06 0.0155971282" rpy="1.398613375 0.0008516159335 1.568906204"/></joint>
+  <link name="right/hand_rh_index_distal_pad_y">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="right/hand_rh_index_distal_pad_y_fixed" type="fixed"><parent link="right/hand_rh_index_distal_pad_x"/><child link="right/hand_rh_index_distal_pad_y"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="right/hand_rh_index_distal_pad_spin">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="right/hand_rh_index_distal_pad_spin_fixed" type="fixed"><parent link="right/hand_rh_index_distal_pad_y"/><child link="right/hand_rh_index_distal_pad_spin"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="right/hand_rh_index_distal_pad">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+    <collision><origin xyz="-0.00202203 -0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00418993 -0.001589633" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 -0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00209496 -0.001494478" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.00146276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00215812 -0.001537368" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00431625 -0.001761194" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.0072 -0.00191276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.0065 -0.00222276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+  </link>
+  <joint name="right/hand_rh_index_distal_pad_fixed" type="fixed"><parent link="right/hand_rh_index_distal_pad_spin"/><child link="right/hand_rh_index_distal_pad"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
   <link name="right/hand_rh_middle_metacarpals">
     <inertial><origin xyz="-0.010541 -4.062e-05 -0.0013991" rpy="-0.03185127203 0.006946593842 1.762296789"/><mass value="0.029"/><inertia ixx="2.576055686e-06" ixy="0" ixz="0" iyy="2.209470913e-06" iyz="0" izz="1.123301401e-06"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_middle_metacarpals_0_col.obj"/></geometry></collision>
@@ -470,7 +707,7 @@
   </link>
   <joint name="right/hand_rh_middle_pip" type="revolute"><parent link="right/hand_rh_middle_proximal"/><child link="right/hand_rh_middle_middle"/><origin xyz="0 0 0.039699" rpy="0 0.01965704 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.58389258" effort="2.84" velocity="2.524619"/><dynamics damping="0.253504" friction="0"/></joint>
   <link name="right/hand_rh_middle_distal">
-    <inertial><origin xyz="-0.0035378 3.3618e-06 0.012017" rpy="-0.000146818223 -0.1025072921 -0.0003027076132"/><mass value="0.0073"/><inertia ixx="4.945070978e-07" ixy="0" ixz="0" iyy="4.175109e-07" iyz="0" izz="1.977928022e-07"/></inertial>
+    <inertial><origin xyz="-0.003740579836 3.465104618e-06 0.01189482181" rpy="-0.0001490871447 -0.1187991072 -0.0003326796523"/><mass value="0.007075606996"/><inertia ixx="4.902303178e-07" ixy="0" ixz="0" iyy="4.025901358e-07" iyz="0" izz="1.851292798e-07"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_middle_distal_0_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_middle_distal_1_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_middle_distal_2_col.obj"/></geometry></collision>
@@ -479,6 +716,39 @@
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_middle_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_middle_dip" type="revolute"><parent link="right/hand_rh_middle_middle"/><child link="right/hand_rh_middle_distal"/><origin xyz="0 0 0.0375" rpy="0 -0.00168057 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.63906115" effort="1.5175" velocity="2.589495"/><dynamics damping="0.069512" friction="0"/></joint>
+  <link name="right/hand_rh_middle_distal_pad_x">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="right/hand_rh_middle_distal_pad_x_fixed" type="fixed"><parent link="right/hand_rh_middle_distal"/><child link="right/hand_rh_middle_distal_pad_x"/><origin xyz="0.00128980961 2.83323512e-06 0.0155971282" rpy="1.398613375 0.0008516159335 1.568906204"/></joint>
+  <link name="right/hand_rh_middle_distal_pad_y">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="right/hand_rh_middle_distal_pad_y_fixed" type="fixed"><parent link="right/hand_rh_middle_distal_pad_x"/><child link="right/hand_rh_middle_distal_pad_y"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="right/hand_rh_middle_distal_pad_spin">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="right/hand_rh_middle_distal_pad_spin_fixed" type="fixed"><parent link="right/hand_rh_middle_distal_pad_y"/><child link="right/hand_rh_middle_distal_pad_spin"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="right/hand_rh_middle_distal_pad">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+    <collision><origin xyz="-0.00202203 -0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00418993 -0.001589633" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 -0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00209496 -0.001494478" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.00146276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00215812 -0.001537368" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00431625 -0.001761194" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.0072 -0.00191276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.0065 -0.00222276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+  </link>
+  <joint name="right/hand_rh_middle_distal_pad_fixed" type="fixed"><parent link="right/hand_rh_middle_distal_pad_spin"/><child link="right/hand_rh_middle_distal_pad"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
   <link name="right/hand_rh_ring_metacarpals">
     <inertial><origin xyz="-0.010541 -4.062e-05 -0.0013991" rpy="-0.03185127203 0.006946593842 1.762296789"/><mass value="0.029"/><inertia ixx="2.576055686e-06" ixy="0" ixz="0" iyy="2.209470913e-06" iyz="0" izz="1.123301401e-06"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_ring_metacarpals_0_col.obj"/></geometry></collision>
@@ -507,7 +777,7 @@
   </link>
   <joint name="right/hand_rh_ring_pip" type="revolute"><parent link="right/hand_rh_ring_proximal"/><child link="right/hand_rh_ring_middle"/><origin xyz="0 0 0.039699" rpy="0 0.0297075 0"/><axis xyz="0 1 0"/><limit lower="0" upper="1.57732871" effort="2.84" velocity="2.519847"/><dynamics damping="0.253984" friction="0"/></joint>
   <link name="right/hand_rh_ring_distal">
-    <inertial><origin xyz="-0.0035378 3.3618e-06 0.012017" rpy="-0.000146818223 -0.1025072921 -0.0003027076132"/><mass value="0.0073"/><inertia ixx="4.945070978e-07" ixy="0" ixz="0" iyy="4.175109e-07" iyz="0" izz="1.977928022e-07"/></inertial>
+    <inertial><origin xyz="-0.003740579836 3.465104618e-06 0.01189482181" rpy="-0.0001490871447 -0.1187991072 -0.0003326796523"/><mass value="0.007075606996"/><inertia ixx="4.902303178e-07" ixy="0" ixz="0" iyy="4.025901358e-07" iyz="0" izz="1.851292798e-07"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_ring_distal_0_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_ring_distal_1_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_ring_distal_2_col.obj"/></geometry></collision>
@@ -516,6 +786,39 @@
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_ring_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_ring_dip" type="revolute"><parent link="right/hand_rh_ring_middle"/><child link="right/hand_rh_ring_distal"/><origin xyz="0 0 0.0375" rpy="0 0.00207766 0"/><axis xyz="0 1 0"/><limit lower="0.00132728" upper="1.60837673" effort="1.5175" velocity="2.617503"/><dynamics damping="0.068768" friction="0"/></joint>
+  <link name="right/hand_rh_ring_distal_pad_x">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="right/hand_rh_ring_distal_pad_x_fixed" type="fixed"><parent link="right/hand_rh_ring_distal"/><child link="right/hand_rh_ring_distal_pad_x"/><origin xyz="0.00128980961 2.83323512e-06 0.0155971282" rpy="1.398613375 0.0008516159335 1.568906204"/></joint>
+  <link name="right/hand_rh_ring_distal_pad_y">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="right/hand_rh_ring_distal_pad_y_fixed" type="fixed"><parent link="right/hand_rh_ring_distal_pad_x"/><child link="right/hand_rh_ring_distal_pad_y"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="right/hand_rh_ring_distal_pad_spin">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="right/hand_rh_ring_distal_pad_spin_fixed" type="fixed"><parent link="right/hand_rh_ring_distal_pad_y"/><child link="right/hand_rh_ring_distal_pad_spin"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="right/hand_rh_ring_distal_pad">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+    <collision><origin xyz="-0.00202203 -0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00418993 -0.001589633" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 -0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00209496 -0.001494478" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.00146276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00215812 -0.001537368" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00431625 -0.001761194" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.0072 -0.00191276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.0065 -0.00222276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+  </link>
+  <joint name="right/hand_rh_ring_distal_pad_fixed" type="fixed"><parent link="right/hand_rh_ring_distal_pad_spin"/><child link="right/hand_rh_ring_distal_pad"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
   <link name="right/hand_rh_pinky_metacarpals">
     <inertial><origin xyz="-0.010541 -4.062e-05 -0.0013991" rpy="-0.03185127203 0.006946593842 1.762296789"/><mass value="0.029"/><inertia ixx="2.576055686e-06" ixy="0" ixz="0" iyy="2.209470913e-06" iyz="0" izz="1.123301401e-06"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_pinky_metacarpals_0_col.obj"/></geometry></collision>
@@ -544,7 +847,7 @@
   </link>
   <joint name="right/hand_rh_pinky_pip" type="revolute"><parent link="right/hand_rh_pinky_proximal"/><child link="right/hand_rh_pinky_middle"/><origin xyz="0 0 0.039699" rpy="0 0.01993805 0"/><axis xyz="0 1 0"/><limit lower="0.00326422" upper="1.54286376" effort="2.84" velocity="2.542753"/><dynamics damping="0.251696" friction="0"/></joint>
   <link name="right/hand_rh_pinky_distal">
-    <inertial><origin xyz="-0.0035378 3.3618e-06 0.012017" rpy="-0.000146818223 -0.1025072921 -0.0003027076132"/><mass value="0.0073"/><inertia ixx="4.945070978e-07" ixy="0" ixz="0" iyy="4.175109e-07" iyz="0" izz="1.977928022e-07"/></inertial>
+    <inertial><origin xyz="-0.003740579836 3.465104618e-06 0.01189482181" rpy="-0.0001490871447 -0.1187991072 -0.0003326796523"/><mass value="0.007075606996"/><inertia ixx="4.902303178e-07" ixy="0" ixz="0" iyy="4.025901358e-07" iyz="0" izz="1.851292798e-07"/></inertial>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_pinky_distal_0_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_pinky_distal_1_col.obj"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/collision/rh_pinky_distal_2_col.obj"/></geometry></collision>
@@ -553,6 +856,39 @@
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../hands/o30/meshes/visual/rh_pinky_distal_shell_vis.obj"/></geometry></visual>
   </link>
   <joint name="right/hand_rh_pinky_dip" type="revolute"><parent link="right/hand_rh_pinky_middle"/><child link="right/hand_rh_pinky_distal"/><origin xyz="0 0 0.0375" rpy="0 -0.01013483 0"/><axis xyz="0 1 0"/><limit lower="-0.0042744" upper="1.59803728" effort="1.5175" velocity="2.636975"/><dynamics damping="0.06826" friction="0"/></joint>
+  <link name="right/hand_rh_pinky_distal_pad_x">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="right/hand_rh_pinky_distal_pad_x_fixed" type="fixed"><parent link="right/hand_rh_pinky_distal"/><child link="right/hand_rh_pinky_distal_pad_x"/><origin xyz="0.00128980961 2.83323512e-06 0.0155971282" rpy="1.398613375 0.0008516159335 1.568906204"/></joint>
+  <link name="right/hand_rh_pinky_distal_pad_y">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="right/hand_rh_pinky_distal_pad_y_fixed" type="fixed"><parent link="right/hand_rh_pinky_distal_pad_x"/><child link="right/hand_rh_pinky_distal_pad_y"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="right/hand_rh_pinky_distal_pad_spin">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+  </link>
+  <joint name="right/hand_rh_pinky_distal_pad_spin_fixed" type="fixed"><parent link="right/hand_rh_pinky_distal_pad_y"/><child link="right/hand_rh_pinky_distal_pad_spin"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="right/hand_rh_pinky_distal_pad">
+    <inertial><origin xyz="0 0 0.00159" rpy="0 0 0"/><mass value="5.6098251e-05"/><inertia ixx="5.04884259e-10" ixy="0" ixz="0" iyy="5.04884259e-10" iyz="0" izz="5.04884259e-10"/></inertial>
+    <collision><origin xyz="-0.00202203 -0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00418993 -0.001589633" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00418993 -0.001765433" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 -0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.00209496 -0.001494478" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 -0.00209496 -0.001670278" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.00146276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0 -0.00163856" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00215812 -0.001537368" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00215812 -0.001713168" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="-0.00202203 0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.00431625 -0.001761194" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0.00202203 0.00431625 -0.001936994" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 -0.0072 -0.00191276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+    <collision><origin xyz="0 0.0065 -0.00222276" rpy="0 0 0"/><geometry><sphere radius="0.00476376"/></geometry></collision>
+  </link>
+  <joint name="right/hand_rh_pinky_distal_pad_fixed" type="fixed"><parent link="right/hand_rh_pinky_distal_pad_spin"/><child link="right/hand_rh_pinky_distal_pad"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
   <link name="right/bracket_bracket_link">
     <inertial><origin xyz="-0.01704678173 -0.0186586594 0.01138041122" rpy="-1.956841585 -1.522289307 -3.021518131"/><mass value="0.028999999"/><inertia ixx="4.100022908e-05" ixy="0" ixz="0" iyy="2.966599809e-05" iyz="0" izz="1.263939978e-05"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../../brackets/gemini335l_wrist/meshes/visual/right_bracket_link_vis.obj"/></geometry></visual>
