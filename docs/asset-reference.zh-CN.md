@@ -8,7 +8,7 @@
 | --- | --- |
 | MuJoCo | `assemblies/lw_v0/lw_v0.xml`（整个工作站）、`assemblies/lw_v0_o30/lw_v0_o30.xml`（配 O30 灵巧手的工作站）或 `assemblies/l30_left_bench/l30_left_bench.xml`，或单个单元：`left.xml`、`right.xml`、`top_camera.xml`。单独加载一个部件：该部件目录中的 `.xml`，例如 `arms/ar5_08/ar5_08_left.xml`、`hands/<hand>/<hand>_<side>.xml` |
 | ROS、Isaac Sim、PyBullet、Drake、viser 等 URDF 工具 | `assemblies/lw_v0/lw_v0.urdf`、`assemblies/lw_v0_o30/lw_v0_o30.urdf` 或 `assemblies/l30_left_bench/l30_left_bench.urdf`，或某个部件的 `.urdf`，例如 `hands/<hand>/<hand>_<side>.urdf` |
-| Python（`linker-sim-mujoco`、`linker-sim-isaac`） | 从本仓库的某个标签安装 `linker-lw-v0`，例如在 `pyproject.toml` 中写 `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v2.0.0"`；然后 `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
+| Python（`linker-sim-mujoco`、`linker-sim-isaac`） | 从本仓库的某个标签安装 `linker-lw-v0`，例如在 `pyproject.toml` 中写 `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v2.3.0"`；然后 `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
 
 `linker-lw-v0` 包含 LW-v0 的文件（路径与本仓库相同）、它用到的 O6 网格，以及
 `hands/o6/sdk_channels.yaml`、`motor.yaml` 以及 `arms/ar5_08/controller.yaml`；配 O30 灵巧手的 LW-v0 也一样
@@ -130,8 +130,9 @@ O30 的驱动是建模得到的（见[灵巧手](#灵巧手)和[灵巧手电机]
 预算缩放。
 
 已验证：在 Isaac Lab 中用它训练抓取策略，训练方法与 O6 的相同。物体放在桌面上同一位置（x 0.429、y 0.321 m，± 15 mm）时，3,200 个训练物体的
-抓取成功率为 96.84 %，93 个 YCB 物体为 80.27 %（发布标准：93.3 % 和 77.7 %）；在整个摆放区域上为 95.32 % 和
-80.81 %。冻结在 `tests/verified/lw_v0_o30.json` 中。
+抓取成功率为 95.65 %，93 个 YCB 物体为 82.31 %（发布标准：93.3 % 和 77.7 %）；在整个摆放区域上为 93.75 % 和
+80.38 %。这是 2.3.0 的结果：2.0.0 的策略在 2.3.0 的物理参数下微调 300 次更新（2.0.0：96.84 % 和 80.27 %；
+整个区域 95.32 % 和 80.81 %）。冻结在 `tests/verified/lw_v0_o30.json` 中。
 
 ## 机器人控制器
 
@@ -286,7 +287,7 @@ xCore 控制器让关节沿时间最优、限制加加速度的轨迹运动，�
   - 速度限制：交付的 URDF 中各关节的 velocity（侧摆 0.5–0.6 rad/s，其他关节 1.05–3.0 rad/s）；
   - 每个关节的传动：`kp` = 12 × 力矩预算 / 0.048 rad（O6 手指的倍数和柔度），`kv` = `output_damping` =
     关节惯量临界阻尼的 0.7 倍；驱动的力矩上限（自锁关节能保持的力矩）为 1.15 × 力矩预算 + 1 N·m（2.0.0：
-    12 倍预算），加上 1 N·m 的力矩保护，停转的关节最多保持其预算的 1.15 倍；粘性与关节阻尼之和为
+    12 倍预算），配合 1 N·m 的力矩保护，停转的关节最多保持其预算的 1.15 倍；粘性与关节阻尼之和为
     `budget / (1.25 × speed limit)`，使空载手指达到其速度限制；`shaft_inertia` 按上面的备用规则；
   - 关节 armature 0.001，关节限位 `solimplimit` 0.95，接触参数与 LW-v0 中 O6 的相同，摩擦除外：1.5（O6 为 4）。
 
@@ -375,6 +376,11 @@ LW-v0 保留了两个产品验证时的几何。以下问题推迟到后续工�
 **1.x**（1.0.0 到 1.1.0）对 LW-v0 作出同样的承诺，从 1.1.0 起也包括 L30 左手台架和 L30 右手。2.0.0 只在一处
 改变了 LW-v0 的物理参数，即 O6（电机模型 `geared-shaft-v2`，关节限位 `solimplimit` 0.95；见
 [更新日志](../CHANGELOG.md#200)）。如需保留 1.x 的 O6，请固定一个 1.x 标签。
+
+**例外：2.3.0** 以次版本改变了 LW-v0 和 LW-v0 配 O30 灵巧手的物理参数：两个工作站的求解器选项（`discrete`
+积分器和 `impratio` 1000，部件自身的文件也一样），以及 O30 的驱动和接触（每个驱动的力矩上限为 1.15 × 力矩预算
++ 1 N·m，原为 12 倍预算；摩擦 1.5，原为 4）。路径、名称和几何形状与 2.0.0 相同。如需保留 2.0.0 的物理参数，
+请固定 `v2.0.0`（见[更新日志](../CHANGELOG.md#230)）。从 2.3.0 起，上述承诺针对 2.3.0 的物理参数。
 
 **2.x 中可能变化的内容：**
 

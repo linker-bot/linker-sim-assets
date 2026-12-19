@@ -2,6 +2,60 @@
 
 The version is the git tag; the `linker-lw-v0` package carries the same version.
 
+## 2.3.0
+
+**LW-v0 and LW-v0 with O30 hands get new solver options, and the O30 a lower holding force and
+friction: held objects stay put when the arm moves, and the O30 grips with its budgets' forces.
+This changes the physics of both verified stations in a minor version, the one exception to the 2.x
+promise ([version contract](docs/asset-reference.md#versions)). Pin `v2.0.0` to keep 2.0.0's physics.
+Paths, names and geometry are 2.0.0's.**
+
+- **Integrator `discrete`** (was `implicitfast`), in `lw_v0.xml`, `lw_v0_o30.xml` and the arm's,
+  O6's and O30's own files. Under `implicitfast` the contact solver planned friction for a hand
+  acceleration the integrator did not deliver, so a held object slid whenever the arm accelerated: in
+  a 3 Hz shake of the O30 station, 75 to 204 mm/s, and 6 of 10 fingertip grasps dropped the object.
+  Under `discrete`, 0.1 mm/s and all 10 held. Halving the time step twice moves `implicitfast`
+  toward `discrete`'s result, not the other way. Cost: none measurable on one CPU thread, 0 to 6 %
+  of throughput on the GPU.
+- **`impratio` 1000** (was 10), in the same files: friction stays stiff relative to the normal force,
+  so a pinched object hardly turns about the pinch axis in a still hold (2.2° in 3 s with 2.0.0's
+  settings, 0.2° or less now).
+- **O30 drive force limits** (`actuatorfrcrange`, what a self-locked joint holds): 1.15 × the joint's
+  torque budget + 1 N·m (was 12 × the budget). With the 1 N·m torque guard, a stalled joint holds at
+  most 1.15 × its budget. Before, a finger that stalled on an object wound up and held many times its
+  budget. With the integrator change, a fingertip pinch now pushes about 35 N per fingertip (was 56 to
+  63 N) and a power grasp of a 60 mm cylinder about 83 N (was about 430 N). `kp` and every other drive
+  value are 2.0.0's; `motor.yaml` changes in comments only; the URDF's `effort` follows the limit.
+- **O30 hand friction 1.5** (was 4).
+- **MuJoCo 4.2.** MuJoCo 4.1 removed the geom attribute `solmix` (4.2 reads it, ignores it and will
+  drop it). Every geom wrote `solmix="1"`, MuJoCo's default, so the files no longer write it: on
+  MuJoCo 3.17 and 4.0 they compile to the same model as before, and on 4.1 and later the default
+  options (`solmix` average, `fricmix` max) mix contacts as the equal weights did. The frozen physics
+  records the mixing rule as these two options instead of each collision geom's `solmix`. CI tests on
+  MuJoCo 3.17.0, the oldest these files support, and 4.2.0 (was 4.0.1); both load `discrete`.
+
+**Frozen physics.** `tests/verified/lw_v0.json` changes in the two options; `lw_v0_o30.json` in the
+two options, the 40 hand force limits and the hand's collision friction. Everything else is 2.0.0's,
+apart from the `solmix` format change above: the arms, cameras, the O6's motor model, the L30 left
+bench and the L30 right are unchanged.
+
+**If you use 2.0.0:**
+
+- move your pin to `v2.3.0`. No controller code changes: `geared-shaft-v2` and every `motor.yaml`
+  value are 2.0.0's. A simulator that sets the solver options in code instead of reading the files
+  must set `discrete` and `impratio` 1000 itself; one that caches converted files (USD) must convert
+  them again;
+- a policy trained on 2.0.0's O30 grips with a different force: evaluate it again. The O30 grasp
+  policy trained on 2.0.0 falls below the release bar under 2.3.0's physics (87.33 % of training
+  objects and 77.26 % of YCB objects, with objects at one spot on the table: x 0.429, y 0.321 m,
+  ± 15 mm). Fine-tuned for 300 updates on 2.3.0, it passes: at the spot 95.65 % and 82.31 % (bars 93.3 % and 77.7 %); over
+  the whole placement region, 93.75 % and 80.38 %;
+- the O6 grasps differently too: an O6 grasp policy that scores 92.62 % of training objects and
+  80.43 % of YCB objects at the spot under 2.0.0 scores 90.05 % and 79.57 % under 2.3.0.
+  Evaluate O6 policies again, and fine-tune them if they fall short;
+- anything recorded or tuned under 2.0.0's integrator (a drive recording, a scripted controller) must
+  be recorded or checked again.
+
 ## 2.0.0
 
 **LW-v0's O6 hands get a new motor model and softer joint limits, which changes LW-v0's verified

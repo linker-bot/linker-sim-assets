@@ -460,8 +460,9 @@ def test_right_is_the_left_mirrored(hand):
 @pytest.mark.parametrize("hand", MIRRORED)
 def test_right_moves_as_the_left_mirrored(hand):
     """Driven by the same commands for 1 s, both hands take the same joint angles, to rounding.
-    The L30 with its self-contacts. The O30 without: its stiff drives (up to 34 N·m) push the
-    fingers millimetres into each other under these random targets, and MuJoCo's contact frames
+    The L30 with its self-contacts. The O30 without: its stiff drives (`kp` 12 × the budget
+    / 0.048 rad) push the fingers millimetres into each other under these random targets, and
+    MuJoCo's contact frames
     are not mirror-symmetric, so rounding grows there; its meshes are checked mirrored above."""
     left, right, m = _pair(hand)
     if hand == "o30":

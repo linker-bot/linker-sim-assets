@@ -8,7 +8,7 @@
 | --- | --- |
 | MuJoCo | `assemblies/lw_v0/lw_v0.xml` (the whole station), `assemblies/lw_v0_o30/lw_v0_o30.xml` (the station with O30 hands) or `assemblies/l30_left_bench/l30_left_bench.xml`, or one unit: `left.xml`, `right.xml`, `top_camera.xml`. One part alone: its folder's `.xml`, e.g. `arms/ar5_08/ar5_08_left.xml`, `hands/<hand>/<hand>_<side>.xml` |
 | ROS, Isaac Sim, PyBullet, Drake, viser and other URDF tools | `assemblies/lw_v0/lw_v0.urdf`, `assemblies/lw_v0_o30/lw_v0_o30.urdf` or `assemblies/l30_left_bench/l30_left_bench.urdf`, or a part's `.urdf`, e.g. `hands/<hand>/<hand>_<side>.urdf` |
-| Python (`linker-sim-mujoco`, `linker-sim-isaac`) | The package `linker-lw-v0` from this repository at a tag, e.g. in `pyproject.toml`: `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v2.0.0"`; then `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
+| Python (`linker-sim-mujoco`, `linker-sim-isaac`) | The package `linker-lw-v0` from this repository at a tag, e.g. in `pyproject.toml`: `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v2.3.0"`; then `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
 
 The package `linker-lw-v0` holds LW-v0's files at the same paths as this repository, the O6's
 meshes it uses, `hands/o6/sdk_channels.yaml` and `motor.yaml`, and `arms/ar5_08/controller.yaml`; and the
@@ -145,8 +145,10 @@ each joint's torque budget is the manual's fingertip force (fingers 30 N, thumb 
 its speed limit the hardware team's URDF velocity, and its transmission scaled to its budget.
 
 Verified with a grasp policy trained on it in Isaac Lab, with the same recipe as the O6's: with objects
-at one spot on the table (x 0.429, y 0.321 m, ± 15 mm), the policy grasps 96.84 % of 3,200 training objects and 80.27 % of 93 YCB objects (the
-release bar: 93.3 % and 77.7 %); over the whole placement region, 95.32 % and 80.81 %. Frozen in
+at one spot on the table (x 0.429, y 0.321 m, ± 15 mm), the policy grasps 95.65 % of 3,200 training objects and 82.31 % of 93 YCB objects (the
+release bar: 93.3 % and 77.7 %); over the whole placement region, 93.75 % and 80.38 %. These are
+2.3.0's numbers, from the 2.0.0 policy fine-tuned for 300 updates on 2.3.0's physics (2.0.0: 96.84 %
+and 80.27 %; region 95.32 % and 80.81 %). Frozen in
 `tests/verified/lw_v0_o30.json`.
 
 ## Robot controllers
@@ -431,6 +433,12 @@ What is kept:
 the L30 right. 2.0.0 changed LW-v0's physics in one place, the O6 (the motor model
 `geared-shaft-v2` and joint limits `solimplimit` 0.95; see the [changelog](../CHANGELOG.md#200)). Pin
 a 1.x tag to keep 1.x's O6.
+
+**The exception: 2.3.0** changed the physics of LW-v0 and LW-v0 with O30 hands in a minor version:
+both stations' solver options (the `discrete` integrator and `impratio` 1000, also in the parts' own
+files) and the O30's drives and contacts (each drive's force limit 1.15 × its torque budget + 1 N·m,
+was 12 × the budget; friction 1.5, was 4). Paths, names and geometry are 2.0.0's. Pin `v2.0.0` to keep
+2.0.0's physics ([changelog](../CHANGELOG.md#230)). From 2.3.0 on, the promise holds for 2.3.0's physics.
 
 **What may change in 2.x:**
 
