@@ -8,7 +8,7 @@
 | --- | --- |
 | MuJoCo | `assemblies/lw_v0/lw_v0.xml` (the whole station), `assemblies/lw_v0_o30/lw_v0_o30.xml` (the station with O30 hands) or `assemblies/l30_left_bench/l30_left_bench.xml`, or one unit: `left.xml`, `right.xml`, `top_camera.xml`. One part alone: its folder's `.xml`, e.g. `arms/ar5_08/ar5_08_left.xml`, `hands/<hand>/<hand>_<side>.xml` |
 | ROS, Isaac Sim, PyBullet, Drake, viser and other URDF tools | `assemblies/lw_v0/lw_v0.urdf`, `assemblies/lw_v0_o30/lw_v0_o30.urdf` or `assemblies/l30_left_bench/l30_left_bench.urdf`, or a part's `.urdf`, e.g. `hands/<hand>/<hand>_<side>.urdf` |
-| Python (`linker-sim-mujoco`, `linker-sim-isaac`) | The package `linker-lw-v0` from this repository at a tag, e.g. in `pyproject.toml`: `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v2.3.0"`; then `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
+| Python (`linker-sim-mujoco`, `linker-sim-isaac`) | The package `linker-lw-v0` from this repository at a tag, e.g. in `pyproject.toml`: `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v3.0.0"`; then `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
 
 The package `linker-lw-v0` holds LW-v0's files at the same paths as this repository, the O6's
 meshes it uses, `hands/o6/sdk_channels.yaml` and `motor.yaml`, and `arms/ar5_08/controller.yaml`; and the
@@ -76,10 +76,13 @@ The principal point is the image centre. The rates are not in the files.
 URDF has no place for these, so they are only in the MJCF:
 
 - drives and their gains (`<position kp kv>`), armature
-- gravity compensation: every robot body is gravity-compensated (`gravcomp="1"`)
+- gravity compensation: every robot body is gravity-compensated (`gravcomp="1"`), except the O30's
+  rubber pads
 - contact settings: friction, `condim`, `solref`, `solimp`, `margin`, `gap`; which body pairs
   don't collide (`<contact><exclude>`): within an arm unit, only different fingers collide
 - the stiffness of the hand's couplings (`<equality>`); URDF's `mimic` has only the ratio
+- the O30's rubber pads' springs: URDF has no springs, so each pad is four fixed links at rest
+  (`<link>_pad_x`, `_pad_y`, `_pad_spin`, `_pad`), with its mass and its contact spheres
 - solver options, the home keyframe and the camera intrinsics
 
 `lw_v0.urdf` carries the rest: links with masses and inertias, visual and collision meshes,
@@ -134,9 +137,9 @@ disc from the tool point to the O30's mounting face ([MOUNTS.md](../MOUNTS.md)).
 
 | | |
 | --- | --- |
-| Joints | Per side: 7 arm joints and 20 hand joints, all driven; 54 in total |
+| Joints | Per side: 7 arm joints, 20 hand joints (all driven) and 20 pad springs (4 per fingertip pad); 94 in total |
 | Drives | Position drives on the 7 arm joints and the 20 hand joints per side, in joint order |
-| Home pose | Keyframe `home` in `lw_v0_o30.xml`: LW-v0's arm poses, every hand joint at 0 (or its lower limit where that is just above 0) |
+| Home pose | Keyframe `home` in `lw_v0_o30.xml`: LW-v0's arm poses, every hand joint at 0 (or its lower limit where that is just above 0), the pads at rest |
 | Physics | LW-v0's: 480 Hz, `discrete`, Newton solver, elliptic friction cone, `impratio` 1000 |
 | Cameras | LW-v0's |
 
@@ -145,11 +148,11 @@ each joint's torque budget is the manual's fingertip force (fingers 30 N, thumb 
 its speed limit the hardware team's URDF velocity, and its transmission scaled to its budget.
 
 Verified with a grasp policy trained on it in Isaac Lab, with the same recipe as the O6's: with objects
-at one spot on the table (x 0.429, y 0.321 m, ± 15 mm), the policy grasps 95.65 % of 3,200 training objects and 82.31 % of 93 YCB objects (the
-release bar: 93.3 % and 77.7 %); over the whole placement region, 93.75 % and 80.38 %. These are
-2.3.0's numbers, from the 2.0.0 policy fine-tuned for 300 updates on 2.3.0's physics (2.0.0: 96.84 %
-and 80.27 %; region 95.32 % and 80.81 %). Frozen in
-`tests/verified/lw_v0_o30.json`.
+at one spot on the table (x 0.429, y 0.321 m, ± 15 mm), the policy grasps 96.42 % of 3,200 training objects and
+83.01 % of 93 YCB objects (the release bar: 93.3 % and 77.7 %); over the whole placement region,
+94.46 % and 82.74 %. These are 3.0.0's numbers, from 2.3.0's policy fine-tuned for 300 updates
+with the pads (2.3.0: 95.65 % and 82.31 %, region 93.75 % and 80.38 %; 2.0.0: 96.84 % and 80.27 %,
+region 95.32 % and 80.81 %). Frozen in `tests/verified/lw_v0_o30.json`.
 
 ## Robot controllers
 
@@ -311,9 +314,10 @@ Each hand folder has `<hand>_left.urdf`, `<hand>_left.xml`, the same for the rig
 - **O6**: the hand of LW-v0, standalone: the same drives, contact settings, collision hulls,
   couplings and solver options as in LW-v0; motor model `geared-shaft-v2`.
 - **O30** (V3.4): the hand of [LW-v0 with O30 hands](#lw-v0-with-o30-hands), standalone, with its solver
-  options. 20 joints, all driven, each by a motor through a self-locking gear (`motor.yaml`,
-  `geared-shaft-v2`). Bodies, inertials, joints and their ranges are the hardware team's delivery as
-  delivered (`calibrated.urdf`, V3.4); the right is the left mirrored, (x, y, z) → (x, −y, z), and equals
+  options. 20 driven joints, each by a motor through a self-locking gear (`motor.yaml`,
+  `geared-shaft-v2`), and the rubber pads' 20 spring joints (below). Bodies, inertials, joints and
+  their ranges are the hardware team's delivery as delivered (`calibrated.urdf`, V3.4), except that the
+  fingertip links give the pads their mass (below); the right is the left mirrored, (x, y, z) → (x, −y, z), and equals
   the delivered right (`tests/test_assets.py` checks both hands move alike). Its drives are modelled:
   - torque budget (`advancing_cap`): the manual's fingertip force (fingers 30 N, thumb 24 N) at each
     joint's lever to its fingertip pad, finger straight: finger MCP 2.8, PIP 1.6, DIP 0.45 N·m; thumb
@@ -325,12 +329,25 @@ Each hand folder has `<hand>_left.urdf`, `<hand>_left.xml`, the same for the rig
     drive's force limit, what a self-locked joint holds, is 1.15 × the budget + 1 N·m (2.0.0: 12 × the
     budget), so with the 1 N·m torque guard a stalled joint holds at most 1.15 × its budget; viscosity and joint damping together `budget / (1.25 × speed limit)`,
     so the unloaded finger reaches its speed limit; `shaft_inertia` by the fallback rule;
-  - joint armature 0.001, joint limits `solimplimit` 0.95, contact settings as the O6's in LW-v0
-    except friction: 1.5 (the O6: 4).
+  - the driven joints: armature 0.001, limits `solimplimit` 0.95; the collision class: `solref` and
+    `solimp` as the O6's in LW-v0, friction 1.5 (the O6: 4), changed by the pads as below;
+  - rubber pads (3.0.0): on each fingertip a pad on four spring joints, `<link>_pad_sx` and `_sy`
+    (along its surface), `_tw` (a twist about its normal) and `_n` (into the fingertip), with rows of
+    contact spheres on its last body (`<link>_pad`) that touch first and stiffen as more of them touch.
+    The springs, dampers and contact stiffness are fitted to a finite-element model of the pad:
+    modulus 1.14 MPa, density 1,080 kg/m³, 3.41 mm thick on the fingers and 1.03 mm on the thumb.
+    The pad's mass comes off its fingertip link, so the link and pad together weigh and balance as
+    before. The fingertip's collision hulls are recessed under the pad and keep sliding friction only
+    (`condim` 3). The palm and the four fingers' proximal and middle segments take a thin rubber
+    layer's contact stiffness (direct `solref`; layers 1.5 and 1.2 mm); every hand mesh but the
+    fingertips' has torsional and rolling friction (`condim` 6), the pad spheres torsional friction
+    (`condim` 4). Hand meshes have priority 1 and pad spheres 2, so in a contact with an object the
+    hand's contact settings apply, not the object's. Sliding friction stays 1.5 everywhere on the hand.
+    Each pad's joints are passive and not gravity-compensated, and its spheres are in geom group 4.
 
   Coloured after the product renders: matte white and light grey shells, satin and polished metal at the
   knuckles, joints and wrist ring, the blue light on the back. 61 convex collision pieces per hand, at most
-  128 vertices each. A finger's side-swing alone meets its neighbour after a few degrees (so does the
+  128 vertices each, and the pads' 88 contact spheres. A finger's side-swing alone meets its neighbour after a few degrees (so does the
   CAD); the fingers spread their full range together. The SDK channel map (`sdk_channels.yaml`)
   follows the SDK's O30 profile (`linkerbot-hand` 1.0.1), which says what each channel's 0 and 100
   mean, checked against the model's kinematics on both hands: thumb rotation (toward the index finger)
@@ -400,7 +417,7 @@ workstation (LW-v1), because fixing them changes the physics or the camera views
 Each release is a git tag `v<major>.<minor>.<patch>`; the package `linker-lw-v0` has the same
 version. Pin a tag (or its commit) and you get exactly those files.
 
-**What 2.x keeps** (from 2.0.0 on, until 3.0.0), for the verified assemblies, each frozen in
+**What 3.x keeps** (from 3.0.0 on, until 4.0.0), for the verified assemblies, each frozen in
 `tests/verified/<assembly>.json`, and the parts they are built from:
 
 - LW-v0 (`assemblies/lw_v0/`);
@@ -438,21 +455,25 @@ a 1.x tag to keep 1.x's O6.
 both stations' solver options (the `discrete` integrator and `impratio` 1000, also in the parts' own
 files) and the O30's drives and contacts (each drive's force limit 1.15 × its torque budget + 1 N·m,
 was 12 × the budget; friction 1.5, was 4). Paths, names and geometry are 2.0.0's. Pin `v2.0.0` to keep
-2.0.0's physics ([changelog](../CHANGELOG.md#230)). From 2.3.0 on, the promise holds for 2.3.0's physics.
+2.0.0's physics ([changelog](../CHANGELOG.md#230)). From 2.3.0 to 3.0.0 the promise held for 2.3.0's physics.
 
-**What may change in 2.x:**
+**3.0.0** changed the physics of LW-v0 with O30 hands and the O30's own files: rubber pads on the
+O30's fingertips and a thin rubber layer's contact law on the rest of the hand ([changelog](../CHANGELOG.md#300)).
+LW-v0 and the L30 are 2.3.0's. Pin `v2.3.0` to keep the O30 without pads.
 
-- A **minor** version (2.1.0) adds: new robots, parts and assemblies, new files, new names. It
+**What may change in 3.x:**
+
+- A **minor** version (3.1.0) adds: new robots, parts and assemblies, new files, new names. It
   may correct a colour (a material of a visual mesh).
-- A **patch** version (2.0.1) fixes what the promise doesn't cover: documentation, tests, tools,
+- A **patch** version (3.0.1) fixes what the promise doesn't cover: documentation, tests, tools,
   file formatting and comments, and the names of meshes, materials, textures and default classes
   inside a file.
 - **Not covered:** the L6, L20 Lite and L25 hands, which we haven't verified in simulation
-  ([Not yet verified](#not-yet-verified)). Any 2.x version may change them; once verified, each
+  ([Not yet verified](#not-yet-verified)). Any 3.x version may change them; once verified, each
   joins the promise. Also `tools/` and `tests/`, which are for contributors.
 
 Anything else, such as a change to a verified assembly's physics or geometry or a renamed joint,
-is either a new assembly next to it (LW-v1, for example with the issues above fixed), or 3.0.0. The changelog
+is either a new assembly next to it (LW-v1, for example with the issues above fixed), or 4.0.0. The changelog
 lists every change.
 
 ## For contributors
