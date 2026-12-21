@@ -3,7 +3,9 @@
 Used by `assemble.py`. From the compiled MJCF, per body: a link with its inertial (on its
 principal axes), its visual meshes and its collision shapes; per joint: origin, axis, limits,
 effort = the MJCF's force limit (0 for a joint without one), damping and friction; joint
-couplings as `mimic`; a body without a joint as a fixed joint. The URDF keeps MuJoCo's world body
+couplings as `mimic`; a body without a joint as a fixed joint. URDF has no springs, so a spring
+joint (stiffness and no actuator: a rubber pad's stages) is a fixed joint too: the URDF holds the pad
+at rest, with its mass and collision spheres. The URDF keeps MuJoCo's world body
 as a link `world` when several bodies hang from it (an assembly); otherwise the root body is the
 root link (a component, which must sit at its own origin).
 
@@ -86,6 +88,7 @@ def write(xml, robot, limits):
         f = m.paths[m.mesh_pathadr[mid]:m.paths.index(b"\0", m.mesh_pathadr[mid])].decode()
         return Path(os.path.relpath(xml.parent / f, xml.parent)).as_posix()
 
+    actuated = {m.actuator_trnid[a][0] for a in range(m.nu) if m.actuator_trntype[a] == mujoco.mjtTrn.mjTRN_JOINT}
     mimic = {}
     for e in range(m.neq):
         if m.eq_type[e] == mujoco.mjtEq.mjEQ_JOINT:
@@ -111,6 +114,8 @@ def write(xml, robot, limits):
                 shape = f'<mesh filename="{mesh_file(mid)}"/>'
             elif m.geom_type[g] == mujoco.mjtGeom.mjGEOM_BOX:
                 shape = f'<box size="{fmt(2 * m.geom_size[g])}"/>'
+            elif m.geom_type[g] == mujoco.mjtGeom.mjGEOM_SPHERE:
+                shape = f'<sphere radius="{m.geom_size[g][0]:.10g}"/>'
             else:
                 raise ValueError(f"geom {m.geom(g).name}: type {m.geom_type[g]} has no URDF shape here")
             kind = "visual" if m.geom_group[g] == 1 else "collision"
@@ -126,6 +131,8 @@ def write(xml, robot, limits):
         parent = m.body(m.body_parentid[b]).name or "world"
         t = pose(m.body_pos[b], m.body_quat[b])
         joints = [j for j in range(m.njnt) if m.jnt_bodyid[j] == b]
+        if joints and all(m.jnt_stiffness[j] > 0 and j not in actuated for j in joints):
+            joints = []  # springs: fixed at rest
         if not joints:
             out.append(f'  <joint name="{name}_fixed" type="fixed"><parent link="{parent}"/><child link="{name}"/>{origin(t)}</joint>')
             continue

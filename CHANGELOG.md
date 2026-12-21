@@ -2,6 +2,69 @@
 
 The version is the git tag; the `linker-lw-v0` package carries the same version.
 
+## 3.0.0
+
+**The O30 gets rubber fingertip pads, which changes the physics of LW-v0 with O30 hands and of the
+O30's own files (the 2.x promise). LW-v0 and the L30 are 2.3.0's. Pin `v2.3.0` to keep the O30
+without pads.**
+
+- **Rubber pads** on each O30 fingertip (`hands/o30`, the O30 units): a pad on four spring joints,
+  `<link>_pad_sx` and `_sy` (slides along its surface), `_tw` (a twist about its normal) and `_n` (a
+  slide into the fingertip), whose last body (`<link>_pad`) carries rows of contact spheres that touch
+  first and stiffen as more of them touch. The springs, dampers and contact stiffness are fitted to a
+  finite-element model of the pad (modulus 1.14 MPa, density 1,080 kg/m³, 3.41 mm thick on the fingers
+  and 1.03 mm on the thumb). On loads of 1 to 20 N left out of the fit, the median error is 13 % in
+  travel, 23 % in normal stiffness, 19 and 22 % in shear and 26 % in twist stiffness. The pad uses only
+  what reaches Isaac Lab intact (spheres, linear springs, one joint per body, no tendons), checked
+  through the USD conversion into the GPU solver.
+- **Mass and shape.** The pad's mass comes off its fingertip link, so link and pad together weigh and
+  balance as before. The fingertip's collision hulls are recessed under the pad (the same files,
+  reshaped) and keep sliding friction only (`condim` 3), so an object meets the pad first.
+- **The rest of the hand** gets a thin rubber layer's contact law: the palm and the four fingers'
+  proximal and middle segments a direct contact stiffness (`solref`) from the layer's modulus and
+  thickness (1.5 and 1.2 mm); every hand mesh but the fingertips' torsional and rolling friction
+  (`condim` 6), the pad spheres torsional friction (`condim` 4). Hand meshes have priority 1 and the
+  pad spheres 2, so in a contact with an object the hand's contact settings apply, not the object's
+  (in 2.3.0 the two geoms' settings were mixed). Sliding friction stays 1.5.
+- **The URDF has no springs**, so each pad is four fixed links at rest there, with its mass and
+  contact spheres: the O30's URDF still has 20 moving joints per hand. `tools/urdf.py` writes a spring joint
+  (stiffness, no actuator) as fixed and a sphere as a sphere.
+- **The `home` keyframe** of LW-v0 with O30 hands lists the pad joints, at rest (0).
+- **Cost.** In a CPU grasp rig, 1.2 to 1.7 times the time per step; Isaac Lab training on the GPU, about 1.3 times the time per training update (70 s against 55 s on 8 GPUs).
+
+In a grasp rig on the station (6 grasps: pinch of a cube, a card and a box, a tripod sphere, power
+grasps of a cylinder and a can; lift, 3 s hold, 3 Hz shake), every grasp holds with and without pads.
+With pads the pinched card turns less in the hold (351 → 125 °/s RMS) and drifts less (1.47 → 0.35 mm).
+The pads' compression shows as contact penetration, by design: 0.4 to 1.3 mm deeper than without
+in the hold.
+
+**Frozen physics.** `tests/verified/lw_v0_o30.json` changes in the pads' 40 joints and bodies (both
+hands), their spheres and exclusions, the fingertip links' mass, centre of mass and inertia and their
+recessed hulls, every hand collision geom's contact settings, and the keyframe. `lw_v0.json` and
+`l30_left_bench.json` are unchanged. The tests take a spring joint as fixed in the URDF and mirror a
+slide's axis as a direction (a hinge's as a rotation).
+
+**If you use 2.3.0:**
+
+- a simulator that loads the O30: each hand has 20 more joints (4 per pad), passive springs without
+  actuators. They sit in the tree after each fingertip's joint, so they interleave with the driven
+  joints in `qpos` (94 entries for the station, was 54): select the driven joints by name
+  (`motor.yaml` `shafts`), never by position or as all of the hand's joints;
+- a converter must carry what the pads use: joint stiffness, damping, limit `margin` and direct-form
+  `solreflimit`; the spheres' and the palm's and segments' direct-form `solref`; `priority` and
+  `condim` per geom; the pad bodies' missing gravity compensation. The pad spheres are in geom group 4,
+  with no class: a simulator that picks collision shapes by group 3 or by class misses them. Convert
+  cached files (USD) again;
+- a padded hand makes more contacts: one hand around a cylinder about 66 contacts and 288 constraint
+  rows, against 28 and 113. That is within the stations' 256 contacts and 512 rows per environment
+  for one hand; two padded hands gripping at once can exceed 512 rows, so raise `njmax` for
+  two-handed tasks;
+- a policy trained on 2.3.0's O30: evaluate it again. 2.3.0's grasp policy, unchanged, still passes the
+  release bar at the spot with the pads (94.44 % and 82.26 %). Fine-tuned with the pads for 300 updates, it
+  passes the release bar: at the spot 96.42 % of training objects and
+  83.01 % of YCB objects (bars 93.3 % and 77.7 %), over the whole placement region 94.46 % and
+  82.74 %.
+
 ## 2.3.0
 
 **LW-v0 and LW-v0 with O30 hands get new solver options, and the O30 a lower holding force and
