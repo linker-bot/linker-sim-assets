@@ -2,7 +2,7 @@
 # Written by linker-lab-dev acceptance/o30/build_mjcf.py; the model is geared-shaft-v2
 # (docs/asset-reference.md), with a speed limit and a shaft inertia per shaft.
 #
-# All 20 joints are driven, each by a motor through a self-locking gear.
+# All 20 hand joints are driven, each by a motor through a self-locking gear; the rubber pads' spring joints are passive.
 # advancing_cap: the manual's fingertip force (fingers 30 N, thumb 24 N) at each joint's lever to its
 #   fingertip pad, finger straight; the side and thumb-base joints take their finger's MCP value.
 # speed_limit: the hardware team's URDF (V3.4) velocity limits.

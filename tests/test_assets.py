@@ -142,10 +142,15 @@ def test_urdf_matches_mjcf(urdf):
     links, joints = read_urdf(urdf)
     moving = {n: j for n, j in joints.items() if j.get("type") != "fixed"}
 
-    # The same links (bodies) and the same moving joints.
+    # The same links (bodies) and the same moving joints; a spring joint (stiffness, no actuator:
+    # a rubber pad's) is fixed in the URDF, which has no springs.
     bodies = {body_name(model, b) for b in range(model.nbody)}
     assert set(links) == bodies - ({"world"} - set(links))
-    assert set(moving) == {model.joint(j).name for j in range(model.njnt)}
+    actuated = {model.actuator_trnid[u][0] for u in range(model.nu)}
+    springs = {model.joint(j).name for j in range(model.njnt) if model.jnt_stiffness[j] > 0 and j not in actuated}
+    assert set(moving) == {model.joint(j).name for j in range(model.njnt)} - springs
+    fixed = {j.find("child").get("link") for j in joints.values() if j.get("type") == "fixed"}
+    assert {body_name(model, model.jnt_bodyid[model.joint(n).id]) for n in springs} <= fixed
 
     # Joint by joint: type, range, effort where the MJCF limits force.
     for name, j in moving.items():
@@ -206,6 +211,20 @@ def test_urdf_matches_mjcf(urdf):
         child = poses[j.find("child").get("link")]
         axis = (base @ child)[:3, :3] @ _vec(j.find("axis").get("xyz"))
         np.testing.assert_allclose(axis / np.linalg.norm(axis), data.xaxis[mj], atol=1e-8, err_msg=f"{name} axis")
+
+    # The same collision spheres: radius and world position.
+    def spheres_urdf():
+        out = []
+        for name, link in links.items():
+            for c in link.iter("collision"):
+                s = c.find("geometry/sphere")
+                if s is not None:
+                    out.append((float(s.get("radius")), *(base @ poses[name] @ _origin(c))[:3, 3]))
+        return sorted(np.round(out, 9).tolist())
+    spheres_mjcf = sorted(np.round([(model.geom_size[g][0], *data.geom_xpos[g]) for g in range(model.ngeom)
+                                    if model.geom_type[g] == mujoco.mjtGeom.mjGEOM_SPHERE], 9).tolist())
+    assert len(spheres_urdf()) == len(spheres_mjcf)
+    np.testing.assert_allclose(np.reshape(spheres_urdf(), (-1, 4)), np.reshape(spheres_mjcf, (-1, 4)), atol=1e-8)
 
     # The same mesh files.
     urdf_meshes = {(urdf.parent / m.get("filename")).resolve() for m in ET.parse(urdf).iter("mesh")}
@@ -418,15 +437,21 @@ def test_right_is_the_left_mirrored(hand):
         np.testing.assert_allclose(full(right, r), MIRROR @ full(left, b) @ MIRROR, atol=1e-15)
     for j in range(left.njnt):
         r = m["joint"][j]
-        np.testing.assert_allclose(right.jnt_axis[r], -MIRROR @ left.jnt_axis[j], atol=1e-12)
+        # a hinge's axis is a rotation, which a mirror reverses; a slide's is a direction
+        sign = 1 if left.jnt_type[j] == mujoco.mjtJoint.mjJNT_SLIDE else -1
+        np.testing.assert_allclose(right.jnt_axis[r], sign * MIRROR @ left.jnt_axis[j], atol=1e-12)
         np.testing.assert_array_equal(right.jnt_range[r], left.jnt_range[j])
+        np.testing.assert_allclose(right.jnt_pos[r], MIRROR @ left.jnt_pos[j], atol=1e-12)
+        for key in ("jnt_stiffness", "jnt_margin", "jnt_solref", "jnt_solimp", "jnt_type"):
+            np.testing.assert_array_equal(getattr(right, key)[r], getattr(left, key)[j], err_msg=key)
     dofs = [right.jnt_dofadr[m["joint"][j]] for j in range(left.njnt)]
     for key in ("dof_armature", "dof_damping", "dof_frictionloss"):
         np.testing.assert_array_equal(getattr(right, key)[dofs], getattr(left, key)[[left.jnt_dofadr[j] for j in range(left.njnt)]], err_msg=key)
     np.testing.assert_array_equal(right.jnt_actfrcrange[m["joint"]], left.jnt_actfrcrange)
     for key in ("actuator_gainprm", "actuator_biasprm", "actuator_ctrlrange"):
         np.testing.assert_array_equal(getattr(right, key)[m["actuator"]], getattr(left, key), err_msg=key)
-    for key in ("geom_friction", "geom_solimp", "geom_solref", "geom_contype", "geom_conaffinity", "geom_group"):
+    for key in ("geom_friction", "geom_solimp", "geom_solref", "geom_contype", "geom_conaffinity", "geom_group",
+                "geom_condim", "geom_priority"):
         np.testing.assert_array_equal(np.sort(getattr(right, key), 0), np.sort(getattr(left, key), 0), err_msg=key)
     for field in ("timestep", "integrator", "solver", "iterations", "ls_iterations", "cone", "impratio",
                   "disableflags", "enableflags"):
@@ -447,6 +472,20 @@ def test_right_is_the_left_mirrored(hand):
         key = lambda v: np.lexsort(np.round(v, 6).T[::-1])
         np.testing.assert_allclose(b[key(b)], a[key(a)], atol=2e-6, err_msg=name)
 
+    # Every other geom (the O30's pad spheres) by its body: shape, mirrored position, contact settings.
+    def primitives(model, b, mirror):
+        return sorted(np.round([(model.geom_type[g], *model.geom_size[g], *(mirror @ model.geom_pos[g]), *model.geom_friction[g],
+                                 *model.geom_solref[g], *model.geom_solimp[g], model.geom_condim[g], model.geom_priority[g])
+                                for g in range(model.ngeom)
+                                if model.geom_bodyid[g] == b and model.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH], 12).tolist())
+    for b in range(left.nbody):
+        assert primitives(right, m["body"][b], np.eye(3)) == primitives(left, b, MIRROR), left.body(b).name
+
+    # The same contact exclusions.
+    body_map = {left.body(b).name: right.body(m["body"][b]).name for b in range(left.nbody)}
+    pairs = lambda model: {frozenset((model.body(s >> 16).name, model.body(s & 0xFFFF).name)) for s in model.exclude_signature.tolist()}
+    assert {frozenset(body_map[n] for n in p) for p in pairs(left)} == pairs(right)
+
     # Equal joint angles give mirror poses.
     rng = np.random.default_rng(0)
     dl, dr = mujoco.MjData(left), mujoco.MjData(right)
@@ -455,6 +494,7 @@ def test_right_is_the_left_mirrored(hand):
             dl.qpos[left.jnt_qposadr[j]] = dr.qpos[right.jnt_qposadr[m["joint"][j]]] = rng.uniform(*left.jnt_range[j])
         mujoco.mj_kinematics(left, dl), mujoco.mj_kinematics(right, dr)
         np.testing.assert_allclose(dr.xpos[m["body"]], dl.xpos @ MIRROR, atol=1e-12)
+        np.testing.assert_allclose(dr.xmat[m["body"]].reshape(-1, 3, 3), MIRROR @ dl.xmat.reshape(-1, 3, 3) @ MIRROR, atol=1e-12)
 
 
 @pytest.mark.parametrize("hand", MIRRORED)
@@ -592,8 +632,8 @@ def test_installed_package():
 
 
 def test_home_is_inside_the_hand_joint_limits():
-    """In every assembly's home, each limited hinge lies within its limits, and at least 1e-6 rad from
-    any limit that is not 0. A USD file stores limits in float32 degrees, which back in radians are off
+    """In every assembly's home, each limited joint lies within its limits, and a hinge at least
+    1e-6 rad from any limit that is not 0. A USD file stores limits in float32 degrees, which back in radians are off
     by up to ~3e-7 rad within +-pi; an angle on (or that close to) such a limit can fall outside it,
     and Isaac Lab refuses it as a start position. LW-v0 with O30 hands keeps 1e-4 rad inside."""
     for xml in sorted((ROOT / "assemblies").glob("*/*.xml")):
@@ -604,10 +644,12 @@ def test_home_is_inside_the_hand_joint_limits():
             continue
         home = model.key("home").qpos
         for j in range(model.njnt):
-            if model.jnt_type[j] != mujoco.mjtJoint.mjJNT_HINGE or not model.jnt_limited[j]:
+            if model.jnt_type[j] not in (mujoco.mjtJoint.mjJNT_HINGE, mujoco.mjtJoint.mjJNT_SLIDE) or not model.jnt_limited[j]:
                 continue
             q, (lower, upper), name = home[model.jnt_qposadr[j]], model.jnt_range[j], model.joint(j).name
             assert lower <= q <= upper, (xml.name, name, q)
+            if model.jnt_type[j] != mujoco.mjtJoint.mjJNT_HINGE:
+                continue
             for limit in (lower, upper):
                 assert limit == 0 or abs(q - limit) >= 1e-6, (xml.name, name, q, limit)
 
@@ -696,6 +738,22 @@ def test_verified_assembly_is_unchanged(folder):
     now = json.loads(json.dumps(verified.summary(folder / f"{folder.name}.xml")))
     problems = verified.differences(json.loads(frozen.read_text()), now)
     assert not problems, "\n".join(problems[:20])
+
+
+@pytest.mark.parametrize("folder", ASSEMBLIES, ids=rel)
+def test_assembly_reaches_isaac_intact(folder):
+    """The assembly uses only what the MJCF -> USD -> Newton path of linker-sim-isaac carries
+    completely: mesh, box and sphere geoms, one joint per body (Newton merges stacked joints),
+    no tendons, and linear joint springs and dampers (the converter keeps a polynomial's first
+    coefficient only)."""
+    m = mujoco.MjModel.from_xml_path(str(folder / f"{folder.name}.xml"))
+    shapes = {int(t) for t in (mujoco.mjtGeom.mjGEOM_MESH, mujoco.mjtGeom.mjGEOM_BOX, mujoco.mjtGeom.mjGEOM_SPHERE)}
+    assert set(m.geom_type.tolist()) <= shapes, set(m.geom_type.tolist()) - shapes
+    bodies = m.jnt_bodyid.tolist()
+    assert len(bodies) == len(set(bodies)), "a body with more than one joint"
+    assert m.ntendon == 0
+    for poly in ("jnt_stiffnesspoly", "dof_dampingpoly"):  # MuJoCo 4.2 on
+        assert not np.any(getattr(m, poly, 0)), poly
 
 
 def test_frozen_contact_mixing():

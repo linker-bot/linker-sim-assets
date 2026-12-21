@@ -27,7 +27,7 @@ uv run --no-project --python 3.12 --with . --with "mujoco==4.2.0" python example
 | 资产 | 内容 | 验证范围 |
 | --- | --- | --- |
 | [LW-v0 整站](assemblies/lw_v0) | AR5_08 双臂、两只 O6、Gemini 335L 腕部相机、ZED 2i 顶部相机、工作台 | 已在 MuJoCo 和 Isaac 后端仿真。腕部相机相对支架 CAD 高 16.4 mm，顶部光学坐标系相对厂商定义前移 22.7 mm。[相机偏差说明](docs/asset-reference.zh-CN.md#lw-v0-的已知问题) |
-| [LW-v0 配 O30 灵巧手](assemblies/lw_v0_o30) | LW-v0 换装 LinkerHand O30 灵巧手（每只 20 个驱动关节），通过建模的 AR5_08 转接件安装 | 已在 MuJoCo 和 Isaac 后端仿真。已验证：在 Isaac Lab 中用它训练的抓取策略达到发布标准（3,200 个训练物体成功率 95.65 %，93 个 YCB 物体 82.31 %，2.3.0 的物理参数）。手的几何和质量来自硬件团队的交付，驱动依据产品手册建模。[LW-v0 配 O30 灵巧手](docs/asset-reference.zh-CN.md#lw-v0-配-o30-灵巧手) |
+| [LW-v0 配 O30 灵巧手](assemblies/lw_v0_o30) | LW-v0 换装 LinkerHand O30 灵巧手（每只 20 个驱动关节，指尖带橡胶垫），通过建模的 AR5_08 转接件安装 | 已在 MuJoCo 和 Isaac 后端仿真。已验证：在 Isaac Lab 中用它训练的抓取策略达到发布标准（3,200 个训练物体成功率 96.42 %，93 个 YCB 物体 83.01 %，3.0.0 的橡胶垫）。手的几何和质量来自硬件团队的交付，驱动依据产品手册建模。[LW-v0 配 O30 灵巧手](docs/asset-reference.zh-CN.md#lw-v0-配-o30-灵巧手) |
 | [L30 左手台架](assemblies/l30_left_bench) | L30 左手掌心朝上平放在 LW-v0 的工作台上，带 ZED 2i 顶部相机 | 已验证：手的几何已由硬件团队确认，物理参数即手内旋转策略训练所用的参数。颜色依据硬件团队的材质：手为哑光深灰，装饰件为金属灰。[L30 左手台架](docs/asset-reference.zh-CN.md#l30-左手台架) |
 | [AR5_08](arms/ar5_08)、[O6](hands/o6)、[O30](hands/o30)、[L30 左右手](hands/l30)、[法兰](flanges)、[支架](brackets)、[相机](cameras)、[支撑件](supports/lw_v0) | 独立部件，可从源码加载 | 已随 LW-v0、LW-v0 配 O30 灵巧手或 L30 左手台架验证；L30 右手是已验证左手的镜像，物理参数相同（由测试检查）。机械臂和手的控制器由下游实现。[控制模型](docs/asset-reference.zh-CN.md#机器人控制器) |
 | [L6](hands/l6)、[L20 Lite](hands/l20lite)、[L25](hands/l25) | 左右手 URDF、MJCF、网格和 SDK 通道表 | 已通过编译和结构对照；动力学待验证。[已知差异](docs/asset-reference.zh-CN.md#尚未验证) |
@@ -67,7 +67,7 @@ flowchart TD
 
 ## 版本
 
-2.x 保持 LW-v0、LW-v0 配 O30 灵巧手（O30 左右手、AR5_08 → O30 转接件）、L30 左手台架和 L30 右手（左手的镜像）的公开路径、名称、物理参数和几何形状稳定。2.0.0 只在一处改变了 LW-v0 的物理参数，即它的 O6 灵巧手（电机模型 `geared-shaft-v2`，更软的关节限位）；如需保留 1.x 的 O6，请固定一个 1.x 标签。2.3.0 是 2.x 中唯一的例外：它改变了两个工作站的求解器选项以及 O30 的握力上限和摩擦；如需保留 2.0.0 的物理参数，请固定 `v2.0.0`。具体兼容承诺和未验证手型的适用范围见[版本约定](docs/asset-reference.zh-CN.md#版本)和[变更记录](CHANGELOG.md)。
+3.x 保持 LW-v0、LW-v0 配 O30 灵巧手（O30 左右手、AR5_08 → O30 转接件）、L30 左手台架和 L30 右手（左手的镜像）的公开路径、名称、物理参数和几何形状稳定。2.0.0 只在一处改变了 LW-v0 的物理参数，即它的 O6 灵巧手（电机模型 `geared-shaft-v2`，更软的关节限位）；如需保留 1.x 的 O6，请固定一个 1.x 标签。2.3.0 是 2.x 中唯一的例外：它改变了两个工作站的求解器选项以及 O30 的握力上限和摩擦；如需保留 2.0.0 的物理参数，请固定 `v2.0.0`。3.0.0 给 O30 指尖加上了橡胶垫；如需保留没有橡胶垫的 O30，请固定 `v2.3.0`。具体兼容承诺和未验证手型的适用范围见[版本约定](docs/asset-reference.zh-CN.md#版本)和[变更记录](CHANGELOG.md)。
 
 ## 许可证
 

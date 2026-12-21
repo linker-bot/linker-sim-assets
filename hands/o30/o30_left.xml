@@ -9,7 +9,7 @@
       <geom type="mesh" contype="0" conaffinity="0" group="1" />
     </default>
     <default class="hand_linkerhand_o30_collision">
-      <geom type="mesh" contype="1" conaffinity="1" group="3" solref="0.004 1" solimp="0.95 0.95 0.001 0.5 2" friction="1.5 0 0" condim="4" margin="0" gap="0" />
+      <geom type="mesh" contype="1" conaffinity="1" group="3" solref="0.004 1" solimp="0.95 0.95 0.001 0.5 2" friction="1.5 0.002 0.0001" condim="6" margin="0" gap="0" priority="1" />
     </default>
     <default class="hand_linkerhand_o30_joint">
       <joint type="hinge" armature="0.001" frictionloss="0" solreflimit="0.000125 1" solimplimit="0.95 0.95 0.001 0.5 2" actuatorfrclimited="true" />
@@ -190,14 +190,14 @@
   <worldbody>
     <body name="lh_hand_base_link" gravcomp="1">
       <inertial pos="-0.00052254 0.0031135 0.039823" mass="0.5214" fullinertia="0.0005947953 0.0002949276 0.0003516883 5.782862e-06 -3.24215e-05 2.481727e-05" />
-      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_0_col" />
-      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_1_col" />
-      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_2_col" />
-      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_3_col" />
-      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_4_col" />
-      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_5_col" />
-      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_6_col" />
-      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_7_col" />
+      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_0_col" solref="-81066.66666666676 -1000" friction="1.5 0.0024 0.00024" />
+      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_1_col" solref="-81066.66666666676 -1000" friction="1.5 0.0024 0.00024" />
+      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_2_col" solref="-81066.66666666676 -1000" friction="1.5 0.0024 0.00024" />
+      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_3_col" solref="-81066.66666666676 -1000" friction="1.5 0.0024 0.00024" />
+      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_4_col" solref="-81066.66666666676 -1000" friction="1.5 0.0024 0.00024" />
+      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_5_col" solref="-81066.66666666676 -1000" friction="1.5 0.0024 0.00024" />
+      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_6_col" solref="-81066.66666666676 -1000" friction="1.5 0.0024 0.00024" />
+      <geom class="hand_linkerhand_o30_collision" mesh="lh_hand_base_link_7_col" solref="-81066.66666666676 -1000" friction="1.5 0.0024 0.00024" />
       <geom class="hand_linkerhand_o30_visual" mesh="lh_hand_base_link_bellows_vis" material="lh_hand_base_link_bellows" />
       <geom class="hand_linkerhand_o30_visual" mesh="lh_hand_base_link_metal_vis" material="lh_hand_base_link_metal" />
       <geom class="hand_linkerhand_o30_visual" mesh="lh_hand_base_link_satin_vis" material="lh_hand_base_link_satin" />
@@ -227,13 +227,49 @@
             <geom class="hand_linkerhand_o30_visual" mesh="lh_thumb_proximal_satin_vis" material="lh_thumb_proximal_satin" />
             <geom class="hand_linkerhand_o30_visual" mesh="lh_thumb_proximal_vis" material="lh_thumb_proximal" />
             <body name="lh_thumb_distal" pos="-5.4165e-05 0.0014839 0.046548" quat="0.9997524518182804 -0.0222493838866796 0 0" gravcomp="1">
-              <inertial pos="-1.1572e-06 -0.0035103 0.023266" mass="0.0138" fullinertia="1.77569e-06 1.864409e-06 6.011453e-07 1.364077e-10 -2.630761e-10 -2.051586e-08" />
+              <inertial pos="-1.227931774717973e-06 -0.00362340333800045 0.02321135329519327" mass="0.01361615780676" fullinertia="1.7579082678198823e-06 1.8597021909693126e-06 5.864157868844257e-07 1.4458440721922455e-10 -2.591254641160418e-10 -1.4198612801245786e-08" />
               <joint name="lh_thumb_ip" class="hand_linkerhand_o30_joint" axis="-1 0 0" damping="0.1022" range="0.00031067 1.66227241" actuatorfrcrange="-1.805 1.805" />
-              <geom class="hand_linkerhand_o30_collision" mesh="lh_thumb_distal_0_col" />
-              <geom class="hand_linkerhand_o30_collision" mesh="lh_thumb_distal_1_col" />
+              <geom class="hand_linkerhand_o30_collision" mesh="lh_thumb_distal_0_col" condim="3" friction="1.5 0 0" />
+              <geom class="hand_linkerhand_o30_collision" mesh="lh_thumb_distal_1_col" condim="3" friction="1.5 0 0" />
               <geom class="hand_linkerhand_o30_visual" mesh="lh_thumb_distal_metal_vis" material="lh_thumb_distal_metal" />
               <geom class="hand_linkerhand_o30_visual" mesh="lh_thumb_distal_vis" material="lh_thumb_distal" />
               <geom class="hand_linkerhand_o30_visual" mesh="lh_thumb_distal_shell_vis" material="lh_thumb_distal_shell" />
+              <body name="lh_thumb_distal_pad_x" pos="4.06339857e-06 0.00435157225 0.0272821795" quat="0.728167053 -0.685399406 0.000444574813 0.000446717335">
+                <inertial pos="0 0 0.000516" mass="4.5960548310000004e-05" diaginertia="4.1364493479000003e-10 4.1364493479000003e-10 4.1364493479000003e-10" />
+                <joint name="lh_thumb_distal_pad_sx" type="slide" axis="1 0 0" pos="0 0 0" range="-0.00051605 0.00051605" margin="0.000196" stiffness="32632.4" damping="675" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                <body name="lh_thumb_distal_pad_y">
+                  <inertial pos="0 0 0.000516" mass="4.5960548310000004e-05" diaginertia="4.1364493479000003e-10 4.1364493479000003e-10 4.1364493479000003e-10" />
+                  <joint name="lh_thumb_distal_pad_sy" type="slide" axis="0 -1 0" pos="0 0 0" range="-0.00051605 0.00051605" margin="0.000196" stiffness="32632.4" damping="675" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                  <body name="lh_thumb_distal_pad_spin">
+                    <inertial pos="0 0 0.000516" mass="4.5960548310000004e-05" diaginertia="4.1364493479000003e-10 4.1364493479000003e-10 4.1364493479000003e-10" />
+                    <joint name="lh_thumb_distal_pad_tw" type="hinge" axis="0 0 -1" pos="0 0 0.001037" range="-0.25 0.25" margin="0.16" stiffness="0.623225" damping="0.018" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                    <body name="lh_thumb_distal_pad">
+                      <inertial pos="0 0 0.000516" mass="4.5960548310000004e-05" diaginertia="4.1364493479000003e-10 4.1364493479000003e-10 4.1364493479000003e-10" />
+                      <joint name="lh_thumb_distal_pad_n" type="slide" axis="0 0 -1" pos="0 0 0" range="-0.0002773235 0.00036123499999999995" margin="0.0002412" stiffness="1786867" damping="1825" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                      <geom name="lh_thumb_distal_pad_r0_c0" type="sphere" group="4" size="0.00545" pos="-0.00162961 0.00478222 -0.0044849434" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-228832.17934889998 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r0_c1" type="sphere" group="4" size="0.00545" pos="0 0.00478222 -0.0044482695" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-193886.14125 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r0_c2" type="sphere" group="4" size="0.00545" pos="0.00162961 0.00478222 -0.0044849434" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-228832.17934889998 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r1_c0" type="sphere" group="4" size="0.00545" pos="-0.00162961 0.00217402 -0.00445472537" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-282585.0379463344 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r1_c1" type="sphere" group="4" size="0.00545" pos="0 0.00217402 -0.00441805147" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-239430.14806 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r1_c2" type="sphere" group="4" size="0.00545" pos="0.00162961 0.00217402 -0.00445472537" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-282585.0379463344 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r2_c0" type="sphere" group="4" size="0.00545" pos="-0.00162961 0 -0.0044496739" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-126072.19001799848 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r2_c1" type="sphere" group="4" size="0.00545" pos="0 0 -0.004413" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-106819.113077 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r2_c2" type="sphere" group="4" size="0.00545" pos="0.00162961 0 -0.0044496739" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-126072.19001799848 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r3_c0" type="sphere" group="4" size="0.00545" pos="-0.00162961 -0.00258577 -0.0044710082" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-82703.11831353711 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r3_c1" type="sphere" group="4" size="0.00545" pos="0 -0.00258577 -0.0044343343" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-70073.13623799999 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r3_c2" type="sphere" group="4" size="0.00545" pos="0.00162961 -0.00258577 -0.0044710082" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-82703.11831353711 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r4_c0" type="sphere" group="4" size="0.00545" pos="-0.00162961 -0.00475075 -0.0044946505" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-85394.35461096464 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r4_c1" type="sphere" group="4" size="0.00545" pos="0 -0.00475075 -0.0044579766" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-72353.381186 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r4_c2" type="sphere" group="4" size="0.00545" pos="0.00162961 -0.00475075 -0.0044946505" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-85394.35461096464 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r5_c1" type="sphere" group="4" size="0.00545" pos="0 0.009 -0.004573000000000001" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-179731.4842 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r6_c1" type="sphere" group="4" size="0.00545" pos="0 0.013 -0.004673" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-184319.43092 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r7_c1" type="sphere" group="4" size="0.00545" pos="0 0.0183 -0.004883" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-162198.97352 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r8_c1" type="sphere" group="4" size="0.00545" pos="0 -0.008 -0.0046630000000000005" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-162741.46722 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                      <geom name="lh_thumb_distal_pad_r9_c1" type="sphere" group="4" size="0.00545" pos="0 -0.0122 -0.005053" priority="2" condim="4" friction="1.5 0.00082482 0" solref="-131078.65635 -1118.23" solimp="0.271802 0.560485 0.000478443 0.5 1.02345" />
+                    </body>
+                  </body>
+                </body>
+              </body>
             </body>
           </body>
         </body>
@@ -247,30 +283,63 @@
         <body name="lh_index_proximal" pos="-0.0047541 -0.00059586 0.016251" quat="0.9999002972296737 0 0.014120750688629042 0" gravcomp="1">
           <inertial pos="-0.0032586 5.139e-05 0.020221" mass="0.0129" fullinertia="1.384192e-06 1.533992e-06 7.429361e-07 -8.412739e-10 1.023801e-07 -1.812784e-09" />
           <joint name="lh_index_mcp_pitch" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.442604" range="0.00039626 1.56008906" actuatorfrcrange="-4.22 4.22" />
-          <geom class="hand_linkerhand_o30_collision" mesh="lh_index_proximal_0_col" />
-          <geom class="hand_linkerhand_o30_collision" mesh="lh_index_proximal_1_col" />
-          <geom class="hand_linkerhand_o30_collision" mesh="lh_index_proximal_2_col" />
+          <geom class="hand_linkerhand_o30_collision" mesh="lh_index_proximal_0_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+          <geom class="hand_linkerhand_o30_collision" mesh="lh_index_proximal_1_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+          <geom class="hand_linkerhand_o30_collision" mesh="lh_index_proximal_2_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
           <geom class="hand_linkerhand_o30_visual" mesh="lh_index_proximal_metal_vis" material="lh_index_proximal_metal" />
           <geom class="hand_linkerhand_o30_visual" mesh="lh_index_proximal_vis" material="lh_index_proximal" />
           <geom class="hand_linkerhand_o30_visual" mesh="lh_index_proximal_shell_vis" material="lh_index_proximal_shell" />
           <body name="lh_index_middle" pos="0 0 0.039699" quat="0.9999807447986345 0 0.006205645169377441 0" gravcomp="1">
             <inertial pos="-0.002766 -3.0161e-07 0.014373" mass="0.0121" fullinertia="1.302656e-06 1.431171e-06 7.567562e-07 -3.53146e-11 4.449369e-08 -5.348588e-11" />
             <joint name="lh_index_pip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.253789" range="0.00167878 1.58533255" actuatorfrcrange="-2.84 2.84" />
-            <geom class="hand_linkerhand_o30_collision" mesh="lh_index_middle_0_col" />
-            <geom class="hand_linkerhand_o30_collision" mesh="lh_index_middle_1_col" />
-            <geom class="hand_linkerhand_o30_collision" mesh="lh_index_middle_2_col" />
+            <geom class="hand_linkerhand_o30_collision" mesh="lh_index_middle_0_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+            <geom class="hand_linkerhand_o30_collision" mesh="lh_index_middle_1_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+            <geom class="hand_linkerhand_o30_collision" mesh="lh_index_middle_2_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
             <geom class="hand_linkerhand_o30_visual" mesh="lh_index_middle_metal_vis" material="lh_index_middle_metal" />
             <geom class="hand_linkerhand_o30_visual" mesh="lh_index_middle_vis" material="lh_index_middle" />
             <geom class="hand_linkerhand_o30_visual" mesh="lh_index_middle_shell_vis" material="lh_index_middle_shell" />
             <body name="lh_index_distal" pos="0 0 0.0375" quat="0.9999910949691967 0 -0.004220187472988899 0" gravcomp="1">
-              <inertial pos="-0.0035378 -3.3618e-06 0.012017" mass="0.0073" fullinertia="4.914002e-07 4.175109e-07 2.008997e-07 1.90659e-11 3.020275e-08 4.123189e-11" />
+              <inertial pos="-0.0037405798362239763 -3.4651046181583474e-06 0.01189482180726793" mass="0.007075606996" fullinertia="4.859445696130188e-07 4.025901376476135e-07 1.894150260855952e-07 2.3887839476232388e-11 3.5905649455728695e-08 4.413718799037207e-11" />
               <joint name="lh_index_dip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.070806" range="-0.00072447 1.62792954" actuatorfrcrange="-1.5175 1.5175" />
-              <geom class="hand_linkerhand_o30_collision" mesh="lh_index_distal_0_col" />
-              <geom class="hand_linkerhand_o30_collision" mesh="lh_index_distal_1_col" />
+              <geom class="hand_linkerhand_o30_collision" mesh="lh_index_distal_0_col" condim="3" friction="1.5 0 0" />
+              <geom class="hand_linkerhand_o30_collision" mesh="lh_index_distal_1_col" condim="3" friction="1.5 0 0" />
               <geom class="hand_linkerhand_o30_collision" mesh="lh_index_distal_2_col" />
               <geom class="hand_linkerhand_o30_visual" mesh="lh_index_distal_metal_vis" material="lh_index_distal_metal" />
               <geom class="hand_linkerhand_o30_visual" mesh="lh_index_distal_vis" material="lh_index_distal" />
               <geom class="hand_linkerhand_o30_visual" mesh="lh_index_distal_shell_vis" material="lh_index_distal_shell" />
+              <body name="lh_index_distal_pad_x" pos="0.00128980961 -2.83323512e-06 0.0155971282" quat="0.541845538 -0.455355326 0.45495587 -0.540435098">
+                <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                <joint name="lh_index_distal_pad_sx" type="slide" axis="1 0 0" pos="0 0 0" range="-0.001705 0.001705" margin="0.001025" stiffness="20722" damping="525" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                <body name="lh_index_distal_pad_y">
+                  <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                  <joint name="lh_index_distal_pad_sy" type="slide" axis="0 -1 0" pos="0 0 0" range="-0.001705 0.001705" margin="0.001025" stiffness="20722" damping="525" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                  <body name="lh_index_distal_pad_spin">
+                    <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                    <joint name="lh_index_distal_pad_tw" type="hinge" axis="0 0 -1" pos="0 0 0.003301" range="-0.25 0.25" margin="0.16" stiffness="0.377549" damping="0.015" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                    <body name="lh_index_distal_pad">
+                      <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                      <joint name="lh_index_distal_pad_n" type="slide" axis="0 0 -1" pos="0 0 0" range="-0.0007728500000000001 0.0011935" margin="0.0006535" stiffness="131162" damping="1150" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                      <geom name="lh_index_distal_pad_r0_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 0.00418993 -0.0017654329999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r0_c1" type="sphere" group="4" size="0.00476376" pos="0 0.00418993 -0.0015896329999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60350.6561 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r0_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 0.00418993 -0.0017654329999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r1_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 0.00209496 -0.0016702779999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r1_c1" type="sphere" group="4" size="0.00476376" pos="0 0.00209496 -0.0014944779999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60350.6561 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r1_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 0.00209496 -0.0016702779999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r2_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 0 -0.0016385599999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-43177.26372 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r2_c1" type="sphere" group="4" size="0.00476376" pos="0 0 -0.0014627599999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-43370 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r2_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 0 -0.0016385599999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-43177.26372 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r3_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 -0.00215812 -0.0017131679999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r3_c1" type="sphere" group="4" size="0.00476376" pos="0 -0.00215812 -0.0015373679999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40861.912899999996 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r3_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 -0.00215812 -0.0017131679999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r4_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 -0.00431625 -0.0019369939999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r4_c1" type="sphere" group="4" size="0.00476376" pos="0 -0.00431625 -0.0017611939999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40861.912899999996 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r4_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 -0.00431625 -0.0019369939999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r5_c1" type="sphere" group="4" size="0.00476376" pos="0 0.0072 -0.0019127599999999995" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-86740 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_index_distal_pad_r6_c1" type="sphere" group="4" size="0.00476376" pos="0 -0.0065 -0.00222276" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-86740 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                    </body>
+                  </body>
+                </body>
+              </body>
             </body>
           </body>
         </body>
@@ -284,30 +353,63 @@
         <body name="lh_middle_proximal" pos="-0.0047541 -0.00059586 0.016251" quat="0.9998644896870421 0 0.016462146362823116 0" gravcomp="1">
           <inertial pos="-0.0032586 5.139e-05 0.020221" mass="0.0129" fullinertia="1.384192e-06 1.533992e-06 7.429361e-07 -8.412739e-10 1.023801e-07 -1.812784e-09" />
           <joint name="lh_middle_mcp_pitch" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.445532" range="-0.00248678 1.54050545" actuatorfrcrange="-4.22 4.22" />
-          <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_proximal_0_col" />
-          <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_proximal_1_col" />
-          <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_proximal_2_col" />
+          <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_proximal_0_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+          <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_proximal_1_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+          <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_proximal_2_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
           <geom class="hand_linkerhand_o30_visual" mesh="lh_middle_proximal_metal_vis" material="lh_middle_proximal_metal" />
           <geom class="hand_linkerhand_o30_visual" mesh="lh_middle_proximal_vis" material="lh_middle_proximal" />
           <geom class="hand_linkerhand_o30_visual" mesh="lh_middle_proximal_shell_vis" material="lh_middle_proximal_shell" />
           <body name="lh_middle_middle" pos="0 0 0.039699" quat="0.999951700486117 0 0.009828361761911078 0" gravcomp="1">
             <inertial pos="-0.002766 -3.0161e-07 0.014373" mass="0.0121" fullinertia="1.302656e-06 1.431171e-06 7.567562e-07 -3.53146e-11 4.449369e-08 -5.348588e-11" />
             <joint name="lh_middle_pip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.253504" range="0 1.58389258" actuatorfrcrange="-2.84 2.84" />
-            <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_middle_0_col" />
-            <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_middle_1_col" />
-            <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_middle_2_col" />
+            <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_middle_0_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+            <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_middle_1_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+            <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_middle_2_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
             <geom class="hand_linkerhand_o30_visual" mesh="lh_middle_middle_metal_vis" material="lh_middle_middle_metal" />
             <geom class="hand_linkerhand_o30_visual" mesh="lh_middle_middle_vis" material="lh_middle_middle" />
             <geom class="hand_linkerhand_o30_visual" mesh="lh_middle_middle_shell_vis" material="lh_middle_middle_shell" />
             <body name="lh_middle_distal" pos="0 0 0.0375" quat="0.9999996469605802 0 -0.0008402849011154214 0" gravcomp="1">
-              <inertial pos="-0.0035378 -3.3618e-06 0.012017" mass="0.0073" fullinertia="4.914002e-07 4.175109e-07 2.008997e-07 1.90659e-11 3.020275e-08 4.123189e-11" />
+              <inertial pos="-0.0037405798362239763 -3.4651046181583474e-06 0.01189482180726793" mass="0.007075606996" fullinertia="4.859445696130188e-07 4.025901376476135e-07 1.894150260855952e-07 2.3887839476232388e-11 3.5905649455728695e-08 4.413718799037207e-11" />
               <joint name="lh_middle_dip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.069512" range="0 1.63906115" actuatorfrcrange="-1.5175 1.5175" />
-              <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_distal_0_col" />
-              <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_distal_1_col" />
+              <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_distal_0_col" condim="3" friction="1.5 0 0" />
+              <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_distal_1_col" condim="3" friction="1.5 0 0" />
               <geom class="hand_linkerhand_o30_collision" mesh="lh_middle_distal_2_col" />
               <geom class="hand_linkerhand_o30_visual" mesh="lh_middle_distal_metal_vis" material="lh_middle_distal_metal" />
               <geom class="hand_linkerhand_o30_visual" mesh="lh_middle_distal_vis" material="lh_middle_distal" />
               <geom class="hand_linkerhand_o30_visual" mesh="lh_middle_distal_shell_vis" material="lh_middle_distal_shell" />
+              <body name="lh_middle_distal_pad_x" pos="0.00128980961 -2.83323512e-06 0.0155971282" quat="0.541845538 -0.455355326 0.45495587 -0.540435098">
+                <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                <joint name="lh_middle_distal_pad_sx" type="slide" axis="1 0 0" pos="0 0 0" range="-0.001705 0.001705" margin="0.001025" stiffness="20722" damping="525" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                <body name="lh_middle_distal_pad_y">
+                  <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                  <joint name="lh_middle_distal_pad_sy" type="slide" axis="0 -1 0" pos="0 0 0" range="-0.001705 0.001705" margin="0.001025" stiffness="20722" damping="525" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                  <body name="lh_middle_distal_pad_spin">
+                    <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                    <joint name="lh_middle_distal_pad_tw" type="hinge" axis="0 0 -1" pos="0 0 0.003301" range="-0.25 0.25" margin="0.16" stiffness="0.377549" damping="0.015" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                    <body name="lh_middle_distal_pad">
+                      <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                      <joint name="lh_middle_distal_pad_n" type="slide" axis="0 0 -1" pos="0 0 0" range="-0.0007728500000000001 0.0011935" margin="0.0006535" stiffness="131162" damping="1150" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                      <geom name="lh_middle_distal_pad_r0_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 0.00418993 -0.0017654329999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r0_c1" type="sphere" group="4" size="0.00476376" pos="0 0.00418993 -0.0015896329999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60350.6561 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r0_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 0.00418993 -0.0017654329999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r1_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 0.00209496 -0.0016702779999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r1_c1" type="sphere" group="4" size="0.00476376" pos="0 0.00209496 -0.0014944779999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60350.6561 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r1_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 0.00209496 -0.0016702779999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r2_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 0 -0.0016385599999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-43177.26372 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r2_c1" type="sphere" group="4" size="0.00476376" pos="0 0 -0.0014627599999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-43370 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r2_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 0 -0.0016385599999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-43177.26372 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r3_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 -0.00215812 -0.0017131679999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r3_c1" type="sphere" group="4" size="0.00476376" pos="0 -0.00215812 -0.0015373679999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40861.912899999996 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r3_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 -0.00215812 -0.0017131679999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r4_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 -0.00431625 -0.0019369939999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r4_c1" type="sphere" group="4" size="0.00476376" pos="0 -0.00431625 -0.0017611939999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40861.912899999996 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r4_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 -0.00431625 -0.0019369939999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r5_c1" type="sphere" group="4" size="0.00476376" pos="0 0.0072 -0.0019127599999999995" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-86740 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_middle_distal_pad_r6_c1" type="sphere" group="4" size="0.00476376" pos="0 -0.0065 -0.00222276" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-86740 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                    </body>
+                  </body>
+                </body>
+              </body>
             </body>
           </body>
         </body>
@@ -321,30 +423,63 @@
         <body name="lh_ring_proximal" pos="-0.0047541 -0.00059586 0.016251" quat="0.9999607203716879 0 0.008863278949409041 0" gravcomp="1">
           <inertial pos="-0.0032586 5.139e-05 0.020221" mass="0.0129" fullinertia="1.384192e-06 1.533992e-06 7.429361e-07 -8.412739e-10 1.023801e-07 -1.812784e-09" />
           <joint name="lh_ring_mcp_pitch" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.447294" range="0.00041927 1.57489012" actuatorfrcrange="-4.22 4.22" />
-          <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_proximal_0_col" />
-          <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_proximal_1_col" />
-          <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_proximal_2_col" />
+          <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_proximal_0_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+          <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_proximal_1_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+          <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_proximal_2_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
           <geom class="hand_linkerhand_o30_visual" mesh="lh_ring_proximal_metal_vis" material="lh_ring_proximal_metal" />
           <geom class="hand_linkerhand_o30_visual" mesh="lh_ring_proximal_vis" material="lh_ring_proximal" />
           <geom class="hand_linkerhand_o30_visual" mesh="lh_ring_proximal_shell_vis" material="lh_ring_proximal_shell" />
           <body name="lh_ring_middle" pos="0 0 0.039699" quat="0.9998896850837585 0 0.014853203799253945 0" gravcomp="1">
             <inertial pos="-0.002766 -3.0161e-07 0.014373" mass="0.0121" fullinertia="1.302656e-06 1.431171e-06 7.567562e-07 -3.53146e-11 4.449369e-08 -5.348588e-11" />
             <joint name="lh_ring_pip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.253984" range="0 1.57732871" actuatorfrcrange="-2.84 2.84" />
-            <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_middle_0_col" />
-            <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_middle_1_col" />
-            <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_middle_2_col" />
+            <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_middle_0_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+            <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_middle_1_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+            <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_middle_2_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
             <geom class="hand_linkerhand_o30_visual" mesh="lh_ring_middle_metal_vis" material="lh_ring_middle_metal" />
             <geom class="hand_linkerhand_o30_visual" mesh="lh_ring_middle_vis" material="lh_ring_middle" />
             <geom class="hand_linkerhand_o30_visual" mesh="lh_ring_middle_shell_vis" material="lh_ring_middle_shell" />
             <body name="lh_ring_distal" pos="0 0 0.0375" quat="0.9999994604161642 0 0.0010388298131547014 0" gravcomp="1">
-              <inertial pos="-0.0035378 -3.3618e-06 0.012017" mass="0.0073" fullinertia="4.914002e-07 4.175109e-07 2.008997e-07 1.90659e-11 3.020275e-08 4.123189e-11" />
+              <inertial pos="-0.0037405798362239763 -3.4651046181583474e-06 0.01189482180726793" mass="0.007075606996" fullinertia="4.859445696130188e-07 4.025901376476135e-07 1.894150260855952e-07 2.3887839476232388e-11 3.5905649455728695e-08 4.413718799037207e-11" />
               <joint name="lh_ring_dip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.068768" range="0.00132728 1.60837673" actuatorfrcrange="-1.5175 1.5175" />
-              <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_distal_0_col" />
-              <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_distal_1_col" />
+              <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_distal_0_col" condim="3" friction="1.5 0 0" />
+              <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_distal_1_col" condim="3" friction="1.5 0 0" />
               <geom class="hand_linkerhand_o30_collision" mesh="lh_ring_distal_2_col" />
               <geom class="hand_linkerhand_o30_visual" mesh="lh_ring_distal_metal_vis" material="lh_ring_distal_metal" />
               <geom class="hand_linkerhand_o30_visual" mesh="lh_ring_distal_vis" material="lh_ring_distal" />
               <geom class="hand_linkerhand_o30_visual" mesh="lh_ring_distal_shell_vis" material="lh_ring_distal_shell" />
+              <body name="lh_ring_distal_pad_x" pos="0.00128980961 -2.83323512e-06 0.0155971282" quat="0.541845538 -0.455355326 0.45495587 -0.540435098">
+                <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                <joint name="lh_ring_distal_pad_sx" type="slide" axis="1 0 0" pos="0 0 0" range="-0.001705 0.001705" margin="0.001025" stiffness="20722" damping="525" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                <body name="lh_ring_distal_pad_y">
+                  <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                  <joint name="lh_ring_distal_pad_sy" type="slide" axis="0 -1 0" pos="0 0 0" range="-0.001705 0.001705" margin="0.001025" stiffness="20722" damping="525" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                  <body name="lh_ring_distal_pad_spin">
+                    <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                    <joint name="lh_ring_distal_pad_tw" type="hinge" axis="0 0 -1" pos="0 0 0.003301" range="-0.25 0.25" margin="0.16" stiffness="0.377549" damping="0.015" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                    <body name="lh_ring_distal_pad">
+                      <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                      <joint name="lh_ring_distal_pad_n" type="slide" axis="0 0 -1" pos="0 0 0" range="-0.0007728500000000001 0.0011935" margin="0.0006535" stiffness="131162" damping="1150" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                      <geom name="lh_ring_distal_pad_r0_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 0.00418993 -0.0017654329999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r0_c1" type="sphere" group="4" size="0.00476376" pos="0 0.00418993 -0.0015896329999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60350.6561 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r0_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 0.00418993 -0.0017654329999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r1_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 0.00209496 -0.0016702779999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r1_c1" type="sphere" group="4" size="0.00476376" pos="0 0.00209496 -0.0014944779999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60350.6561 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r1_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 0.00209496 -0.0016702779999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r2_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 0 -0.0016385599999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-43177.26372 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r2_c1" type="sphere" group="4" size="0.00476376" pos="0 0 -0.0014627599999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-43370 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r2_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 0 -0.0016385599999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-43177.26372 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r3_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 -0.00215812 -0.0017131679999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r3_c1" type="sphere" group="4" size="0.00476376" pos="0 -0.00215812 -0.0015373679999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40861.912899999996 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r3_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 -0.00215812 -0.0017131679999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r4_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 -0.00431625 -0.0019369939999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r4_c1" type="sphere" group="4" size="0.00476376" pos="0 -0.00431625 -0.0017611939999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40861.912899999996 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r4_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 -0.00431625 -0.0019369939999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r5_c1" type="sphere" group="4" size="0.00476376" pos="0 0.0072 -0.0019127599999999995" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-86740 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_ring_distal_pad_r6_c1" type="sphere" group="4" size="0.00476376" pos="0 -0.0065 -0.00222276" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-86740 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                    </body>
+                  </body>
+                </body>
+              </body>
             </body>
           </body>
         </body>
@@ -358,30 +493,63 @@
         <body name="lh_pinky_proximal" pos="-0.0047541 -0.00059586 0.016251" quat="0.9999556347656104 0 0.009419580696892756 0" gravcomp="1">
           <inertial pos="-0.0032586 5.139e-05 0.020221" mass="0.0129" fullinertia="1.384192e-06 1.533992e-06 7.429361e-07 -8.412739e-10 1.023801e-07 -1.812784e-09" />
           <joint name="lh_pinky_mcp_pitch" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.440831" range="0.00319559 1.57534534" actuatorfrcrange="-4.22 4.22" />
-          <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_proximal_0_col" />
-          <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_proximal_1_col" />
-          <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_proximal_2_col" />
+          <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_proximal_0_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+          <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_proximal_1_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+          <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_proximal_2_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
           <geom class="hand_linkerhand_o30_visual" mesh="lh_pinky_proximal_metal_vis" material="lh_pinky_proximal_metal" />
           <geom class="hand_linkerhand_o30_visual" mesh="lh_pinky_proximal_vis" material="lh_pinky_proximal" />
           <geom class="hand_linkerhand_o30_visual" mesh="lh_pinky_proximal_shell_vis" material="lh_pinky_proximal_shell" />
           <body name="lh_pinky_middle" pos="0 0 0.039699" quat="0.9999503096818014 0 0.009968859878111538 0" gravcomp="1">
             <inertial pos="-0.002766 -3.0161e-07 0.014373" mass="0.0121" fullinertia="1.302656e-06 1.431171e-06 7.567562e-07 -3.53146e-11 4.449369e-08 -5.348588e-11" />
             <joint name="lh_pinky_pip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.251696" range="0.00326422 1.54286376" actuatorfrcrange="-2.84 2.84" />
-            <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_middle_0_col" />
-            <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_middle_1_col" />
-            <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_middle_2_col" />
+            <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_middle_0_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+            <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_middle_1_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
+            <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_middle_2_col" solref="-101333.33333333346 -1000" friction="1.5 0.0024 0.00024" />
             <geom class="hand_linkerhand_o30_visual" mesh="lh_pinky_middle_metal_vis" material="lh_pinky_middle_metal" />
             <geom class="hand_linkerhand_o30_visual" mesh="lh_pinky_middle_vis" material="lh_pinky_middle" />
             <geom class="hand_linkerhand_o30_visual" mesh="lh_pinky_middle_shell_vis" material="lh_pinky_middle_shell" />
             <body name="lh_pinky_distal" pos="0 0 0.0375" quat="0.9999871606800838 0 -0.005067393312593992 0" gravcomp="1">
-              <inertial pos="-0.0035378 -3.3618e-06 0.012017" mass="0.0073" fullinertia="4.914002e-07 4.175109e-07 2.008997e-07 1.90659e-11 3.020275e-08 4.123189e-11" />
+              <inertial pos="-0.0037405798362239763 -3.4651046181583474e-06 0.01189482180726793" mass="0.007075606996" fullinertia="4.859445696130188e-07 4.025901376476135e-07 1.894150260855952e-07 2.3887839476232388e-11 3.5905649455728695e-08 4.413718799037207e-11" />
               <joint name="lh_pinky_dip" class="hand_linkerhand_o30_joint" axis="0 1 0" damping="0.06826" range="-0.0042744 1.59803728" actuatorfrcrange="-1.5175 1.5175" />
-              <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_distal_0_col" />
-              <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_distal_1_col" />
+              <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_distal_0_col" condim="3" friction="1.5 0 0" />
+              <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_distal_1_col" condim="3" friction="1.5 0 0" />
               <geom class="hand_linkerhand_o30_collision" mesh="lh_pinky_distal_2_col" />
               <geom class="hand_linkerhand_o30_visual" mesh="lh_pinky_distal_metal_vis" material="lh_pinky_distal_metal" />
               <geom class="hand_linkerhand_o30_visual" mesh="lh_pinky_distal_vis" material="lh_pinky_distal" />
               <geom class="hand_linkerhand_o30_visual" mesh="lh_pinky_distal_shell_vis" material="lh_pinky_distal_shell" />
+              <body name="lh_pinky_distal_pad_x" pos="0.00128980961 -2.83323512e-06 0.0155971282" quat="0.541845538 -0.455355326 0.45495587 -0.540435098">
+                <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                <joint name="lh_pinky_distal_pad_sx" type="slide" axis="1 0 0" pos="0 0 0" range="-0.001705 0.001705" margin="0.001025" stiffness="20722" damping="525" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                <body name="lh_pinky_distal_pad_y">
+                  <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                  <joint name="lh_pinky_distal_pad_sy" type="slide" axis="0 -1 0" pos="0 0 0" range="-0.001705 0.001705" margin="0.001025" stiffness="20722" damping="525" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                  <body name="lh_pinky_distal_pad_spin">
+                    <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                    <joint name="lh_pinky_distal_pad_tw" type="hinge" axis="0 0 -1" pos="0 0 0.003301" range="-0.25 0.25" margin="0.16" stiffness="0.377549" damping="0.015" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                    <body name="lh_pinky_distal_pad">
+                      <inertial pos="0 0 0.00159" mass="5.6098251e-05" diaginertia="5.04884259e-10 5.04884259e-10 5.04884259e-10" />
+                      <joint name="lh_pinky_distal_pad_n" type="slide" axis="0 0 -1" pos="0 0 0" range="-0.0007728500000000001 0.0011935" margin="0.0006535" stiffness="131162" damping="1150" solreflimit="-10000000 -10000" solimplimit="0.99 0.99 0.001 0.5 2" />
+                      <geom name="lh_pinky_distal_pad_r0_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 0.00418993 -0.0017654329999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r0_c1" type="sphere" group="4" size="0.00476376" pos="0 0.00418993 -0.0015896329999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60350.6561 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r0_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 0.00418993 -0.0017654329999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r1_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 0.00209496 -0.0016702779999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r1_c1" type="sphere" group="4" size="0.00476376" pos="0 0.00209496 -0.0014944779999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60350.6561 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r1_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 0.00209496 -0.0016702779999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-60082.4577842916 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r2_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 0 -0.0016385599999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-43177.26372 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r2_c1" type="sphere" group="4" size="0.00476376" pos="0 0 -0.0014627599999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-43370 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r2_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 0 -0.0016385599999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-43177.26372 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r3_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 -0.00215812 -0.0017131679999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r3_c1" type="sphere" group="4" size="0.00476376" pos="0 -0.00215812 -0.0015373679999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40861.912899999996 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r3_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 -0.00215812 -0.0017131679999999997" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r4_c0" type="sphere" group="4" size="0.00476376" pos="-0.00202203 -0.00431625 -0.0019369939999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r4_c1" type="sphere" group="4" size="0.00476376" pos="0 -0.00431625 -0.0017611939999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40861.912899999996 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r4_c2" type="sphere" group="4" size="0.00476376" pos="0.00202203 -0.00431625 -0.0019369939999999996" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-40680.322559072396 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r5_c1" type="sphere" group="4" size="0.00476376" pos="0 0.0072 -0.0019127599999999995" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-86740 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                      <geom name="lh_pinky_distal_pad_r6_c1" type="sphere" group="4" size="0.00476376" pos="0 -0.0065 -0.00222276" priority="2" condim="4" friction="1.5 0.00122739 0" solref="-86740 -516.9" solimp="0.378915 0.708315 0.00174886 0.5 1.03922" />
+                    </body>
+                  </body>
+                </body>
+              </body>
             </body>
           </body>
         </body>
@@ -432,5 +600,15 @@
     <exclude body1="lh_pinky_proximal" body2="lh_pinky_middle" />
     <exclude body1="lh_pinky_middle" body2="lh_pinky_distal" />
     <exclude body1="lh_hand_base_link" body2="lh_thumb_metacarpals_base2" />
+    <exclude body1="lh_thumb_distal_pad" body2="lh_thumb_distal" />
+    <exclude body1="lh_thumb_distal_pad" body2="lh_thumb_proximal" />
+    <exclude body1="lh_index_distal_pad" body2="lh_index_distal" />
+    <exclude body1="lh_index_distal_pad" body2="lh_index_middle" />
+    <exclude body1="lh_middle_distal_pad" body2="lh_middle_distal" />
+    <exclude body1="lh_middle_distal_pad" body2="lh_middle_middle" />
+    <exclude body1="lh_ring_distal_pad" body2="lh_ring_distal" />
+    <exclude body1="lh_ring_distal_pad" body2="lh_ring_middle" />
+    <exclude body1="lh_pinky_distal_pad" body2="lh_pinky_distal" />
+    <exclude body1="lh_pinky_distal_pad" body2="lh_pinky_middle" />
   </contact>
 </mujoco>
