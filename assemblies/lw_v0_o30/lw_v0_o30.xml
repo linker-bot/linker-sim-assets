@@ -3,7 +3,7 @@
      and the support as LW-v0 does, and holds the solver options and the home keyframe. -->
 <mujoco model="lw_v0_o30">
   <compiler angle="radian" />
-  <option timestep="0.0020833333333333333" integrator="implicitfast" solver="Newton" iterations="30" ls_iterations="50" cone="elliptic" impratio="10" />
+  <option timestep="0.0020833333333333333" integrator="discrete" solver="Newton" iterations="30" ls_iterations="50" cone="elliptic" impratio="1000" />
   <size nconmax="256" njmax="512" />
   <asset>
     <model name="left" file="left.xml" />

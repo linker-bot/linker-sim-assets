@@ -19,7 +19,7 @@
     <body name="bracket_link" gravcomp="1">
       <inertial pos="-0.0170467817267 -0.0186586593967 0.0113804112197" mass="0.028999999" fullinertia="2.85198618931e-05 1.38178590477e-05 4.09679060097e-05 -4.30737984152e-06 -6.26545862101e-07 -3.65662963816e-07" />
       <geom class="gemini335l_wrist_visual" mesh="right_bracket_link_vis" material="right_bracket_link" />
-      <geom class="gemini335l_wrist_collision" mesh="right_bracket_link_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+      <geom class="gemini335l_wrist_collision" mesh="right_bracket_link_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" />
       <body name="camera_mount" pos="-0.0454344910202 -0.067500000756 0.0374074526432" euler="0 -1.2217304764 3.14159265359" gravcomp="1">
         <inertial pos="0 0 0" mass="1e-09" diaginertia="1e-06 1e-06 1e-06" />
         <site name="camera_mount" pos="0 0 0" size="0.001" />

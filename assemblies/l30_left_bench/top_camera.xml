@@ -30,13 +30,13 @@
     <body name="sensor_camera_base_link">
       <inertial pos="0.0538773695271655 -0.0338436903808578 0.0404431717089871" mass="0.120253078965696" fullinertia="0.00024086634809874 0.000187914824387855 0.000340317013404989 -3.07915341770146e-05 1.11484097335586e-05 5.88336477049719e-05" />
       <geom class="sensor_zed2i_column_visual" mesh="sensor_zed2i_camera_base_link_vis" material="sensor_zed2i_camera_base_link" />
-      <geom class="sensor_zed2i_column_collision" mesh="sensor_zed2i_camera_base_link_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+      <geom class="sensor_zed2i_column_collision" mesh="sensor_zed2i_camera_base_link_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" />
       <site name="sensor_base_mount" pos="0 0 0" />
       <frame name="sensor_mount_camera" pos="0.04497998518419849 -0.0953742976544662 0.0704842258407723" quat="0.6941147128830013 0.1349040163886127 -0.13490491037604502 0.6941227102450982">
         <body name="sensor_camera">
           <inertial pos="0.00588303123659471 -1.8811472602465714e-05 8.277464171469845e-06" mass="0.170230156191785" fullinertia="0.00038292153519216195 3.2566288054752786e-05 0.0003906027773006867 -6.689775240918137e-11 -6.472828213740936e-08 3.093537394534995e-09" />
           <geom class="sensor_zed2i_visual" mesh="sensor_zed2i_camera_vis" material="sensor_zed2i_camera" />
-          <geom class="sensor_zed2i_collision" mesh="sensor_zed2i_camera_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+          <geom class="sensor_zed2i_collision" mesh="sensor_zed2i_camera_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" />
           <body name="sensor_left_optical" pos="0.02765829697528989 0.059979670172410744 0.0001905187280706747" quat="0.5000098080290507 -0.49998451991354875 0.4999897331308525 -0.5000159382312819">
             <site name="sensor_left_optical" pos="0 0 0" size="0.001" />
             <camera name="sensor_left_optical" quat="0 1 0 0" resolution="1280 720" sensorsize="1280 720" focalpixel="448.1328244542143 514.1332824271612" principalpixel="0 0" />

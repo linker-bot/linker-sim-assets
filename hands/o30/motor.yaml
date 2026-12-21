@@ -9,7 +9,9 @@
 # shaft_inertia: no rotor data; advancing_cap x 0.03 s / speed_limit (the unloaded shaft reaches its
 #   speed limit in about 30 ms under its full budget).
 # motor_stiffness: the O6's (not measured on the O30). output_damping: the drive's kv, scaled per
-#   joint with its kp (the O6's compliance at the drive's force limit) and the joint's inertia.
+#   joint with its kp (the O6's compliance at 12 x the budget) and the joint's inertia.
+# The drive's force limit (the MJCF's actuatorfrcrange, what a self-locked joint holds) is
+#   1.15 x advancing_cap + 1 N·m.
 # viscosity (and the joint's damping in the MJCF, the same value): each shaft's losses set so the
 #   unloaded finger reaches its speed limit using 80 % of its budget (1.25 x what it needs).
 # "{S}" in a joint name is l for the left hand and r for the right hand.

@@ -8,7 +8,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "linker-lw-v0"
-version = "2.0.0"
+version = "2.3.0"
 description = "LW-v0, Linkerbot's two-arm camera workstation, as MJCF and URDF with meshes (data only)"
 readme = "README.md"
 license = "Apache-2.0"
@@ -65,6 +65,6 @@ include = ["assemblies/lw_v0/lw_v0.xml", "assemblies/lw_v0/left.xml", "assemblie
            "LICENSE", "NOTICE", "README.md"]
 
 # The test environment: `uv run --group test pytest`. CI runs it on both MuJoCo versions the
-# products use (linker-sim-isaac 3.17.0, linker-sim-mujoco 4.0.1).
+# products use (linker-sim-isaac 3.17.0, linker-sim-mujoco 4.2.0).
 [dependency-groups]
 test = ["pytest>=8", "numpy>=1.24", "pyyaml>=6", "mujoco>=3.17"]

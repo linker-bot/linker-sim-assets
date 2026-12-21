@@ -8,7 +8,7 @@
 | --- | --- |
 | MuJoCo | `assemblies/lw_v0/lw_v0.xml` (the whole station), `assemblies/lw_v0_o30/lw_v0_o30.xml` (the station with O30 hands) or `assemblies/l30_left_bench/l30_left_bench.xml`, or one unit: `left.xml`, `right.xml`, `top_camera.xml`. One part alone: its folder's `.xml`, e.g. `arms/ar5_08/ar5_08_left.xml`, `hands/<hand>/<hand>_<side>.xml` |
 | ROS, Isaac Sim, PyBullet, Drake, viser and other URDF tools | `assemblies/lw_v0/lw_v0.urdf`, `assemblies/lw_v0_o30/lw_v0_o30.urdf` or `assemblies/l30_left_bench/l30_left_bench.urdf`, or a part's `.urdf`, e.g. `hands/<hand>/<hand>_<side>.urdf` |
-| Python (`linker-sim-mujoco`, `linker-sim-isaac`) | The package `linker-lw-v0` from this repository at a tag, e.g. in `pyproject.toml`: `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v2.0.0"`; then `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
+| Python (`linker-sim-mujoco`, `linker-sim-isaac`) | The package `linker-lw-v0` from this repository at a tag, e.g. in `pyproject.toml`: `"linker-lw-v0 @ git+https://github.com/linker-bot/linker-sim-assets@v2.3.0"`; then `importlib.resources.files("linker_lw_v0") / "assemblies/lw_v0/lw_v0.xml"` |
 
 The package `linker-lw-v0` holds LW-v0's files at the same paths as this repository, the O6's
 meshes it uses, `hands/o6/sdk_channels.yaml` and `motor.yaml`, and `arms/ar5_08/controller.yaml`; and the
@@ -58,7 +58,7 @@ files are committed, so you can load them without running anything.
 | Joints | Per side: 7 arm joints, 6 driven hand joints, 5 hand joints coupled to them; 36 in total |
 | Drives | Position drives on the 7 arm joints and 6 hand joints per side (`<actuator>`) |
 | Home pose | Keyframe `home` in `lw_v0.xml` |
-| Physics | 480 Hz (`timestep` 1/480 s), implicit-fast, Newton solver, elliptic friction cone; in `<option>` of `lw_v0.xml` |
+| Physics | 480 Hz (`timestep` 1/480 s), discrete-time integrator (`discrete`), Newton solver, elliptic friction cone, `impratio` 1000; in `<option>` of `lw_v0.xml` |
 
 Cameras (`<camera>` in the camera parts; the camera looks along its optical body's +z, image x right,
 y down, as in OpenCV):
@@ -137,7 +137,7 @@ disc from the tool point to the O30's mounting face ([MOUNTS.md](../MOUNTS.md)).
 | Joints | Per side: 7 arm joints and 20 hand joints, all driven; 54 in total |
 | Drives | Position drives on the 7 arm joints and the 20 hand joints per side, in joint order |
 | Home pose | Keyframe `home` in `lw_v0_o30.xml`: LW-v0's arm poses, every hand joint at 0 (or its lower limit where that is just above 0) |
-| Physics | LW-v0's: 480 Hz, implicit-fast, Newton solver, elliptic friction cone |
+| Physics | LW-v0's: 480 Hz, `discrete`, Newton solver, elliptic friction cone, `impratio` 1000 |
 | Cameras | LW-v0's |
 
 The O30's drives are modelled (see [Hands](#hands) and [Hand motor](#hand-motor-handshandmotoryaml)):
@@ -145,8 +145,10 @@ each joint's torque budget is the manual's fingertip force (fingers 30 N, thumb 
 its speed limit the hardware team's URDF velocity, and its transmission scaled to its budget.
 
 Verified with a grasp policy trained on it in Isaac Lab, with the same recipe as the O6's: with objects
-at one spot on the table (x 0.429, y 0.321 m, ± 15 mm), the policy grasps 96.84 % of 3,200 training objects and 80.27 % of 93 YCB objects (the
-release bar: 93.3 % and 77.7 %); over the whole placement region, 95.32 % and 80.81 %. Frozen in
+at one spot on the table (x 0.429, y 0.321 m, ± 15 mm), the policy grasps 95.65 % of 3,200 training objects and 82.31 % of 93 YCB objects (the
+release bar: 93.3 % and 77.7 %); over the whole placement region, 93.75 % and 80.38 %. These are
+2.3.0's numbers, from the 2.0.0 policy fine-tuned for 300 updates on 2.3.0's physics (2.0.0: 96.84 %
+and 80.27 %; region 95.32 % and 80.81 %). Frozen in
 `tests/verified/lw_v0_o30.json`.
 
 ## Robot controllers
@@ -318,11 +320,13 @@ Each hand folder has `<hand>_left.urdf`, `<hand>_left.xml`, the same for the rig
     CMC and MCP 1.8, IP 0.7 N·m; the side-swing joints take their finger's MCP value;
   - speed limit: the delivery's URDF velocity of each joint (0.5–0.6 rad/s side-swings, 1.05–3.0 rad/s
     the others);
-  - the transmission per joint: the drive's force limit is 12 × the budget (as the O6's fingers),
-    `kp` = force limit / 0.048 rad (the O6's compliance), `kv` = `output_damping` = 0.7 × the critical
-    damping of the joint's inertia; viscosity and joint damping together `budget / (1.25 × speed limit)`,
+  - the transmission per joint: `kp` = 12 × the budget / 0.048 rad (the O6's finger ratio and
+    compliance), `kv` = `output_damping` = 0.7 × the critical damping of the joint's inertia; the
+    drive's force limit, what a self-locked joint holds, is 1.15 × the budget + 1 N·m (2.0.0: 12 × the
+    budget), so with the 1 N·m torque guard a stalled joint holds at most 1.15 × its budget; viscosity and joint damping together `budget / (1.25 × speed limit)`,
     so the unloaded finger reaches its speed limit; `shaft_inertia` by the fallback rule;
-  - joint armature 0.001, joint limits `solimplimit` 0.95, contact settings as the O6's in LW-v0.
+  - joint armature 0.001, joint limits `solimplimit` 0.95, contact settings as the O6's in LW-v0
+    except friction: 1.5 (the O6: 4).
 
   Coloured after the product renders: matte white and light grey shells, satin and polished metal at the
   knuckles, joints and wrist ring, the blue light on the back. 61 convex collision pieces per hand, at most
@@ -430,6 +434,12 @@ the L30 right. 2.0.0 changed LW-v0's physics in one place, the O6 (the motor mod
 `geared-shaft-v2` and joint limits `solimplimit` 0.95; see the [changelog](../CHANGELOG.md#200)). Pin
 a 1.x tag to keep 1.x's O6.
 
+**The exception: 2.3.0** changed the physics of LW-v0 and LW-v0 with O30 hands in a minor version:
+both stations' solver options (the `discrete` integrator and `impratio` 1000, also in the parts' own
+files) and the O30's drives and contacts (each drive's force limit 1.15 × its torque budget + 1 N·m,
+was 12 × the budget; friction 1.5, was 4). Paths, names and geometry are 2.0.0's. Pin `v2.0.0` to keep
+2.0.0's physics ([changelog](../CHANGELOG.md#230)). From 2.3.0 on, the promise holds for 2.3.0's physics.
+
 **What may change in 2.x:**
 
 - A **minor** version (2.1.0) adds: new robots, parts and assemblies, new files, new names. It
@@ -471,7 +481,7 @@ verified:
 uv run --group test pytest
 ```
 
-CI runs it on MuJoCo 3.17.0 and 4.0.1, with the package `linker-lw-v0` built and installed.
+CI runs it on MuJoCo 3.17.0 and 4.2.0, with the package `linker-lw-v0` built and installed.
 
 **Verified assemblies are frozen.** `tests/verified/<assembly>.json` (`lw_v0.json`,
 `l30_left_bench.json`) is the assembly's compiled physics at the home pose, in the world frame (bodies, joints, drives, couplings, contacts, collision shapes,

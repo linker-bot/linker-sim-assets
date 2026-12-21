@@ -1,7 +1,7 @@
 {
  "options": {
   "timestep": 0.0020833333333333333,
-  "impratio": 10.0,
+  "impratio": 1000.0,
   "tolerance": 1e-08,
   "ls_tolerance": 0.01,
   "noslip_tolerance": 1e-06,
@@ -41,7 +41,7 @@
    0.0001,
    0.0001
   ],
-  "integrator": 3.0,
+  "integrator": 4.0,
   "cone": 1.0,
   "jacobian": 2.0,
   "solver": 2.0,
@@ -49,7 +49,9 @@
   "ls_iterations": 50.0,
   "noslip_iterations": 0.0,
   "disableflags": 0.0,
-  "enableflags": 0.0
+  "enableflags": 0.0,
+  "solmix": 0.0,
+  "fricmix": 0.0
  },
  "sizes": {
   "nconmax": 256,
@@ -4488,8 +4490,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -21.6,
-    21.6
+    -3.07,
+    3.07
    ],
    "solref": [
     0.000125,
@@ -4529,8 +4531,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -21.6,
-    21.6
+    -3.07,
+    3.07
    ],
    "solref": [
     0.000125,
@@ -4570,8 +4572,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -21.6,
-    21.6
+    -3.07,
+    3.07
    ],
    "solref": [
     0.000125,
@@ -4611,8 +4613,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -8.4,
-    8.4
+    -1.805,
+    1.805
    ],
    "solref": [
     0.000125,
@@ -4652,8 +4654,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -4693,8 +4695,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -4734,8 +4736,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -19.2,
-    19.2
+    -2.84,
+    2.84
    ],
    "solref": [
     0.000125,
@@ -4775,8 +4777,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -5.4,
-    5.4
+    -1.5175,
+    1.5175
    ],
    "solref": [
     0.000125,
@@ -4816,8 +4818,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -4857,8 +4859,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -4898,8 +4900,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -19.2,
-    19.2
+    -2.84,
+    2.84
    ],
    "solref": [
     0.000125,
@@ -4939,8 +4941,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -5.4,
-    5.4
+    -1.5175,
+    1.5175
    ],
    "solref": [
     0.000125,
@@ -4980,8 +4982,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -5021,8 +5023,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -5062,8 +5064,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -19.2,
-    19.2
+    -2.84,
+    2.84
    ],
    "solref": [
     0.000125,
@@ -5103,8 +5105,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -5.4,
-    5.4
+    -1.5175,
+    1.5175
    ],
    "solref": [
     0.000125,
@@ -5144,8 +5146,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -5185,8 +5187,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -5226,8 +5228,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -19.2,
-    19.2
+    -2.84,
+    2.84
    ],
    "solref": [
     0.000125,
@@ -5267,8 +5269,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -5.4,
-    5.4
+    -1.5175,
+    1.5175
    ],
    "solref": [
     0.000125,
@@ -5595,8 +5597,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -21.6,
-    21.6
+    -3.07,
+    3.07
    ],
    "solref": [
     0.000125,
@@ -5636,8 +5638,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -21.6,
-    21.6
+    -3.07,
+    3.07
    ],
    "solref": [
     0.000125,
@@ -5677,8 +5679,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -21.6,
-    21.6
+    -3.07,
+    3.07
    ],
    "solref": [
     0.000125,
@@ -5718,8 +5720,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -8.4,
-    8.4
+    -1.805,
+    1.805
    ],
    "solref": [
     0.000125,
@@ -5759,8 +5761,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -5800,8 +5802,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -5841,8 +5843,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -19.2,
-    19.2
+    -2.84,
+    2.84
    ],
    "solref": [
     0.000125,
@@ -5882,8 +5884,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -5.4,
-    5.4
+    -1.5175,
+    1.5175
    ],
    "solref": [
     0.000125,
@@ -5923,8 +5925,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -5964,8 +5966,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -6005,8 +6007,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -19.2,
-    19.2
+    -2.84,
+    2.84
    ],
    "solref": [
     0.000125,
@@ -6046,8 +6048,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -5.4,
-    5.4
+    -1.5175,
+    1.5175
    ],
    "solref": [
     0.000125,
@@ -6087,8 +6089,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -6128,8 +6130,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -6169,8 +6171,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -19.2,
-    19.2
+    -2.84,
+    2.84
    ],
    "solref": [
     0.000125,
@@ -6210,8 +6212,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -5.4,
-    5.4
+    -1.5175,
+    1.5175
    ],
    "solref": [
     0.000125,
@@ -6251,8 +6253,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -6292,8 +6294,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -33.6,
-    33.6
+    -4.22,
+    4.22
    ],
    "solref": [
     0.000125,
@@ -6333,8 +6335,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -19.2,
-    19.2
+    -2.84,
+    2.84
    ],
    "solref": [
     0.000125,
@@ -6374,8 +6376,8 @@
    ],
    "actfrclimited": 1,
    "actfrcrange": [
-    -5.4,
-    5.4
+    -1.5175,
+    1.5175
    ],
    "solref": [
     0.000125,
@@ -10760,7 +10762,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -10820,7 +10821,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -10880,7 +10880,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -10940,7 +10939,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11000,7 +10998,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11060,7 +11057,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11120,7 +11116,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11180,7 +11175,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11240,7 +11234,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11296,11 +11289,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11356,11 +11348,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11416,11 +11407,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11476,11 +11466,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11536,11 +11525,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11596,11 +11584,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11656,11 +11643,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11716,11 +11702,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11776,11 +11761,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11836,11 +11820,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11896,11 +11879,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -11956,11 +11938,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12016,11 +11997,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12076,11 +12056,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12136,11 +12115,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12196,11 +12174,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12256,11 +12233,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12316,11 +12292,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12376,11 +12351,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12436,11 +12410,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12496,11 +12469,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12556,11 +12528,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12616,11 +12587,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12676,11 +12646,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12736,11 +12705,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12796,11 +12764,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12856,11 +12823,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12916,11 +12882,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -12976,11 +12941,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13036,11 +13000,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13096,11 +13059,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13156,11 +13118,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13216,11 +13177,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13276,11 +13236,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13336,11 +13295,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13396,11 +13354,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13456,11 +13413,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13516,11 +13472,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13576,11 +13531,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13636,11 +13590,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13696,11 +13649,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13756,11 +13708,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13816,11 +13767,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13876,11 +13826,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13936,11 +13885,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -13996,11 +13944,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14056,11 +14003,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14116,11 +14062,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14176,11 +14121,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14236,11 +14180,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14296,11 +14239,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14356,11 +14298,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14416,11 +14357,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14476,11 +14416,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14536,11 +14475,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14596,11 +14534,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14656,11 +14593,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14716,11 +14652,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14776,11 +14711,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14836,11 +14770,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14896,11 +14829,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -14960,7 +14892,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15020,7 +14951,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15080,7 +15010,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15140,7 +15069,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15200,7 +15128,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15260,7 +15187,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15320,7 +15246,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15380,7 +15305,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15440,7 +15364,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15500,7 +15423,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15560,7 +15482,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15616,11 +15537,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15676,11 +15596,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15736,11 +15655,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15796,11 +15714,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15856,11 +15773,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15916,11 +15832,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -15976,11 +15891,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16036,11 +15950,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16096,11 +16009,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16156,11 +16068,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16216,11 +16127,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16276,11 +16186,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16336,11 +16245,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16396,11 +16304,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16456,11 +16363,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16516,11 +16422,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16576,11 +16481,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16636,11 +16540,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16696,11 +16599,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16756,11 +16658,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16816,11 +16717,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16876,11 +16776,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16936,11 +16835,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -16996,11 +16894,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17056,11 +16953,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17116,11 +17012,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17176,11 +17071,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17236,11 +17130,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17296,11 +17189,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17356,11 +17248,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17416,11 +17307,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17476,11 +17366,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17536,11 +17425,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17596,11 +17484,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17656,11 +17543,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17716,11 +17602,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17776,11 +17661,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17836,11 +17720,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17896,11 +17779,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -17956,11 +17838,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18016,11 +17897,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18076,11 +17956,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18136,11 +18015,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18196,11 +18074,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18256,11 +18133,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18316,11 +18192,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18376,11 +18251,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18436,11 +18310,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18496,11 +18369,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18556,11 +18428,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18616,11 +18487,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18676,11 +18546,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18736,11 +18605,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18796,11 +18664,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18856,11 +18723,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18916,11 +18782,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -18976,11 +18841,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -19036,11 +18900,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -19096,11 +18959,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -19156,11 +19018,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -19216,11 +19077,10 @@
    "condim": 4,
    "priority": 0,
    "friction": [
-    4.0,
+    1.5,
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -19280,7 +19140,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -19340,7 +19199,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -19400,7 +19258,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -19460,7 +19317,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -19520,7 +19376,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -19574,7 +19429,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0
@@ -19628,7 +19482,6 @@
     0.0,
     0.0
    ],
-   "solmix": 1.0,
    "solref": [
     0.004,
     1.0

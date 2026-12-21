@@ -1,6 +1,6 @@
 name: CI
 # Every push: build the data package once, then run tests/test_assets.py with it installed, on
-# both MuJoCo versions the products use (linker-sim-isaac 3.17.0, linker-sim-mujoco 4.0.1). The products
+# both MuJoCo versions the products use (linker-sim-isaac 3.17.0, linker-sim-mujoco 4.2.0). The products
 # install the same package from this repository at a tag (a git dependency), so a tag v<version>
 # must match the package version.
 on:
@@ -48,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mujoco: ["3.17.0", "4.0.1"]
+        mujoco: ["3.17.0", "4.2.0"]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

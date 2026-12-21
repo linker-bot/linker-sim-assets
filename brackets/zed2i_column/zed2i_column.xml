@@ -19,7 +19,7 @@
     <body name="camera_base_link">
       <inertial pos="0.0538773695271655 -0.0338436903808578 0.0404431717089871" mass="0.120253078965696" fullinertia="0.00024086634809874 0.000187914824387855 0.000340317013404989 -3.07915341770146e-05 1.11484097335586e-05 5.88336477049719e-05" />
       <geom class="zed2i_column_visual" mesh="zed2i_camera_base_link_vis" material="zed2i_camera_base_link" />
-      <geom class="zed2i_column_collision" mesh="zed2i_camera_base_link_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" solmix="1" />
+      <geom class="zed2i_column_collision" mesh="zed2i_camera_base_link_col" friction="1 0 0" condim="4" solref="0.004 1" solimp="0.9 0.95 0.001 0.5 2" margin="0" priority="0" />
       <site name="base_mount" pos="0 0 0" />
       <frame name="mount_camera" pos="0.04497998518419849 -0.0953742976544662 0.0704842258407723" quat="0.6941147128830013 0.1349040163886127 -0.13490491037604502 0.6941227102450982" />
     </body>
